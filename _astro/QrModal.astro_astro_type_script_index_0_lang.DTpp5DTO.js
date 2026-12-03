@@ -1,1 +1,0 @@
-import{t as e}from"./qr-modal.BR3ic5Tp.js";e();

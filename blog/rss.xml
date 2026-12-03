@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Blog d'Anass Asrir</title>
+    <title>Blog d&#39;Anass Asrir</title>
     <link>https://anassasrir.github.io/blog</link>
-    <description>Retours d'expérience en ingénierie qualité, automatisation E2E et CI/CD.</description>
+    <description>Retours d&#39;expérience en ingénierie qualité, automatisation E2E et CI/CD.</description>
     <language>fr-FR</language>
     <atom:link href="https://anassasrir.github.io/blog/rss.xml" rel="self" type="application/rss+xml" />
     <item>
