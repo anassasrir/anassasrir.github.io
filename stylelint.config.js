@@ -17,5 +17,5 @@ export default {
     },
   ],
   // Legacy stylesheets are split and rewritten during Phase 3
-  ignoreFiles: ['dist/**', 'public/**', 'src/legacy/**', 'tools/**', 'scratch/**'],
+  ignoreFiles: ['dist/**', 'public/**', 'tools/**', 'scratch/**'],
 };
