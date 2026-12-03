@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3d terminé (PR #12).
+**Dernière mise à jour :** 2026-12-03, lot 3e terminé (PR #13).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 3e : porter Formations en vrai Astro**, à démarrer sur `main` **après le merge de la PR #12**. Catalogue et playlist rendus depuis `src/data/formations.ts` (les 3 mentions « 3h55 » calculées par `playlistTotal()`), lecteur et file de lecture sortis de `shared.js` (`initFormationsPage`) en module de la page, CSS propre à la page, `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart.
+**Lot 3f : porter Parcours (`/about`) en vrai Astro**, à démarrer sur `main` **après le merge de la PR #13**. Contenu affiché des postes dans `src/data/experiences.ts` (puces, métriques, logos, période), chiffres clés (bento) et panorama des compétences en données ; timeline interactive sortie de `shared.js` (`initInteractiveTimeline`) en module de la page ; CSS propre à la page (timeline, stepper, bento, `sh-families`) ; `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart.
 
 ---
 
@@ -162,9 +162,19 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Vérifié : captures identiques (0 pixel) ; cartes survolées identiques au site en ligne (0 pixel) ; DOM identique au site en ligne (hors classes remplaçant les styles inline) ; aucune erreur console
 - [x] `tests/projects.spec.ts` : une carte par projet et compteurs, nouvel onglet seulement pour les liens externes, filtre, filtre visible sous la barre ; 98 tests verts
 
-### 3e et suivants : une page par PR
+### 3e : Formations ✅ (PR #13)
 
-- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), ~~projets~~ (#12), formations, parcours, accueil, case study TMS
+- [x] `src/data/formations.ts` : les 3 formations du catalogue, le programme du cours, l'id de la playlist et l'URL d'une vidéo ; `playlistTotal` sait aussi écrire « 3h 55m » (carte du cours)
+- [x] Page : catalogue, vue du cours, playlist et programme rendus depuis les données ; **compteurs et durée calculés** (3 formations, 16 vidéos, « MODULE xx / 16 », 3h55) au lieu d'être écrits à la main
+- [x] `src/scripts/formations.ts` : module typé chargé seulement sur cette page ; il bascule la playlist rendue au lieu de la reconstruire en HTML ; le lecteur ne charge YouTube qu'à l'ouverture du cours (il commençait à charger sur le catalogue)
+- [x] 9 styles inline remplacés par des styles de page ; −189 lignes de `shared.js`, ~−750 de `style.css` (dont le lien retour inutilisé) ; `playlist` retiré de `window.PORTFOLIO_DATA` ; `src/legacy/formations.html` supprimé
+- [x] **Bug corrigé** : bouton Retour du navigateur. Le catalogue ajoutait une entrée d'historique au chargement (Retour restait sur la page) et l'ouverture du cours n'en ajoutait pas (Retour quittait la page). Retour et Suivant basculent désormais entre catalogue et cours
+- [x] Vérifié : captures du catalogue identiques (0 pixel) ; vue du cours comparée au site en ligne : 0 pixel d'écart et DOM identique (desktop et mobile) ; aucune erreur console
+- [x] `tests/formations.spec.ts` : chiffres calculés, lecteur et playlist, lien vers une vidéo, les deux cas du bouton Retour (en échec sans le correctif) ; 108 tests verts
+
+### 3f et suivants : une page par PR
+
+- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), ~~projets~~ (#12), ~~formations~~ (#13), parcours, accueil, case study TMS
 - [ ] À chaque portage : sortir de `shared.js` et `style.css` ce qui ne sert qu'à cette page (module et CSS de la page), supprimer les `style=""` inline (38 dans la case study), modéliser le contenu affiché dans `src/data` (puces, métriques, logos, `cover`, `activity`)
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
 - [ ] Fin de phase : `tokens.css` + base + CSS par composant ; `case-study.css` intégré à sa page ; `src/legacy/` supprimé
@@ -220,3 +230,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Lot 3b : navigation + polices             | #10 | Barre de navigation globale (maquette validée), logo réel, accueil en hub de liens, barre immobile entre les pages, largeurs harmonisées, défilement du case study corrigé ; polices servies par le site ; 84 tests verts        |
 | 2026-12-03 | Lot 3c : Catch My Stack                   | #11 | Première page en vrai Astro : composant `StackHunter`, module typé, styles limités au composant, `Footer` commun ; −883 lignes dans `shared.js` et `style.css` ; réinitialisation réparée ; captures identiques ; 90 tests verts |
 | 2026-12-03 | Lot 3d : Projets                          | #12 | Cartes et sections dans `src/data/projects.ts`, composant `ProjectCard`, compteurs calculés ; filtre collant réparé ; captures, survols et DOM identiques ; 98 tests verts                                                       |
+| 2026-12-03 | Lot 3e : Formations                       | #13 | Catalogue, cours et programme dans `src/data/formations.ts`, chiffres et durée calculés, module de page typé ; bouton Retour réparé ; captures et vue du cours identiques ; 108 tests verts                                      |

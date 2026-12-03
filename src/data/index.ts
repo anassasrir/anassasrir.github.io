@@ -1,4 +1,3 @@
-import { playlist, playlistTotal } from './formations';
 import { profile } from './profile';
 import { searchIndex } from './search-index';
 
@@ -14,7 +13,5 @@ export function legacyPortfolioData() {
       web3formsKey: profile.web3formsKey,
     },
     searchIndex,
-    playlist,
-    playlistTotal: playlistTotal(),
   };
 }
