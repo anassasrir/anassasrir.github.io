@@ -1,0 +1,1 @@
+function e(e,t,n){e.classList.toggle(t,n),e.setAttribute(`aria-hidden`,String(!n)),document.body.style.overflow=n?`hidden`:``}function t(e,t,n){e.addEventListener(`click`,t=>{t.target===e&&n()}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&t()&&n()})}export{e as n,t};

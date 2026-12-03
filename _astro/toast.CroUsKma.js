@@ -1,0 +1,1 @@
+var e;function t(t){let n=document.getElementById(`toast`),r=document.getElementById(`toastMsg`);n&&r&&(r.textContent=t,n.classList.add(`show`),clearTimeout(e),e=setTimeout(()=>n.classList.remove(`show`),3e3))}export{t};

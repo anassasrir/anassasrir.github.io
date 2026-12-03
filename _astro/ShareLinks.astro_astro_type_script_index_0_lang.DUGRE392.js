@@ -1,0 +1,1 @@
+import{t as e}from"./toast.CroUsKma.js";document.querySelectorAll(`.share-copy`).forEach(t=>{t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(t.dataset.url??location.href),e(`Lien de l’article copié`)})});
