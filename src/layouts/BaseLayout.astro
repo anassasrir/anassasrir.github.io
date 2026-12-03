@@ -1,5 +1,6 @@
 ---
 import CommandPalette from '../components/CommandPalette.astro';
+import Header from '../components/Header.astro';
 import Toast from '../components/Toast.astro';
 
 interface Props {
@@ -41,6 +42,8 @@ const fonts = extraFontWeights
   <body class={bodyClass}>
     <div class="ambient-glow"></div>
     <div class="ambient-grid"></div>
+
+    <Header />
 
     <slot />
 

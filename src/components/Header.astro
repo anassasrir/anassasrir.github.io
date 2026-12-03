@@ -1,0 +1,258 @@
+---
+// Global navigation, fixed at the top of every page. Search and QR buttons are wired by shared.js.
+const links = [
+  { href: '/about', label: 'Parcours' },
+  { href: '/projects', label: 'Projets' },
+  { href: '/formations', label: 'Formations' },
+  { href: '/tms-case-study', label: 'Case Study' },
+  { href: '/catch-my-stack', label: 'Catch My Stack' },
+];
+
+// With build.format 'file' the home page is built as /index
+const current =
+  Astro.url.pathname
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '')
+    .replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="site-brand" aria-current={current === '/' ? 'page' : undefined}>
+      <span class="site-brand-mark" aria-hidden="true">
+        AA
+      </span>
+      <span>Anass Asrir</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class:list={['site-nav-link', { 'is-active': href === current }]}
+          aria-current={href === current ? 'page' : undefined}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-actions">
+      <button
+        type="button"
+        class="site-action site-action-icon"
+        id="openQrBtn"
+        title="QR Code du portfolio"
+        aria-label="QR Code du portfolio"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h.01"></path>
+        </svg>
+      </button>
+      <button type="button" class="site-action" id="openCmdBtn" aria-label="Recherche (⌘K)">
+        <svg
+          viewBox="0 0 24 24"
+          width="13"
+          height="13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="site-action-label">Recherche</span>
+        <span class="cmd-kbd-badge">⌘K</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // On narrow screens the links scroll sideways: bring the current page into view.
+  // Measured once the fonts are loaded, since they set the width of each link.
+  document.fonts.ready.then(() => {
+    const active = document.querySelector<HTMLElement>('.site-nav-link.is-active');
+    const nav = active?.parentElement;
+    if (active && nav && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+    }
+  });
+</script>
+
+<style is:global>
+  :root {
+    --site-header-h: 56px;
+  }
+
+  @media (width <= 860px) {
+    :root {
+      --site-header-h: 92px;
+    }
+  }
+
+  /* The header is fixed: the page keeps its own spacing and starts below it, anchors too */
+  html {
+    scroll-padding-top: calc(var(--site-header-h) + 1rem);
+  }
+
+  body > main.layout-wrapper {
+    margin-top: var(--site-header-h);
+  }
+</style>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--site-header-h);
+    background: rgb(8 9 10 / 72%);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .site-header-inner {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    max-width: 1120px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .site-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .site-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--linear-gradient);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 0.15rem;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .site-nav-link {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.15s ease,
+      background 0.15s ease;
+  }
+
+  .site-nav-link:hover {
+    background: rgb(255 255 255 / 4%);
+    color: var(--text-primary);
+  }
+
+  .site-nav-link.is-active {
+    background: rgb(255 255 255 / 6%);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .site-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .site-action {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    height: 30px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 3%);
+    color: var(--text-secondary);
+    font: 500 0.75rem var(--font-sans);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .site-action:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  .site-action-icon {
+    justify-content: center;
+    width: 30px;
+    padding: 0;
+  }
+
+  .site-brand:focus-visible,
+  .site-nav-link:focus-visible,
+  .site-action:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+
+  /* Two rows: brand and actions, then the links in a row that scrolls sideways */
+  @media (width <= 860px) {
+    .site-header-inner {
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-content: space-between;
+      padding: 0.6rem 1rem 0;
+    }
+
+    .site-actions {
+      margin-left: auto;
+    }
+
+    .site-action-label {
+      display: none;
+    }
+
+    .site-nav {
+      order: 3;
+      width: calc(100% + 2rem);
+      margin: 0 -1rem;
+      padding: 0.35rem 1rem 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+  }
+</style>
