@@ -1465,7 +1465,6 @@ function initStackHunter() {
       item.vy = Math.sin(angle) * speed;
       item.el.style.transform = `translate3d(${item.x}px, ${item.y}px, 0)`;
     });
-    scoreCurrentEl.textContent = "0";
     if (typeof showToast === "function") {
       showToast("Arène réinitialisée. Prêt pour la chasse aux stacks !");
     }
