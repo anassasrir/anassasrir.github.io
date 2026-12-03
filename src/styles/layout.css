@@ -17,14 +17,3 @@ body:not(.home-page) > main.layout-wrapper {
 .page-subtitle {
   max-width: 72ch;
 }
-
-/*
- * Wider pages: grids instead of stretched single columns.
- * Page rules, to move into each page when it is ported (Phase 3).
- */
-@media (width >= 900px) {
-  /* About: the four key figures on one row */
-  .layout-wrapper-about .bento-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
