@@ -177,10 +177,10 @@ const isHome = current === '/';
     display: flex;
     gap: 1.5rem;
     align-items: center;
-    max-width: 1120px;
+    max-width: var(--page-max);
     height: 100%;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--page-gutter);
   }
 
   .site-brand {
@@ -295,10 +295,6 @@ const isHome = current === '/';
   }
 
   @media (width <= 860px) {
-    .site-header-inner {
-      padding: 0 1rem;
-    }
-
     /* Touch screens have no keyboard: the search button becomes a round icon like the QR one */
     .site-action-label,
     .site-kbd {
