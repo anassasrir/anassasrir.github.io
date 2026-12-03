@@ -16,15 +16,15 @@
 
 ## Décisions prises
 
-| Date | Décision |
-| --- | --- |
-| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages) |
-| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/` |
-| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates |
-| 2026-12-03 | Gestionnaire de paquets : **pnpm** |
-| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit) |
-| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr) |
-| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile) |
+| Date       | Décision                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages)                                                                                          |
+| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/`                                                                                                      |
+| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates                                                                                  |
+| 2026-12-03 | Gestionnaire de paquets : **pnpm**                                                                                                                     |
+| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit)                                                                             |
+| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr)                                                    |
+| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile)                                                                              |
 | 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés |
 
 ## Décisions en attente (à trancher par Anass)
@@ -73,7 +73,7 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 - [x] `pnpm test` reste vert **sans régénérer les captures** (32/32) et les 6 pages construites sont identiques octet pour octet aux originales
 - [x] Après merge : déploiement vérifié (pages en ligne identiques aux sources ; `tests/`, `docs/`, `tools/`, `src/`, `package.json` en 404)
 
-### 1b : outillage qualité *(en cours, branche `chore/quality-tooling`)*
+### 1b : outillage qualité _(en cours, branche `chore/quality-tooling`)_
 
 Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `tools/` sont **exclus** du formatage et du lint : ils seront réécrits en Phase 3, les reformater maintenant produirait des diffs énormes sans valeur.
 
@@ -97,8 +97,8 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 ## Phase 3 : portage des pages (rendu identique)
 
 - [ ] `BaseLayout.astro` (head, meta, fond, footer, toast)
-- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) *(déplacé depuis la Phase 1 : ça touche au rendu, donc à faire avec le layout)*
-- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN *(issu de l'étude)*
+- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) _(déplacé depuis la Phase 1 : ça touche au rendu, donc à faire avec le layout)_
+- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN _(issu de l'étude)_
 - [ ] Porter page par page : accueil, parcours, projets, formations, case study TMS, catch-my-stack
 - [ ] Découper `shared.js` en modules chargés uniquement là où ils servent
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
@@ -131,7 +131,7 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 - [ ] OG/Twitter + image OG par page, canonical, sitemap, `robots.txt`, 404 localisée, JSON-LD `Person`
 - [ ] `prefers-reduced-motion`, focus trap des modales, `aria-modal`, focus visible, contraste de `--text-muted`
 
-## Phase 7 : UX et contenu *(issue de l'étude)*
+## Phase 7 : UX et contenu _(issue de l'étude)_
 
 - [ ] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), la case study TMS en vitrine ; le reste de la navigation passe dans le header
 - [ ] Visuels sur les cartes projets (images tirées des vidéos TMS, captures)
@@ -143,9 +143,9 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 
 ## Journal des lots
 
-| Date | Lot | PR | Notes |
-| --- | --- | --- | --- |
-| 2026-12-03 | Phase 0 : nettoyage | #1 | 9 commits ; logos officiels ; correctif de port de `serve.js` |
-| 2026-12-03 | Étude site + archi | #1 | `docs/ETUDE-SITE.md`, ajout de la Phase 7 |
-| 2026-12-03 | Lot 2 : baselines visuelles | #2 | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update` |
-| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3 | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures |
+| Date       | Lot                                       | PR  | Notes                                                                                                 |
+| ---------- | ----------------------------------------- | --- | ----------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                         |
+| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                             |
+| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                              |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures |

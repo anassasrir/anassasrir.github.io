@@ -39,13 +39,13 @@ Baselines live in `tests/visual.spec.ts-snapshots/` and are OS-specific (`-win32
 
 ## Structure
 
-| Path | Purpose |
-| --- | --- |
-| `src/pages/` | Routes. Each one currently returns its legacy page unchanged |
-| `src/legacy/` | Original HTML pages, removed one by one as they are ported to Astro components |
-| `public/` | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait |
+| Path               | Purpose                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| `src/pages/`       | Routes. Each one currently returns its legacy page unchanged                                             |
+| `src/legacy/`      | Original HTML pages, removed one by one as they are ported to Astro components                           |
+| `public/`          | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait             |
 | `astro.config.mjs` | Site URL, output format and redirects of old short URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) |
-| `tests/` | Playwright specs and visual baselines |
-| `data/activity/` | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed |
-| `tools/qr/` | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs` |
-| `docs/` | Roadmap and site study |
+| `tests/`           | Playwright specs and visual baselines                                                                    |
+| `data/activity/`   | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed |
+| `tools/qr/`        | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs`     |
+| `docs/`            | Roadmap and site study                                                                                   |
