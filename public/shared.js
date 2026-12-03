@@ -166,10 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialisation du modal QR Code & Partage
   initQrModal();
 
-  // Initialisation du menu de téléchargement du CV (FR / EN)
-  initCvDropdown();
-
-
   // Initialisation du Command Palette avec moteur plein texte
   initCommandPalette();
 });
@@ -856,64 +852,3 @@ function initCommandPalette() {
   // Rendu initial par défaut
   renderSearchResults("");
 }
-
-/**
- * =========================================================================
- * Dropdown de téléchargement du CV en Français et Anglais
- * =========================================================================
- */
-function initCvDropdown() {
-  const wrapper = document.getElementById("cvDropdownWrapper");
-  const btn = document.getElementById("cvDropdownBtn");
-  const popover = document.getElementById("cvMenuPopover");
-  if (!wrapper || !btn || !popover) return;
-
-  // Clic sur le bouton principal : toggle du menu
-  btn.addEventListener("click", (e) => {
-    // Si l'utilisateur clique directement sur un badge de langue (FR ou EN)
-    const langBadge = e.target.closest("[data-dl-lang]");
-    if (langBadge) {
-      e.stopPropagation();
-      const lang = langBadge.getAttribute("data-dl-lang");
-      const file = lang === "en" ? "RESUME_ANASS_ASRIR.pdf" : "CV_ANASS_ASRIR.pdf";
-      const filename = lang === "en" ? "RESUME_ANASS_ASRIR.pdf" : "CV_ANASS_ASRIR.pdf";
-      const a = document.createElement("a");
-      a.href = file;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      if (typeof showToast === "function") {
-        showToast(lang === "en" ? "✓ English Resume download started!" : "✓ Téléchargement du CV en Français lancé !");
-      }
-      return;
-    }
-
-    const isOpen = popover.classList.contains("is-open");
-    if (isOpen) {
-      popover.classList.remove("is-open");
-      btn.setAttribute("aria-expanded", "false");
-    } else {
-      popover.classList.add("is-open");
-      btn.setAttribute("aria-expanded", "true");
-    }
-  });
-
-  // Fermer au clic extérieur
-  document.addEventListener("click", (e) => {
-    if (!wrapper.contains(e.target)) {
-      popover.classList.remove("is-open");
-      btn.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  // Fermer avec Escape
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && popover.classList.contains("is-open")) {
-      popover.classList.remove("is-open");
-      btn.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-
