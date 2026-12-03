@@ -5,7 +5,7 @@ import { courses, playlist, syllabus } from '../src/data/formations';
 import { pitch, sectionLinks } from '../src/data/home';
 import { projectCategories, projects } from '../src/data/projects';
 import { stacks } from '../src/data/stacks';
-import { localizePath } from '../src/i18n';
+import { alternatePath, localizePath } from '../src/i18n';
 import { ui } from '../src/i18n/ui';
 
 const en = ui.en;
@@ -177,4 +177,22 @@ test.describe('English blog', () => {
       expect((await request.get(`/en/blog/${slug}`)).status()).toBe(200);
     }
   });
+});
+
+test('the other language of a page is the same page', () => {
+  expect(alternatePath('/', 'en')).toBe('/en');
+  expect(alternatePath('/en', 'fr')).toBe('/');
+  expect(alternatePath('/about', 'en')).toBe('/en/about');
+  expect(alternatePath('/en/blog/cockpit-qualite-e2e-plateforme-tms', 'fr')).toBe(
+    '/blog/cockpit-qualite-e2e-plateforme-tms',
+  );
+});
+
+test('the language switch stays hidden in production until English is published', async ({
+  page,
+}) => {
+  for (const path of ['/', '/about', '/en', '/en/about']) {
+    await page.goto(path);
+    await expect(page.locator('.site-lang')).toHaveCount(0);
+  }
 });

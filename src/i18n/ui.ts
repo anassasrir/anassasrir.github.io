@@ -15,6 +15,8 @@ const fr = {
     search: 'Recherche',
     searchShortcut: 'Recherche (Ctrl K)',
     searchShortcutMac: 'Recherche (⌘K)',
+    language: 'Langue',
+    switchLanguage: 'Read this page in English',
   },
   contact: {
     title: 'Envoyer un message',
@@ -84,6 +86,8 @@ const en: UiText = {
     search: 'Search',
     searchShortcut: 'Search (Ctrl K)',
     searchShortcutMac: 'Search (⌘K)',
+    language: 'Language',
+    switchLanguage: 'Lire cette page en français',
   },
   contact: {
     title: 'Send a message',
