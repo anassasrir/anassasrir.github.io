@@ -20,6 +20,19 @@ pnpm install
 pnpm dev        # http://localhost:3000 (also prints a LAN URL for mobile testing)
 ```
 
+## Tests
+
+Playwright, desktop (1440×900) and mobile (Pixel 7) projects. The test server is started automatically on port 4310.
+
+```sh
+pnpm exec playwright install chromium   # first time only
+pnpm test          # smoke tests + visual regression against the baselines
+pnpm test:update   # regenerate the visual baselines (only after an intended design change)
+pnpm test:report   # open the last HTML report
+```
+
+Baselines live in `tests/visual.spec.ts-snapshots/` and are OS-specific (`-win32` today).
+
 ## Structure
 
 | Path | Purpose |
