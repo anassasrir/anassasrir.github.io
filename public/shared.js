@@ -181,8 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
  * Gestion du Popup Modal Formulaire de Contact (Linear Style)
  */
 function initContactModal() {
-  ensureContactModalHtml();
-
   const modal = document.getElementById("contactModal");
   if (!modal) return;
 
@@ -436,109 +434,6 @@ function initContactModal() {
 /**
  * Assure que le markup du modal de contact est présent sur la page
  */
-function ensureContactModalHtml() {
-  if (document.getElementById("contactModal")) return;
-
-  const modalHtml = `
-    <div id="contactModal" class="contact-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-      <div class="contact-modal-card">
-        <div class="contact-modal-header">
-          <div class="contact-modal-title-group">
-            <div class="contact-modal-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </div>
-            <div>
-              <h3 id="contactModalTitle" class="contact-modal-title">Envoyer un message</h3>
-              <p class="contact-modal-subtitle">Une opportunité, un projet ou une question ? Écrivez-moi directement.</p>
-            </div>
-          </div>
-          <button type="button" class="contact-modal-close" id="closeContactModal" aria-label="Fermer la fenêtre">
-            <span class="cmd-kbd-badge">ESC</span>
-          </button>
-        </div>
-
-        <div class="contact-modal-body">
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="contact-form-grid">
-              <div class="contact-field">
-                <label for="contactName">Votre Nom / Société <span class="required">*</span></label>
-                <input
-                  type="text"
-                  id="contactName"
-                  name="name"
-                  placeholder="Ex: Thomas Laurent"
-                  required
-                  autocomplete="name"
-                />
-                <span class="contact-field-error" id="nameError"></span>
-              </div>
-
-              <div class="contact-field">
-                <label for="contactEmail">Votre Adresse Email <span class="required">*</span></label>
-                <input
-                  type="email"
-                  id="contactEmail"
-                  name="email"
-                  placeholder="Ex: thomas@entreprise.com"
-                  required
-                  autocomplete="email"
-                />
-                <span class="contact-field-error" id="emailError"></span>
-              </div>
-            </div>
-
-            <div class="contact-field">
-              <label for="contactSubject">Objet du message</label>
-              <input
-                type="text"
-                id="contactSubject"
-                name="subject"
-                placeholder="Ex: Mission SDET, Collaboration, Question tech..."
-              />
-            </div>
-
-            <div class="contact-field">
-              <label for="contactMessage">Votre Message <span class="required">*</span></label>
-              <textarea
-                id="contactMessage"
-                name="message"
-                rows="4"
-                placeholder="Décrivez votre besoin, votre projet ou votre question..."
-                required
-              ></textarea>
-              <span class="contact-field-error" id="messageError"></span>
-            </div>
-
-            <div id="contactFormError" class="contact-form-alert error" style="display: none;"></div>
-
-            <div class="contact-form-footer">
-              <button type="button" class="contact-btn-ghost" id="cancelContactBtn">Annuler</button>
-              <button type="submit" class="contact-btn-primary" id="submitContactBtn">
-                <span class="btn-text">Envoyer le message</span>
-                <span class="btn-spinner" style="display: none;"></span>
-              </button>
-            </div>
-          </form>
-
-          <div id="contactSuccessState" class="contact-success-state" style="display: none;">
-            <div class="success-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <h4>Message envoyé avec succès !</h4>
-            <p>Merci pour votre message. Je vous répondrai dans les plus brefs délais sur votre adresse email.</p>
-            <button type="button" class="contact-btn-primary" id="closeSuccessBtn">Fermer</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.insertAdjacentHTML("beforeend", modalHtml);
-}
 
 /**
  * Gestion du Modal QR Code & Partage (Linear Style)
