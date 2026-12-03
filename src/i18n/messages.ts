@@ -21,6 +21,12 @@ const fr = {
   qr: {
     copied: 'Lien du portfolio copié dans le presse-papier !',
   },
+  game: {
+    soundOff: 'Couper le son',
+    soundOn: 'Activer le son',
+    allCaptured: "🏆 Impressionnant ! Vous avez exploré toutes les stacks techniques d'Anass !",
+    reset: 'Arène réinitialisée. Prêt pour la chasse aux stacks !',
+  },
 };
 
 type Messages = typeof fr;
@@ -44,6 +50,12 @@ const en: Messages = {
   },
   qr: {
     copied: 'Portfolio link copied to the clipboard!',
+  },
+  game: {
+    soundOff: 'Mute sound',
+    soundOn: 'Turn sound on',
+    allCaptured: "🏆 Impressive! You've explored all of Anass's tech stacks!",
+    reset: 'Arena reset. Ready to hunt the stacks!',
   },
 };
 

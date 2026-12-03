@@ -2,13 +2,37 @@
 // Catch My Stack game: logos of the stacks drift in the arena; hover to see where each one
 // was used, click to capture it. Logic in src/scripts/stack-hunter.ts.
 import { stacks } from '../data/stacks';
+import { asLocale, localizePath } from '../i18n';
+
+const lang = asLocale(Astro.currentLocale);
+const fr = {
+  label: 'Catch My Stack - Technologies maîtrisées',
+  arena: 'Arène Interactive',
+  sound: 'Activer / Couper les sons',
+  resetTitle: 'Réinitialiser les stacks',
+  reset: "Réinitialiser l'arène",
+  capture: (name: string) => `${name} — Cliquez pour capturer !`,
+  link: 'Voir le poste & les réalisations',
+  legendCapture: 'Cliquez ou tapez sur un logo pour le capturer et le figer',
+  legendHover: "Survolez une stack pour révéler les projets et métriques d'usage",
+  legendCaptured: 'Stack capturée & figée',
+};
+const en: typeof fr = {
+  label: 'Catch My Stack - Technologies I master',
+  arena: 'Interactive Arena',
+  sound: 'Turn sound on / off',
+  resetTitle: 'Reset the stacks',
+  reset: 'Reset the arena',
+  capture: (name) => `${name} — Click to capture!`,
+  link: 'See the role & achievements',
+  legendCapture: 'Click or tap a logo to capture and freeze it',
+  legendHover: 'Hover over a stack to reveal the projects and usage metrics',
+  legendCaptured: 'Stack captured & frozen',
+};
+const text = { fr, en }[lang];
 ---
 
-<section
-  class="stack-hunter-section dedicated"
-  id="stackHunter"
-  aria-label="Catch My Stack - Technologies maîtrisées"
->
+<section class="stack-hunter-section dedicated" id="stackHunter" aria-label={text.label}>
   <div class="stack-hunter-card">
     <div class="sh-header">
       <div class="sh-title-group">
@@ -18,7 +42,7 @@ import { stacks } from '../data/stacks';
           </svg>
         </div>
         <div class="sh-title-text-wrap">
-          <span class="sh-title">Arène Interactive</span>
+          <span class="sh-title">{text.arena}</span>
         </div>
       </div>
 
@@ -27,8 +51,8 @@ import { stacks } from '../data/stacks';
           type="button"
           class="sh-control-btn"
           id="shSoundToggle"
-          title="Activer / Couper les sons"
-          aria-label="Activer / Couper les sons"
+          title={text.sound}
+          aria-label={text.sound}
         >
           <span id="shSoundIcon">🔊</span>
         </button>
@@ -36,8 +60,8 @@ import { stacks } from '../data/stacks';
           type="button"
           class="sh-control-btn"
           id="shResetBtn"
-          title="Réinitialiser les stacks"
-          aria-label="Réinitialiser l'arène"
+          title={text.resetTitle}
+          aria-label={text.reset}
         >
           <span>↺</span>
         </button>
@@ -47,7 +71,7 @@ import { stacks } from '../data/stacks';
     <div class="sh-arena-wrap sh-arena-large" id="shArenaWrap">
       <div class="sh-arena-grid" id="shArena">
         {stacks.map(({ id, name, icon }) => (
-          <div class="sh-item" title={`${name} — Cliquez pour capturer !`} data-id={id}>
+          <div class="sh-item" title={text.capture(name)} data-id={id}>
             <img src={icon} alt={name} class="sh-icon-img" loading="eager" draggable="false" />
           </div>
         ))}
@@ -84,8 +108,8 @@ import { stacks } from '../data/stacks';
         </template>
 
         <div class="sh-popover-footer">
-          <a href="/about" class="sh-popover-link" id="shPopoverLink">
-            <span>Voir le poste & les réalisations</span>
+          <a href={localizePath('/about', lang)} class="sh-popover-link" id="shPopoverLink">
+            <span>{text.link}</span>
             <span class="sh-link-arrow">→</span>
           </a>
         </div>
@@ -95,15 +119,15 @@ import { stacks } from '../data/stacks';
     <div class="sh-legend">
       <div class="sh-legend-item">
         <span class="sh-legend-dot primary">●</span>
-        <span>Cliquez ou tapez sur un logo pour le capturer et le figer</span>
+        <span>{text.legendCapture}</span>
       </div>
       <div class="sh-legend-item">
         <span class="sh-legend-dot accent">●</span>
-        <span>Survolez une stack pour révéler les projets et métriques d'usage</span>
+        <span>{text.legendHover}</span>
       </div>
       <div class="sh-legend-item">
         <span class="sh-legend-dot success">✓</span>
-        <span>Stack capturée & figée</span>
+        <span>{text.legendCaptured}</span>
       </div>
     </div>
   </div>

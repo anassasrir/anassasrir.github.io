@@ -14,7 +14,9 @@ test('hovering a stack shows where it was used', async ({ page }) => {
   await expect(popover).toHaveClass(/is-visible/);
   await expect(popover.locator('#shPopoverTitle')).toHaveText(first.name);
   await expect(popover.locator('.sh-popover-exp-item')).toHaveCount(first.experiences.length);
-  await expect(popover.locator('.sh-exp-company').first()).toHaveText(first.experiences[0].label);
+  await expect(popover.locator('.sh-exp-company').first()).toHaveText(
+    first.experiences[0].label.fr,
+  );
   await expect(popover.locator('#shPopoverLink')).toHaveAttribute('href', first.link);
 });
 

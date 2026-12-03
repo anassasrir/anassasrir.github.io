@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { keyFigures, skillFamilies } from '../src/data/about';
 import { experiences } from '../src/data/experiences';
 import { pitch, sectionLinks } from '../src/data/home';
+import { stacks } from '../src/data/stacks';
 import { localizePath } from '../src/i18n';
 import { ui } from '../src/i18n/ui';
 
@@ -87,4 +88,15 @@ test.describe('English career page', () => {
     await expect(active).toHaveAttribute('href', '/en/about');
     await expect(page.locator('.site-brand')).toHaveAttribute('href', '/en');
   });
+});
+
+test('the English game describes the stacks in English', async ({ page }) => {
+  await page.goto('/en/catch-my-stack');
+  const [first] = stacks;
+  await page.locator(`.sh-item[data-id="${first.id}"]`).dispatchEvent('mouseenter');
+  const popover = page.locator('#shPopover');
+  await expect(popover.locator('#shPopoverRole')).toHaveText(first.role.en);
+  await expect(popover.locator('#shPopoverLink')).toHaveAttribute('href', `/en${first.link}`);
+  await page.locator('#shResetBtn').click();
+  await expect(page.locator('#toastMsg')).toHaveText(/Arena reset/);
 });
