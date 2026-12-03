@@ -14,8 +14,9 @@ export default defineConfig({
   },
   expect: {
     toHaveScreenshot: {
-      // Small anti-aliasing differences between runs are tolerated, layout shifts are not
-      maxDiffPixelRatio: 0.01,
+      // Renders are pixel-stable on the same OS, so any changed pixel fails.
+      // A 1% ratio let a full hero text change (~1,000 px) pass unnoticed.
+      maxDiffPixels: 0,
       animations: 'disabled',
     },
   },
