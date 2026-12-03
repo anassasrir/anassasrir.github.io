@@ -1,0 +1,16 @@
+# Git hooks, installed automatically by `pnpm install`. Docs: https://lefthook.dev/configuration/
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: '*.{astro,ts,js,mjs,cjs,json,md,yml,yaml,css}'
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: eslint
+      glob: '*.{astro,ts,js,mjs}'
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
+
+    - name: stylelint
+      glob: '*.{css,astro}'
+      run: pnpm exec stylelint --allow-empty-input {staged_files}

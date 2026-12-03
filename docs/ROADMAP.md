@@ -4,32 +4,33 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 1a terminée (PR #3).
+**Dernière mise à jour :** 2026-12-03, Phase 1b terminée (PR #4) ; intitulé unique tranché.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 1b : outillage qualité** (`.gitattributes`, Prettier, ESLint, Stylelint, hooks), à démarrer sur `main` **après le merge de la PR #3** et la vérification de son déploiement.
+**Lot 2b : appliquer l'intitulé unique** sur `main` **après le merge de la PR #4**, puis **Phase 2 : modèle de contenu**.
 
 ---
 
 ## Décisions prises
 
-| Date | Décision |
-| --- | --- |
-| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages) |
-| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/` |
-| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates |
-| 2026-12-03 | Gestionnaire de paquets : **pnpm** |
-| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit) |
-| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr) |
-| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile) |
-| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés |
+| Date       | Décision                                                                                                                                                                                                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages)                                                                                                                                                                                                                             |
+| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/`                                                                                                                                                                                                                                         |
+| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates                                                                                                                                                                                                                     |
+| 2026-12-03 | Gestionnaire de paquets : **pnpm**                                                                                                                                                                                                                                                        |
+| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit)                                                                                                                                                                                                                |
+| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr)                                                                                                                                                                                       |
+| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile)                                                                                                                                                                                                                 |
+| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés                                                                                                                                    |
+| 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat |
 
 ## Décisions en attente (à trancher par Anass)
 
-- [ ] **Intitulé principal unique** : aujourd'hui « Senior QA Engineer | Test Automation » (hero), « Senior SDET Architect & Builder » (title) et « Head of QA / Lead SDET Architect » (timeline). Lequel garder ?
+- [x] **Intitulé principal unique** : tranché le 2026-12-03 (voir « Décisions prises »)
 - [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
 - [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne.
 
@@ -45,6 +46,14 @@
 - [x] `serve.js` : bascule automatique sur un port libre si 3000 est pris
 - [x] Données d'activité GitLab Anatec (`data/activity/anatec.json`)
 - [x] **Merge de la PR #1** et vérification du déploiement (logos et QR servis en production)
+
+## Lot 2b : appliquer l'intitulé unique (petite PR, avant la Phase 2)
+
+- [ ] Accueil : onglet, meta description et accroche (`.hero-profession`)
+- [ ] Meta descriptions de `about` et `catch-my-stack`
+- [ ] `shared.js` : entrées de l'index de recherche et sous-titre de la fenêtre QR
+- [ ] Régénérer les captures visuelles concernées (changement voulu) et les relire
+- [ ] Optionnel, à confirmer par Anass : supports perso de `tools/qr` (carte digitale, signature mail, pass wallet), à re-rendre en PNG
 
 ## Lot 2 : baselines visuelles (filet de sécurité) ✅ (PR #2)
 
@@ -71,14 +80,19 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 - [x] Supprimer `serve.js` ; Playwright tourne sur `astro build` + `astro preview`
 - [x] **Déploiement : publier `dist/` uniquement** (avancé depuis la Phase 5, obligatoire dès que les fichiers quittent la racine)
 - [x] `pnpm test` reste vert **sans régénérer les captures** (32/32) et les 6 pages construites sont identiques octet pour octet aux originales
-- [ ] Après merge : vérifier le déploiement (le workflow publie `dist/` ; plus de `tests/`, `docs/`, `tools/` en ligne)
+- [x] Après merge : déploiement vérifié (pages en ligne identiques aux sources ; `tests/`, `docs/`, `tools/`, `src/`, `package.json` en 404)
 
-### 1b : outillage qualité
+### 1b : outillage qualité ✅ (PR #4)
 
-- [ ] `.gitattributes` (`* text=auto eol=lf`) pour supprimer les avertissements CRLF/LF
-- [ ] ESLint (+ `eslint-plugin-astro`), Stylelint, Prettier (+ `prettier-plugin-astro`)
-- [ ] Hooks pre-commit (lefthook ou husky + lint-staged)
-- [ ] Scripts `lint`, `format`
+Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `tools/` sont **exclus** du formatage et du lint : ils seront réécrits en Phase 3, les reformater maintenant produirait des diffs énormes sans valeur.
+
+- [x] `.gitattributes` (`* text=auto eol=lf`, binaires marqués) pour supprimer les avertissements CRLF/LF
+- [x] Prettier (+ `prettier-plugin-astro`)
+- [x] ESLint en flat config (+ `typescript-eslint`, `eslint-plugin-astro`)
+- [x] Stylelint (`stylelint-config-standard`), prêt pour les `<style>` des composants
+- [x] Hooks pre-commit avec lefthook (format + lint des fichiers indexés)
+- [x] Scripts `lint`, `format`, `format:check`
+- [x] **CI minimale sur les PR** (`ci.yml` : lint, check, build), avancée depuis la Phase 5 ; tests Playwright en CI toujours en Phase 5 (captures Linux)
 
 ## Phase 2 : modèle de contenu (source unique)
 
@@ -92,8 +106,8 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 ## Phase 3 : portage des pages (rendu identique)
 
 - [ ] `BaseLayout.astro` (head, meta, fond, footer, toast)
-- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) *(déplacé depuis la Phase 1 : ça touche au rendu, donc à faire avec le layout)*
-- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN *(issu de l'étude)*
+- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) _(déplacé depuis la Phase 1 : ça touche au rendu, donc à faire avec le layout)_
+- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN _(issu de l'étude)_
 - [ ] Porter page par page : accueil, parcours, projets, formations, case study TMS, catch-my-stack
 - [ ] Découper `shared.js` en modules chargés uniquement là où ils servent
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
@@ -126,7 +140,7 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 - [ ] OG/Twitter + image OG par page, canonical, sitemap, `robots.txt`, 404 localisée, JSON-LD `Person`
 - [ ] `prefers-reduced-motion`, focus trap des modales, `aria-modal`, focus visible, contraste de `--text-muted`
 
-## Phase 7 : UX et contenu *(issue de l'étude)*
+## Phase 7 : UX et contenu _(issue de l'étude)_
 
 - [ ] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), la case study TMS en vitrine ; le reste de la navigation passe dans le header
 - [ ] Visuels sur les cartes projets (images tirées des vidéos TMS, captures)
@@ -138,9 +152,10 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 
 ## Journal des lots
 
-| Date | Lot | PR | Notes |
-| --- | --- | --- | --- |
-| 2026-12-03 | Phase 0 : nettoyage | #1 | 9 commits ; logos officiels ; correctif de port de `serve.js` |
-| 2026-12-03 | Étude site + archi | #1 | `docs/ETUDE-SITE.md`, ajout de la Phase 7 |
-| 2026-12-03 | Lot 2 : baselines visuelles | #2 | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update` |
-| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3 | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures |
+| Date       | Lot                                       | PR  | Notes                                                                                                                               |
+| ---------- | ----------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                                                       |
+| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                                                           |
+| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                            |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                               |
+| 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3 |
