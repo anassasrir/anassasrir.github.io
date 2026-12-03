@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { experiences } from '../src/data/experiences';
-import { playlist } from '../src/data/formations';
+import { playlist, playlistTotal } from '../src/data/formations';
 import { searchIndex } from '../src/data/search-index';
 import { stacks } from '../src/data/stacks';
 
@@ -39,6 +39,14 @@ test('the formations playlist lists every video', async ({ page }) => {
   await page.goto('/formations');
   await page.locator('[data-open-course]').first().click();
   await expect(page.locator('#playlistQueueList .yt-queue-item')).toHaveCount(playlist.length);
+  await expect(page.locator('#queueVideoCounter')).toHaveText(
+    `${playlist.length} Modules • +${playlistTotal()} au total`,
+  );
+});
+
+test('the playlist total is computed from the durations', () => {
+  expect(playlistTotal()).toBe('3h55');
+  expect(playlistTotal([{ duration: '59:59' }, { duration: '00:01' }])).toBe('1h00');
 });
 
 test('stacks only link to existing jobs', async ({ page }) => {

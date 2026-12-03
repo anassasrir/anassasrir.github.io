@@ -222,3 +222,13 @@ export const formationsSearch = {
   ]
 },
 } as const satisfies Record<string, SearchText>;
+
+/** Total length of the playlist, rounded down to the minute, e.g. "3h55" */
+export function playlistTotal(videos: readonly Pick<Video, 'duration'>[] = playlist): string {
+  const seconds = videos.reduce((sum, { duration }) => {
+    const [min, sec] = duration.split(':').map(Number);
+    return sum + min * 60 + sec;
+  }, 0);
+  const minutes = Math.floor(seconds / 60);
+  return `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`;
+}

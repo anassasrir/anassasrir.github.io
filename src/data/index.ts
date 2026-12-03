@@ -1,4 +1,4 @@
-import { playlist } from './formations';
+import { playlist, playlistTotal } from './formations';
 import { profile } from './profile';
 import { searchIndex } from './search-index';
 import { stacks } from './stacks';
@@ -20,5 +20,6 @@ export function legacyPortfolioData() {
       experiences: experiences.map(({ label, metric }) => ({ company: label, metric })),
     })),
     playlist,
+    playlistTotal: playlistTotal(),
   };
 }

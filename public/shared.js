@@ -1709,7 +1709,7 @@ function initFormationsPage() {
 
   function renderQueue() {
     if (!queueList) return;
-    if (queueCounter) queueCounter.textContent = `${PLAYLIST_VIDEOS.length} Modules • +3h45 au total`;
+    if (queueCounter) queueCounter.textContent = `${PLAYLIST_VIDEOS.length} Modules • +${window.PORTFOLIO_DATA.playlistTotal} au total`;
 
     queueList.innerHTML = PLAYLIST_VIDEOS.map((item, idx) => {
       const isActive = idx === currentVideoIndex;
