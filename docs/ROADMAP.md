@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 2b terminé (PR #5).
+**Dernière mise à jour :** 2026-12-03, Phase 2 terminée (PR #8).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 2 : modèle de contenu**, à démarrer sur `main` **après le merge de la PR #5**.
+**Phase 3 : portage des pages**, à démarrer sur `main` **après le merge de la PR #8**. Commencer par `BaseLayout.astro` + `Header.astro`, puis une page par PR.
 
 ---
 
@@ -32,6 +32,7 @@
 
 - [x] **Intitulé principal unique** : tranché le 2026-12-03 (voir « Décisions prises »)
 - [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
+- [ ] **Durée totale de la formation** : la page affiche « +3h45 », mais la somme des 16 durées de `src/data/formations.ts` donne 3h55. Lesquelles sont justes ? (en Phase 3, le total sera calculé à partir des durées)
 - [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne.
 
 ---
@@ -95,14 +96,19 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 - [x] Scripts `lint`, `format`, `format:check`
 - [x] **CI minimale sur les PR** (`ci.yml` : lint, check, build), avancée depuis la Phase 5 ; tests Playwright en CI toujours en Phase 5 (captures Linux)
 
-## Phase 2 : modèle de contenu (source unique)
+## Phase 2 : modèle de contenu (source unique) ✅ (PR #8)
 
-- [ ] Collection `experiences` (entreprise, logo, rôle, période, puces, métriques **avec contexte**, stack, `activity` optionnel → `data/activity/<id>.json`)
-- [ ] Collection `projects` (catégorie, liens, tags, **`cover`** image)
-- [ ] Collection `formations` (playlist : vidéos et durées, aujourd'hui `PLAYLIST_VIDEOS` dans `shared.js`)
-- [ ] Collection `stacks` (Stack Hunter) **reliée aux `experiences` par identifiant** (aujourd'hui les entreprises sont écrites en texte libre)
-- [ ] `profile.ts` : **intitulé unique**, accroche, date de début de carrière, réseaux, email, clé Web3Forms (`PUBLIC_WEB3FORMS_KEY`)
-- [ ] Index de recherche généré au build (`search-index.{fr,en}.json`) à partir des collections, en réutilisant `normalizeText` / `matchToken` / `extractSnippet`
+Principe : les données que `shared.js` contenait en dur sont désormais définies dans `src/data/` ; le build génère `/portfolio-data.js` (`window.PORTFOLIO_DATA`), chargé avant `shared.js` sur chaque page. Les données générées ont été vérifiées **identiques** aux originales (comparaison profonde), et les captures visuelles n'ont pas bougé.
+
+- [x] **Choix : modules TypeScript typés** (`src/data/*.ts`) plutôt que des content collections : l'ordre est conservé (il fixe l'ordre des groupes du ⌘K), les références entre données sont vérifiées par `astro check`, et les tests peuvent importer les données directement
+- [x] `profile.ts` : nom, **intitulé unique**, sous-titre, date de début de carrière, email, réseaux, CV FR/EN, clé Web3Forms. **La clé reste dans le code** : elle est publique par nature (elle n'autorise que l'envoi vers ta boîte), une variable d'environnement n'apporterait rien
+- [x] `experiences.ts` (5 postes, identifiant = ancre de `/about`), `projects.ts` (6 projets, `kind` qa/dev), `formations.ts` (playlist de 16 vidéos), `stacks.ts` (26 technos)
+- [x] Stacks **reliées aux postes par identifiant** (`experience: 'kodehyve'`, 15 usages reliés ; les projets perso gardent un libellé libre)
+- [x] `search-index.ts` : index ⌘K **assemblé au build** à partir des postes, projets et formations (+ pages et actions) ; `shared.js` garde son moteur (`normalizeText` / `matchToken` / `extractSnippet`)
+- [x] `shared.js` : −917 lignes de données en dur
+- [x] `tests/data.spec.ts` : palette ⌘K (toutes les entrées, recherche dans le contenu, mot-clé caché), Stack Hunter (26 technos), playlist (16 vidéos), ancres des postes
+- [ ] **Reporté en Phase 3** : contenu affiché des postes et projets (puces, métriques avec contexte, logos, images `cover`) et `activity` (données GitLab d'Anatec). Ils sont encore dans le HTML des pages : les modéliser maintenant créerait des données que rien n'affiche ni ne vérifie ; ils rejoignent `src/data` au portage de chaque page
+- [ ] **Reporté en Phase 4** : index de recherche par langue (`fr` / `en`)
 
 ## Phase 3 : portage des pages (rendu identique)
 
@@ -161,4 +167,5 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 | 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                               |
 | 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3 |
 | 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                |
-| 2026-12-03 | Lot 2b : supports perso                   | #6  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                 |
+| 2026-12-03 | Lot 2b : supports perso                   | #7  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                 |
+| 2026-12-03 | Phase 2 : modèle de contenu               | #8  | Données de `shared.js` → `src/data` (TS typé), `portfolio-data.js` généré au build, identique à l'original ; 44 tests verts         |
