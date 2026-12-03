@@ -1,16 +1,31 @@
-/** Official logos of the tools named in the articles (public/icons) */
+/** Official logos of the tools named on the site (public/icons) */
 export const tools = {
+  appium: { name: 'Appium', logo: '/icons/appium.svg' },
   cloudflare: { name: 'Cloudflare', logo: '/icons/cloudflare.svg' },
+  csharp: { name: 'C#', logo: '/icons/csharp.svg' },
   cucumber: { name: 'Cucumber', logo: '/icons/cucumber.svg' },
+  cypress: { name: 'Cypress', logo: '/icons/cypress.svg' },
+  dotnet: { name: '.NET', logo: '/icons/dotnet.svg' },
+  githubactions: { name: 'GitHub Actions', logo: '/icons/github-actions.svg' },
   gitlab: { name: 'GitLab', logo: '/icons/gitlab.svg' },
   infisical: { name: 'Infisical', logo: '/icons/infisical.svg' },
+  java: { name: 'Java', logo: '/icons/java.svg' },
+  javascript: { name: 'JavaScript', logo: '/icons/javascript.svg' },
   jira: { name: 'Jira', logo: '/icons/jira.svg' },
+  nextjs: { name: 'Next.js', logo: '/icons/nextjs.svg' },
   playwright: { name: 'Playwright', logo: '/icons/playwright.svg' },
+  postgresql: { name: 'PostgreSQL', logo: '/icons/postgresql.svg' },
+  pwa: { name: 'PWA', logo: '/icons/pwa.svg' },
+  resend: { name: 'Resend', logo: '/icons/resend.svg' },
+  selenium: { name: 'Selenium', logo: '/icons/selenium.svg' },
   sonarqube: { name: 'SonarQube', logo: '/icons/sonarqube.svg' },
   tailwindcss: { name: 'Tailwind CSS', logo: '/icons/tailwindcss.svg' },
   typescript: { name: 'TypeScript', logo: '/icons/typescript.svg' },
+  vercel: { name: 'Vercel', logo: '/icons/vercel.svg' },
+  vite: { name: 'Vite', logo: '/icons/vite.svg' },
   vitest: { name: 'Vitest', logo: '/icons/vitest.svg' },
   vuejs: { name: 'Vue.js', logo: '/icons/vuejs.svg' },
+  webdriverio: { name: 'WebdriverIO', logo: '/icons/webdriverio.svg' },
 } as const satisfies Record<string, { name: string; logo: string }>;
 
 export type ToolId = keyof typeof tools;
