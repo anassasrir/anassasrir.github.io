@@ -12,7 +12,14 @@ export interface Video {
   github: string;
 }
 
-export const playlistUrl = "https://youtube.com/playlist?list=PL4BtVtsdnzadpYqpzXNrArRKXiG1MI6nH&si=esxQyFSGFNbqq2zQ";
+/** YouTube id of the course playlist */
+export const playlistId = 'PL4BtVtsdnzadpYqpzXNrArRKXiG1MI6nH';
+
+export const playlistUrl = `https://youtube.com/playlist?list=${playlistId}&si=esxQyFSGFNbqq2zQ`;
+
+/** Watch page of a video, as part of the playlist */
+export const videoUrl = (videoId: string, index: number) =>
+  `https://www.youtube.com/watch?v=${videoId}&list=${playlistId}&index=${index + 1}`;
 
 /** "Framework de tests automatisés" course, in playlist order */
 export const playlist = [
@@ -223,12 +230,101 @@ export const formationsSearch = {
 },
 } as const satisfies Record<string, SearchText>;
 
-/** Total length of the playlist, rounded down to the minute, e.g. "3h55" */
-export function playlistTotal(videos: readonly Pick<Video, 'duration'>[] = playlist): string {
+/**
+ * Total length of the playlist, rounded down to the minute:
+ * "3h55" (compact) or "3h 55m" (spaced, as on the course card)
+ */
+export function playlistTotal(
+  videos: readonly Pick<Video, 'duration'>[] = playlist,
+  style: 'compact' | 'spaced' = 'compact',
+): string {
   const seconds = videos.reduce((sum, { duration }) => {
     const [min, sec] = duration.split(':').map(Number);
     return sum + min * 60 + sec;
   }, 0);
   const minutes = Math.floor(seconds / 60);
-  return `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`;
+  const hours = Math.floor(minutes / 60);
+  const rest = String(minutes % 60).padStart(2, '0');
+  return style === 'spaced' ? `${hours}h ${rest}m` : `${hours}h${rest}`;
 }
+
+/** Id of the course in the URL: /formations#framework-tests-automatises&v=3 */
+export const courseId = 'framework-tests-automatises';
+
+export interface Course {
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: readonly string[];
+  status: { tone: 'available' | 'upcoming'; icon: string; label: string };
+  preview:
+    | { kind: 'playlist' }
+    | { kind: 'logo'; image: string; alt: string; duration: string; tone: 'slate' | 'indigo' };
+  action:
+    | { kind: 'open-course' }
+    | { kind: 'link'; label: string; url: string }
+    | { kind: 'soon'; label: string };
+}
+
+/** Courses of the catalogue; the first one is the playlist above, the others are planned */
+export const courses = [
+  {
+    title: 'Framework de tests automatisés',
+    subtitle: 'Selenium WebDriver Java & Cucumber BDD',
+    description:
+      "Conception d'un framework d'automatisation industriel de A à Z : principes BDD & 3 Amigos, syntaxe Gherkin, architecture Page Object Model (POM), synchronisation explicite, multi-navigateurs et tests API RestAssured.",
+    tags: ['Java', 'Selenium', 'Cucumber BDD', 'Gherkin', 'Page Object Model', 'RestAssured', 'Maven', 'CI/CD'],
+    status: { tone: 'available', icon: '●', label: 'Formation Complète' },
+    preview: { kind: 'playlist' },
+    action: { kind: 'open-course' },
+  },
+  {
+    title: 'Enterprise Cypress E2E & API Framework',
+    subtitle: 'Automatisation moderne Web & API sous pipeline CI/CD',
+    description:
+      "Architecture d'automatisation haute vélocité pour applications React/Next.js : validation d'APIs REST, mocking réseau, pattern App Actions, exécution parallèle et reporting Allure sous GitHub Actions.",
+    tags: ['Cypress', 'TypeScript', 'API REST', 'GitHub Actions', 'Allure'],
+    status: { tone: 'upcoming', icon: '⏳', label: 'En production • Q1 2027' },
+    preview: { kind: 'logo', image: 'icons/cypress.svg', alt: 'Cypress Logo', duration: '5 Modules • ~1h 30m', tone: 'slate' },
+    action: { kind: 'link', label: 'Explorer le projet GitHub', url: 'https://github.com/anassasrir/cypress-tests' },
+  },
+  {
+    title: 'Playwright Architecture & Multi-Browser',
+    subtitle: 'Tests résilients, auto-waiting et traçabilité avancée',
+    description:
+      "Maîtriser Playwright pour l'ingénierie QA moderne : parallélisation native multi-workers, émulation mobile (iOS / Android), tests visuels de non-régression et débogage via le Trace Viewer.",
+    tags: ['Playwright', 'TypeScript', 'Multi-Browser', 'Trace Viewer', 'Mobile Emulation'],
+    status: { tone: 'upcoming', icon: '💡', label: 'Prochainement • 2027' },
+    preview: { kind: 'logo', image: 'icons/playwright.svg', alt: 'Playwright Logo', duration: '4 Modules • ~1h 15m', tone: 'indigo' },
+    action: { kind: 'soon', label: 'Bientôt disponible' },
+  },
+] as const satisfies readonly Course[];
+
+/** Syllabus of the course; `backticks` mark a Gherkin keyword */
+export const syllabus = [
+  {
+    title: 'Principes du Behavior-Driven Development (BDD)',
+    description:
+      "Comprendre la philosophie BDD, les 3 Amigos (Product, Dev, QA) et comment la clarté des spécifications évite les anomalies dès l'origine.",
+  },
+  {
+    title: 'Syntaxe Gherkin & Rédaction de Scénarios',
+    description:
+      'Maîtriser les mots-clés `Given`, `When`, `Then`, `Scenario Outline` et tables de données (Examples) compréhensibles par tous.',
+  },
+  {
+    title: 'Architecture Page Object Model (POM)',
+    description:
+      'Structuration modulaire et découplage strict entre les sélecteurs graphiques, les actions utilisateurs et les assertions de test.',
+  },
+  {
+    title: 'Step Definitions & Liaisons Selenium',
+    description:
+      "Implémentation propre du code d'automatisation, synchronisation dynamique (Explicit Waits) et gestion des états de session.",
+  },
+  {
+    title: "Rapports d'Exécution & Bonnes Pratiques CI/CD",
+    description:
+      "Génération de rapports visuels détaillés (Cucumber HTML Reports), capture d'écrans automatique sur échec et exécution en pipeline CI.",
+  },
+] as const satisfies readonly { title: string; description: string }[];
