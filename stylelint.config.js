@@ -9,7 +9,12 @@ export default {
   },
   overrides: [
     // Lint the <style> blocks of Astro components
-    { files: ['**/*.astro'], customSyntax: 'postcss-html' },
+    {
+      files: ['**/*.astro'],
+      customSyntax: 'postcss-html',
+      // :global() reaches markup the component does not own (HTML inserted with set:html)
+      rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }] },
+    },
   ],
   // Legacy stylesheets are split and rewritten during Phase 3
   ignoreFiles: ['dist/**', 'public/**', 'src/legacy/**', 'tools/**', 'scratch/**'],

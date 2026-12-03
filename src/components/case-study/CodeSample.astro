@@ -1,0 +1,129 @@
+---
+// Code sample of the case study, with its file name and a copy button.
+// `code` is a hand-highlighted sample from src/data/snippets (trusted HTML, whitespace kept).
+interface Props {
+  lang: string;
+  title: string;
+  code: string;
+}
+
+const { lang, title, code } = Astro.props;
+---
+
+<div class="cs-code-box">
+  <div class="cs-code-topbar">
+    <span class="cs-code-title">
+      <span class="cs-code-lang">{lang}</span>
+      <span>{title}</span>
+    </span>
+    <button class="cs-code-copy-btn">Copier</button>
+  </div>
+  <pre class="cs-code-content"><code set:html={code.trimEnd()} /></pre>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cs-code-copy-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const code = button.closest('.cs-code-box')?.querySelector('code');
+      if (!code) return;
+      await navigator.clipboard.writeText(code.innerText);
+      const label = button.textContent;
+      button.textContent = 'Copié !';
+      button.classList.add('is-copied');
+      setTimeout(() => {
+        button.textContent = label;
+        button.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .cs-code-box {
+    background: #08090d;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .cs-code-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    background: rgb(255 255 255 / 3%);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cs-code-title {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .cs-code-lang {
+    color: #818cf8;
+    font-weight: 600;
+  }
+
+  .cs-code-copy-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .cs-code-copy-btn:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 8%);
+  }
+
+  /* Green while the copy is confirmed, hovered or not */
+  .cs-code-copy-btn.is-copied {
+    color: #34d399;
+  }
+
+  .cs-code-content {
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    color: #e2e8f0;
+    white-space: pre;
+  }
+
+  /* Tokens of the highlighted sample (inserted as HTML, so not scoped) */
+  .cs-code-content :global(.kw) {
+    color: #f472b6;
+    font-weight: 600;
+  }
+
+  .cs-code-content :global(.tag) {
+    color: #a78bfa;
+  }
+
+  .cs-code-content :global(.str) {
+    color: #34d399;
+  }
+
+  .cs-code-content :global(.cmt) {
+    color: #64748b;
+    font-style: italic;
+  }
+
+  .cs-code-content :global(.fn) {
+    color: #38bdf8;
+  }
+
+  .cs-code-content :global(.num) {
+    color: #fbbf24;
+  }
+</style>
