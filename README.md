@@ -51,15 +51,16 @@ Baselines live in `tests/visual.spec.ts-snapshots/` and are OS-specific (`-win32
 
 ## Structure
 
-| Path               | Purpose                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------- |
-| `src/pages/`       | Routes, rendered from the data with their own styles                                                      |
-| `src/components/`  | Shared parts (header, footer, contact form, search palette...) and page parts (case study chapters...)    |
-| `src/data/`        | Content: profile, jobs, projects, courses, case study...; `snippets/` holds hand-highlighted code samples |
-| `src/scripts/`     | Typed page scripts (timeline, courses, game, CV menu, table of contents)                                  |
-| `public/`          | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait              |
-| `astro.config.mjs` | Site URL, output format and redirects of old short URLs (`/parcours`, `/projets`, `/tms`, `/case-study`)  |
-| `tests/`           | Playwright specs and visual baselines                                                                     |
-| `data/activity/`   | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed  |
-| `tools/qr/`        | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs`      |
-| `docs/`            | Roadmap and site study                                                                                    |
+| Path                   | Purpose                                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| `src/pages/`           | Routes, rendered from the data with their own styles                                                      |
+| `src/components/`      | Shared parts (header, footer, contact form, search palette...) and page parts (case study chapters...)    |
+| `src/data/`            | Content: profile, jobs, projects, courses, case study...; `snippets/` holds hand-highlighted code samples |
+| `src/scripts/`         | Typed page scripts (timeline, courses, game, CV menu, table of contents)                                  |
+| `public/`              | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait              |
+| `astro.config.mjs`     | Site URL, output format and redirects of old short URLs (`/parcours`, `/projets`, `/tms`, `/case-study`)  |
+| `tests/`               | Playwright specs and visual baselines                                                                     |
+| `data/activity/`       | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed  |
+| `tools/qr/`            | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs`      |
+| `tools/video-posters/` | Poster frames of the demo videos: `node tools/video-posters/generate.mjs`                                 |
+| `docs/`                | Roadmap and site study                                                                                    |
