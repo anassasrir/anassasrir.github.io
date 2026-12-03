@@ -1,6 +1,7 @@
 ---
+import CvMenu from '../components/CvMenu.astro';
 import Footer from '../components/Footer.astro';
-import { cvVersions, pitch, sectionLinks, socialLinks } from '../data/home';
+import { pitch, sectionLinks, socialLinks } from '../data/home';
 import { profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -65,62 +66,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
           </div>
 
           <div class="hero-btn-row hero-actions-dual-row">
-            <div class="cv-dropdown-wrapper" id="cvDropdownWrapper">
-              <button
-                type="button"
-                class="social-button cv-main-btn"
-                id="cvDropdownBtn"
-                title="Télécharger mon CV (Français & Anglais)"
-                aria-expanded="false"
-                aria-haspopup="true"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span class="cv-btn-label-desktop">Télécharger mon CV</span>
-                <span class="cv-btn-label-mobile">Mon CV</span>
-                <span class="cv-badge-group">
-                  {cvVersions.map((cv) => (
-                    <span
-                      class="cv-badge-lang"
-                      data-dl-lang={cv.lang}
-                      data-file={cv.file}
-                      data-toast={cv.toast}
-                      title={cv.badgeTitle}
-                    >
-                      {cv.lang.toUpperCase()}
-                    </span>
-                  ))}
-                </span>
-              </button>
-
-              <div
-                class="cv-menu-popover"
-                id="cvMenuPopover"
-                role="menu"
-                aria-label="Choisir la langue du CV"
-              >
-                <div class="cv-menu-header">
-                  <span class="cv-menu-header-dot">●</span>
-                  <span>Sélectionner la version (PDF)</span>
-                </div>
-                {cvVersions.map((cv) => (
-                  <a href={`/${cv.file}`} download={cv.file} class="cv-menu-item" role="menuitem">
-                    <img
-                      src={cv.flag.src}
-                      alt={cv.flag.alt}
-                      class="cv-menu-flag-img"
-                      width="22"
-                      height="15"
-                    />
-                    <span class="cv-menu-title">{cv.label}</span>
-                    <span class="cv-menu-action">PDF ↵</span>
-                  </a>
-                ))}
-              </div>
-            </div>
+            <CvMenu />
 
             <span class="hero-btn-separator">ou</span>
 
@@ -143,12 +89,6 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
     <Footer />
   </main>
 </BaseLayout>
-
-<script>
-  import { initCvMenu } from '../scripts/cv-menu';
-
-  initCvMenu();
-</script>
 
 <style>
   .editorial-hero {
@@ -260,14 +200,6 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
     gap: 0.75rem;
     flex-wrap: wrap;
     width: 100%;
-  }
-
-  .cv-btn-label-desktop {
-    display: inline;
-  }
-
-  .cv-btn-label-mobile {
-    display: none;
   }
 
   @media (width <= 680px) {
@@ -388,14 +320,6 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
       flex-shrink: 0;
     }
 
-    .cv-btn-label-desktop {
-      display: none;
-    }
-
-    .cv-btn-label-mobile {
-      display: inline;
-    }
-
     .hero-btn-separator {
       display: none;
     }
@@ -459,168 +383,6 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
     color: var(--text-tertiary);
     user-select: none;
     padding: 0 0.2rem;
-  }
-
-  .cv-dropdown-wrapper {
-    position: relative;
-    display: inline-block;
-  }
-
-  .cv-main-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    cursor: pointer;
-  }
-
-  .cv-badge-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-left: 0.2rem;
-  }
-
-  .cv-badge-lang {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 0.15rem 0.4rem;
-    border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 8%);
-    border: 1px solid rgb(255 255 255 / 15%);
-    color: var(--text-secondary);
-    transition: all 0.15s ease;
-    line-height: 1;
-    cursor: pointer;
-  }
-
-  .cv-badge-lang:hover {
-    background: rgb(99 102 241 / 30%);
-    border-color: #818cf8;
-    color: #fff;
-    transform: translateY(-1px);
-  }
-
-  .cv-menu-popover {
-    position: absolute;
-    bottom: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%) translateY(6px);
-    width: 270px;
-    background: rgb(15 17 24 / 98%);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgb(255 255 255 / 14%);
-    border-radius: var(--radius-md);
-    box-shadow:
-      0 20px 45px -10px rgb(0 0 0 / 80%),
-      0 0 0 1px rgb(255 255 255 / 4%);
-    padding: 0.65rem;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-      visibility 0.2s;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .cv-menu-popover::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 6px;
-    border-style: solid;
-    border-color: rgb(15 17 24 / 98%) transparent transparent;
-  }
-
-  .cv-dropdown-wrapper:hover .cv-menu-popover,
-  .cv-dropdown-wrapper:focus-within .cv-menu-popover,
-  .cv-menu-popover.is-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .cv-menu-header {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: var(--text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.25rem 0.5rem 0.4rem;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 0.25rem;
-  }
-
-  .cv-menu-header-dot {
-    color: #818cf8;
-    font-size: 0.75rem;
-  }
-
-  .cv-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.65rem 0.75rem;
-    border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 3%);
-    border: 1px solid rgb(255 255 255 / 6%);
-    text-decoration: none;
-    transition: all 0.15s ease;
-  }
-
-  .cv-menu-item:hover {
-    background: rgb(255 255 255 / 8%);
-    border-color: rgb(129 140 248 / 35%);
-    transform: translateY(-1px);
-  }
-
-  .cv-menu-flag-img {
-    width: 22px;
-    height: 15px;
-    object-fit: cover;
-    border-radius: 2px;
-    box-shadow:
-      0 1px 3px rgb(0 0 0 / 40%),
-      0 0 0 1px rgb(255 255 255 / 15%);
-    flex-shrink: 0;
-  }
-
-  .cv-menu-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #f1f5f9;
-    flex: 1;
-    text-align: left;
-    letter-spacing: -0.01em;
-  }
-
-  .cv-menu-action {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: #818cf8;
-    background: rgb(99 102 241 / 12%);
-    border: 1px solid rgb(99 102 241 / 25%);
-    padding: 0.2rem 0.45rem;
-    border-radius: 4px;
-    flex-shrink: 0;
-  }
-
-  .cv-menu-item:hover .cv-menu-action {
-    background: rgb(99 102 241 / 25%);
-    color: #a5b4fc;
   }
 
   @media (width <= 680px) {
