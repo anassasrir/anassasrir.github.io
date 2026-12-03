@@ -1,0 +1,53 @@
+import { documentLocale, type Locale } from './index';
+
+/** Texts written by the scripts in the browser, in the language of the page */
+const fr = {
+  contact: {
+    nameError: 'Veuillez indiquer votre nom ou société.',
+    emailError: 'Veuillez entrer une adresse email valide.',
+    messageError: 'Veuillez saisir votre message (min. 5 caractères).',
+    sending: 'Envoi en cours...',
+    send: 'Envoyer le message',
+    defaultSubject: 'Nouveau message portfolio',
+    serviceError: (status: number) => `Erreur Web3Forms (code ${status})`,
+    networkError: "Erreur de connexion lors de l'envoi du message.",
+    failed: "Échec d'envoi :",
+    from: 'De :',
+    mailto: "Cliquez ici pour l'envoyer directement via votre messagerie",
+  },
+  palette: {
+    noResult: 'Aucun résultat pour ',
+  },
+  qr: {
+    copied: 'Lien du portfolio copié dans le presse-papier !',
+  },
+};
+
+type Messages = typeof fr;
+
+const en: Messages = {
+  contact: {
+    nameError: 'Please enter your name or company.',
+    emailError: 'Please enter a valid email address.',
+    messageError: 'Please write your message (5 characters min.).',
+    sending: 'Sending...',
+    send: 'Send message',
+    defaultSubject: 'New portfolio message',
+    serviceError: (status: number) => `Web3Forms error (code ${status})`,
+    networkError: 'Connection error while sending the message.',
+    failed: 'Sending failed:',
+    from: 'From:',
+    mailto: 'Click here to send it from your own email application',
+  },
+  palette: {
+    noResult: 'No results for ',
+  },
+  qr: {
+    copied: 'Portfolio link copied to the clipboard!',
+  },
+};
+
+const messages: Record<Locale, Messages> = { fr, en };
+
+/** Messages in the language of the current page */
+export const pageMessages = () => messages[documentLocale()];
