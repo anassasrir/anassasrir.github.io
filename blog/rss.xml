@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog d'Anass Asrir</title>
+    <link>https://anassasrir.github.io/blog</link>
+    <description>Retours d'expérience en ingénierie qualité, automatisation E2E et CI/CD.</description>
+    <language>fr-FR</language>
+    <atom:link href="https://anassasrir.github.io/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Concevoir une plateforme TMS et un cockpit qualité E2E</title>
+      <link>https://anassasrir.github.io/blog/cockpit-qualite-e2e-plateforme-tms</link>
+      <guid isPermaLink="true">https://anassasrir.github.io/blog/cockpit-qualite-e2e-plateforme-tms</guid>
+      <description>Retour d&#39;expérience : un TMS sur mesure relié à Playwright, GitLab CI, Jira et SonarQube, avec Living Documentation, régression visuelle et métriques DORA.</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Architecture QA</category>
+      <category>Playwright-BDD</category>
+      <category>DORA</category>
+      <category>CI/CD</category>
+      <category>FinTech</category>
+    </item>
+  </channel>
+</rss>
