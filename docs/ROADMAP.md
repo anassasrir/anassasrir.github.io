@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, PR #2 mergée ; Phase 1a démarrée.
+**Dernière mise à jour :** 2026-12-03, Phase 1a terminée (PR #3).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 1a : Astro + déploiement du build**, en cours sur `feat/astro-scaffold`. Bloquée tant que Node 24 LTS n'est pas installé sur le poste.
+**Phase 1b : outillage qualité** (`.gitattributes`, Prettier, ESLint, Stylelint, hooks), à démarrer sur `main` **après le merge de la PR #3** et la vérification de son déploiement.
 
 ---
 
@@ -58,19 +58,20 @@
 
 Découpée en deux PR pour garder des revues courtes.
 
-### 1a : Astro + déploiement du build *(en cours, branche `feat/astro-scaffold`)*
+### 1a : Astro + déploiement du build ✅ (PR #3)
 
 Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles sont servies telles quelles par des routes Astro (`src/pages/*.astro` qui renvoient le HTML brut de `src/legacy/*.html`). Chaque page pourra ensuite être portée une par une en Phase 3, en remplaçant simplement sa route.
 
-- [ ] **Prérequis : Node 24 LTS installé sur le poste** (Astro 7 demande Node ≥ 22.23.4 ; le poste a 22.19)
-- [ ] Astro 7 (TypeScript strict), `site: https://anassasrir.github.io`, `build.format: 'file'` (`/about` → `about.html`, comme aujourd'hui)
-- [ ] Ressources statiques → `public/` (CSS, JS, icônes, vidéos, PDF, favicon, portrait, QR)
-- [ ] Pages → `src/legacy/*.html` + routes `src/pages/*.astro`
-- [ ] Redirections des anciennes URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) dans `astro.config.mjs`
-- [ ] Scripts : `dev`, `build`, `preview`, `check` ; `engines.node >= 24`
-- [ ] Supprimer `serve.js` ; Playwright tourne sur `astro build` + `astro preview`
-- [ ] **Déploiement : publier `dist/` uniquement** (avancé depuis la Phase 5, obligatoire dès que les fichiers quittent la racine)
-- [ ] `pnpm test` reste vert **sans régénérer les captures** : preuve que le rendu n'a pas bougé
+- [x] **Prérequis : Node mis à jour sur le poste** (Node 26 LTS installé ; Astro 7 demande Node ≥ 22.23.4)
+- [x] Astro 7 (TypeScript strict), `site: https://anassasrir.github.io`, `build.format: 'file'` (`/about` → `about.html`, comme aujourd'hui)
+- [x] Ressources statiques → `public/` (CSS, JS, icônes, vidéos, PDF, favicon, portrait, QR)
+- [x] Pages → `src/legacy/*.html` + routes `src/pages/*.astro`
+- [x] Redirections des anciennes URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) dans `astro.config.mjs`, couvertes par `tests/redirects.spec.ts`
+- [x] Scripts : `dev`, `build`, `preview`, `check` ; `engines.node >= 24` ; TypeScript 6 épinglé (`astro check` ne gère pas encore TS 7) ; `tools/qr/*.js` → `.cjs` (le projet est en ES modules)
+- [x] Supprimer `serve.js` ; Playwright tourne sur `astro build` + `astro preview`
+- [x] **Déploiement : publier `dist/` uniquement** (avancé depuis la Phase 5, obligatoire dès que les fichiers quittent la racine)
+- [x] `pnpm test` reste vert **sans régénérer les captures** (32/32) et les 6 pages construites sont identiques octet pour octet aux originales
+- [ ] Après merge : vérifier le déploiement (le workflow publie `dist/` ; plus de `tests/`, `docs/`, `tools/` en ligne)
 
 ### 1b : outillage qualité
 
@@ -142,3 +143,4 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 | 2026-12-03 | Phase 0 : nettoyage | #1 | 9 commits ; logos officiels ; correctif de port de `serve.js` |
 | 2026-12-03 | Étude site + archi | #1 | `docs/ETUDE-SITE.md`, ajout de la Phase 7 |
 | 2026-12-03 | Lot 2 : baselines visuelles | #2 | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update` |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3 | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures |
