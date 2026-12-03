@@ -130,3 +130,51 @@ test('the English courses page describes the French videos in English', async ({
   await expect(page.locator('.yt-queue-item.is-active .yt-queue-idx')).toHaveText('▶ NOW PLAYING');
   await expect(page.locator('.curriculum-title').first()).toHaveText(syllabus[0].title.en);
 });
+
+test.describe('English blog', () => {
+  const ARTICLE = '/en/blog/cockpit-qualite-e2e-plateforme-tms';
+
+  test('lists the English articles, with an English feed', async ({ page, request }) => {
+    await page.goto('/en/blog');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    const link = page.locator('.post-card-title a');
+    await expect(link).toHaveAttribute('href', ARTICLE);
+    await expect(link).toHaveText('Building a TMS platform and an E2E quality cockpit');
+    await expect(page.locator('.post-card-meta')).toContainText('min read');
+    await expect(page.locator('.post-card-meta time')).toHaveText('November 27, 2026');
+    await expect(page.locator('.blog-rss')).toHaveAttribute('href', '/en/blog/rss.xml');
+
+    const feed = await (await request.get('/en/blog/rss.xml')).text();
+    expect(feed).toContain('<language>en-US</language>');
+    expect(feed).toContain(`https://anassasrir.github.io${ARTICLE}`);
+  });
+
+  test('the article is in English, with its demos and links to the English pages', async ({
+    page,
+  }) => {
+    await page.goto(ARTICLE);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.article-toc summary')).toHaveText('Contents');
+    await expect(page.locator('.article-body h2').first()).toHaveText(
+      'Context and origins of the project',
+    );
+    await expect(page.locator('.article-body .demo')).toHaveCount(8);
+    await expect(page.locator('.demo-number').first()).toContainText('Demo 1');
+    await expect(page.locator('.code-block-copy').first()).toHaveText('Copy');
+    await expect(page.locator('.article-breadcrumb-link')).toHaveAttribute('href', '/en/blog');
+    await expect(page.locator('.article-author')).toHaveAttribute('href', '/en/about');
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(jsonLd!).inLanguage).toBe('en-US');
+  });
+
+  test('every French article has its English version', async ({ request }) => {
+    const french = await (await request.get('/blog/rss.xml')).text();
+    const slugs = [
+      ...french.matchAll(/<link>https:\/\/anassasrir\.github\.io\/blog\/([^<]+)<\/link>/g),
+    ];
+    expect(slugs.length).toBeGreaterThan(0);
+    for (const [, slug] of slugs) {
+      expect((await request.get(`/en/blog/${slug}`)).status()).toBe(200);
+    }
+  });
+});
