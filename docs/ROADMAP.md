@@ -4,7 +4,7 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 4a (socle de traduction et accueil EN) terminé, en revue (PR à venir).
+**Dernière mise à jour :** 2026-12-03, lot 4a (socle de traduction et accueil EN) terminé, en revue (PR #21).
 
 ---
 
@@ -323,4 +323,4 @@ Principe : les données portent leurs textes en `fr` et `en` à côté des champ
 | 2026-12-03 | Blog : le case study devient un article   | #17 | Collection MDX, index, RSS, page article long format (Inter, auteur, temps de lecture, sommaire, progression, partage, carte auteur), JSON-LD et Open Graph ; vrais logos Jira / SonarQube / Infisical ; vidéos avec aperçu et chargement à la lecture ; « Blog » dans la navigation et sur l'accueil, case study retiré de l'accueil ; 162 tests verts |
 | 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; accueil en hub simplifié (choisi entre deux versions) et nouveau pitch ; puces du parcours homogénéisées ; menu du CV en composant ; 170 tests verts                                                           |
 | 2026-12-03 | Lot 3i : socle partagé                    | #20 | `style.css` découpé et compilé, cascade inchangée (0 pixel) ; `shared.js` et `portfolio-data.js` remplacés par des modules typés ; fenêtre QR en composant ; message de refus du formulaire échappé ; 190 tests verts                                                                                                                                   |
-| 2026-12-03 | Lot 4a : socle i18n et accueil EN         |     | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits, accueil `/en` en `noindex`                                                                                                                                                                                                    |
+| 2026-12-03 | Lot 4a : socle i18n et accueil EN         | #21 | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits, accueil `/en` en `noindex`                                                                                                                                                                                                    |
