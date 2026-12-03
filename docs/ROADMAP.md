@@ -4,29 +4,32 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3a terminé (PR #9).
+**Dernière mise à jour :** 2026-12-03, lot 3b terminé (PR #10).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 3b : navigation globale (`Header.astro`) + polices auto-hébergées**, à démarrer sur `main` **après le merge de la PR #9**. Premier changement visible de la Phase 3 : proposer une maquette à Anass avant de l'appliquer, puis régénérer les captures.
+**Lot 3c : porter Catch My Stack en vrai Astro** (la plus petite page), à démarrer sur `main` **après le merge de la PR #10**. Rendu identique attendu : captures à 0 pixel d'écart.
 
 ---
 
 ## Décisions prises
 
-| Date       | Décision                                                                                                                                                                                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages)                                                                                                                                                                                                                             |
-| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/`                                                                                                                                                                                                                                         |
-| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates                                                                                                                                                                                                                     |
-| 2026-12-03 | Gestionnaire de paquets : **pnpm**                                                                                                                                                                                                                                                        |
-| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit)                                                                                                                                                                                                                |
-| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr)                                                                                                                                                                                       |
-| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile)                                                                                                                                                                                                                 |
-| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés                                                                                                                                    |
-| 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat |
+| Date       | Décision                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages)                                                                                                                                                                                                                                                                                                                                                                  |
+| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/`                                                                                                                                                                                                                                                                                                                                                                              |
+| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates                                                                                                                                                                                                                                                                                                                                                          |
+| 2026-12-03 | Gestionnaire de paquets : **pnpm**                                                                                                                                                                                                                                                                                                                                                                                             |
+| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit)                                                                                                                                                                                                                                                                                                                                                     |
+| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr)                                                                                                                                                                                                                                                                                                                            |
+| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile)                                                                                                                                                                                                                                                                                                                                                      |
+| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés                                                                                                                                                                                                                                                                         |
+| 2026-12-03 | **L'accueil reste le hub de liens (format Linktree)** : sa barre n'affiche que le logo, le QR et la recherche, ses gros boutons menant déjà à chaque page ; la barre complète sert les sous-pages. Le logo réel (monogramme AA) remplace « AA Anass Asrir »                                                                                                                                                                    |
+| 2026-12-03 | **Navigation globale** validée sur maquette : barre fixe « AA Anass Asrir » + 5 pages (page active en pastille) + QR + Recherche ⌘K ; sur mobile, rangée de liens qui défile                                                                                                                                                                                                                                                   |
+| 2026-12-03 | **Une seule largeur de contenu pour toutes les sous-pages**, alignée sur les bords de la barre (1120 px, variables `--page-max` et `--page-gutter`) ; grilles sur grand écran pour ne rien étirer (chiffres clés du parcours sur 4 colonnes, projets sur 2 colonnes, le case study et les cartes seules sur toute la ligne) ; paragraphes d'introduction limités à 72 caractères par ligne. L'accueil garde sa colonne étroite |
+| 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat                                                                                                                                      |
 
 ## Décisions en attente (à trancher par Anass)
 
@@ -125,11 +128,20 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] `tests/palette.spec.ts` : la palette s'ouvre avec toutes les entrées et se ferme avec Échap, sur les 6 pages
 - [x] Vérifié : captures identiques (0 pixel) ; DOM identique sur les 6 pages (titre, description, liens, classe du body, `<main>`, modales propres à la page, scripts)
 
-### 3b : navigation globale + polices (change le rendu)
+### 3b : navigation globale + polices ✅ (PR #10)
 
-- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, QR _(issu de l'étude)_ ; le switch FR/EN arrive en Phase 4. Maquette à valider par Anass
-- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) _(déplacé depuis la Phase 1 : ça touche au rendu)_
-- [ ] Régénérer et relire les captures
+- [x] Maquette validée par Anass (desktop + mobile), rangée défilante sur mobile plutôt qu'un menu burger
+- [x] **`Header.astro`** : barre fixe sur toutes les pages, page active en pastille (`aria-current`), boutons QR et Recherche ⌘K. Elle remplace les barres propres à chaque page et les liens « ← Accueil » (le fil d'Ariane du cours sur Formations est conservé)
+- [x] Mobile : liens sur une 2ᵉ ligne qui défile ; la page active est centrée une fois les polices chargées (sinon la mesure varie)
+- [x] Chaque page garde son espacement d'origine : le `<main>` est décalé de la hauteur de la barre, les ancres aussi (`scroll-padding-top`) ; l'accueil mobile tient toujours sur un écran
+- [x] **Polices auto-hébergées** (`@fontsource/inter` 300→800, `@fontsource/jetbrains-mono` 400→700) : plus aucune requête vers Google
+- [x] `tests/navigation.spec.ts` : page active sur les 6 pages, liens vers chaque page, barre visible au défilement, QR depuis une sous-page
+- [x] Retours d'Anass sur la PR : **logo réel** (`public/logo.png`, monogramme du favicon détouré en blanc) ; **accueil en hub de liens** sans les liens dans la barre (pas de doublon avec ses boutons) ; **barre immobile entre les pages** : place de la barre de défilement réservée (`scrollbar-gutter: stable`, la largeur variait entre pages courtes et longues) et transition entre pages (`@view-transition`, la barre reste en place pendant le changement de contenu ; désactivée si l'utilisateur réduit les animations)
+- [x] Géométrie de la barre mesurée identique sur les 6 pages (logo, liens, recherche au pixel près)
+- [x] **Case study : plus de retour forcé en haut de page** pendant la lecture. Le sommaire collant passait sous la barre et recentrait son lien actif avec `scrollIntoView`, ce qui faisait défiler toute la page ; il se place désormais sous la barre et ne fait défiler que lui-même, seulement quand la section change. Test : la position de lecture est conservée à 1500, 4000 et 8000 px
+- [x] **Largeurs harmonisées** : toutes les sous-pages ont la même zone de contenu, alignée sur le logo et les actions de la barre (`src/styles/layout.css`) ; grilles sur grand écran ; badges des cartes projets sur une ligne
+- [x] Captures régénérées et relues (12) ; 84 tests verts
+- [x] Raccourci de recherche adapté au système : « Ctrl K » sous Windows et Linux, « ⌘K » sur Mac (le ⌘ manquait à la police mono et paraissait étiré sous Windows) ; icône seule sur mobile
 
 ### 3c et suivants : une page par PR
 
@@ -175,14 +187,15 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 
 ## Journal des lots
 
-| Date       | Lot                                       | PR  | Notes                                                                                                                               |
-| ---------- | ----------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                                                       |
-| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                                                           |
-| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                            |
-| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                               |
-| 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3 |
-| 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                |
-| 2026-12-03 | Lot 2b : supports perso                   | #7  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                 |
-| 2026-12-03 | Phase 2 : modèle de contenu               | #8  | Données de `shared.js` → `src/data` (TS typé), `portfolio-data.js` généré au build, identique à l'original ; 44 tests verts         |
-| 2026-12-03 | Lot 3a : layout commun                    | #9  | `BaseLayout` + palette et toast uniques ; ⌘K réparé sur Catch My Stack ; captures et DOM identiques                                 |
+| Date       | Lot                                       | PR  | Notes                                                                                                                                                                                                                     |
+| ---------- | ----------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                                                                                                                                             |
+| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                                                                                                                                                 |
+| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                                                                                                                  |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                                                                                                                     |
+| 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3                                                                                       |
+| 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                                                                                                      |
+| 2026-12-03 | Lot 2b : supports perso                   | #7  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                                                                                                       |
+| 2026-12-03 | Phase 2 : modèle de contenu               | #8  | Données de `shared.js` → `src/data` (TS typé), `portfolio-data.js` généré au build, identique à l'original ; 44 tests verts                                                                                               |
+| 2026-12-03 | Lot 3a : layout commun                    | #9  | `BaseLayout` + palette et toast uniques ; ⌘K réparé sur Catch My Stack ; captures et DOM identiques                                                                                                                       |
+| 2026-12-03 | Lot 3b : navigation + polices             | #10 | Barre de navigation globale (maquette validée), logo réel, accueil en hub de liens, barre immobile entre les pages, largeurs harmonisées, défilement du case study corrigé ; polices servies par le site ; 84 tests verts |

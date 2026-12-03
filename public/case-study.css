@@ -173,7 +173,8 @@
 /* Sticky Navigation / Table of Contents */
 .cs-sticky-nav-wrapper {
   position: sticky;
-  top: 1rem;
+  /* Below the fixed navigation bar */
+  top: calc(var(--site-header-h, 0px) + 0.75rem);
   z-index: 40;
   margin: 0 -0.5rem;
 }

@@ -1,0 +1,46 @@
+/*
+ * Page widths. Every sub-page uses the same content width, aligned with the edges of the
+ * navigation bar; the home page keeps its narrow Linktree column (style.css).
+ */
+:root {
+  --page-max: 1120px;
+  --page-gutter: 1rem;
+}
+
+body:not(.home-page) > main.layout-wrapper {
+  width: 100%;
+  max-width: calc(var(--page-max) - 2 * var(--page-gutter));
+  padding-inline: 0;
+}
+
+/* Long paragraphs stay readable on the wider pages */
+.page-subtitle {
+  max-width: 72ch;
+}
+
+/*
+ * Wider pages: grids instead of stretched single columns.
+ * Page rules, to move into each page when it is ported (Phase 3).
+ */
+@media (width >= 900px) {
+  /* About: the four key figures on one row */
+  .layout-wrapper-about .bento-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Projects: two cards per row, the flagship case study and lone cards across the row */
+  .category-group .links-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Badges stay on one line in the narrower cards */
+  .category-group .link-badge {
+    white-space: nowrap;
+  }
+
+  .category-group .links-list > a[href='/tms-case-study'],
+  .category-group .links-list > .link-card:only-child {
+    grid-column: 1 / -1;
+  }
+}

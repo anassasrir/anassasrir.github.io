@@ -1,0 +1,331 @@
+---
+// Global navigation, fixed at the top of every page. Search and QR buttons are wired by shared.js.
+// The home page is the link hub (Linktree style): it keeps the logo and actions, without the links.
+const links = [
+  { href: '/about', label: 'Parcours' },
+  { href: '/projects', label: 'Projets' },
+  { href: '/formations', label: 'Formations' },
+  { href: '/tms-case-study', label: 'Case Study' },
+  { href: '/catch-my-stack', label: 'Catch My Stack' },
+];
+
+// With build.format 'file' the home page is built as /index
+const current =
+  Astro.url.pathname
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '')
+    .replace(/\/$/, '') || '/';
+const isHome = current === '/';
+---
+
+<header class:list={['site-header', { 'site-header-compact': isHome }]}>
+  <div class="site-header-inner">
+    <a
+      href="/"
+      class="site-brand"
+      aria-label="Anass Asrir, accueil"
+      aria-current={isHome ? 'page' : undefined}
+    >
+      <img src="/logo.png" width="30" height="30" alt="" />
+    </a>
+
+    {!isHome && (
+      <nav class="site-nav" aria-label="Navigation principale">
+        {links.map(({ href, label }) => (
+          <a
+            href={href}
+            class:list={['site-nav-link', { 'is-active': href === current }]}
+            aria-current={href === current ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    )}
+
+    <div class="site-actions">
+      <button
+        type="button"
+        class="site-action site-action-icon"
+        id="openQrBtn"
+        title="QR Code du portfolio"
+        aria-label="QR Code du portfolio"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h.01"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="site-action site-action-search"
+        id="openCmdBtn"
+        aria-label="Recherche (Ctrl K)"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="13"
+          height="13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="site-action-label">Recherche</span>
+        <kbd class="site-kbd" data-shortcut>
+          Ctrl K
+        </kbd>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  // The shortcut is ⌘K on Apple keyboards, Ctrl K elsewhere (Windows, Linux).
+  // Inline and right after the bar, so the right label is there before the first paint.
+  (function () {
+    const platform =
+      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (!/mac|iphone|ipad|ipod/i.test(platform)) return;
+    document.querySelectorAll('[data-shortcut]').forEach(function (kbd) {
+      kbd.textContent = '⌘K';
+    });
+    const button = document.getElementById('openCmdBtn');
+    if (button) button.setAttribute('aria-label', 'Recherche (⌘K)');
+  })();
+</script>
+
+<script>
+  // On narrow screens the links scroll sideways: bring the current page into view.
+  // Measured once the fonts are loaded, since they set the width of each link.
+  document.fonts.ready.then(() => {
+    const active = document.querySelector<HTMLElement>('.site-nav-link.is-active');
+    const nav = active?.parentElement;
+    if (active && nav && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+    }
+  });
+</script>
+
+<style is:global>
+  :root {
+    --site-header-h: 56px;
+  }
+
+  @media (width <= 860px) {
+    :root {
+      --site-header-h: 92px;
+    }
+  }
+
+  html {
+    /* The header is fixed: anchors stop below it */
+    scroll-padding-top: calc(var(--site-header-h) + 1rem);
+
+    /* Same width with or without a scrollbar, so the bar does not shift between pages */
+    scrollbar-gutter: stable;
+  }
+
+  /* Without links (home page) the bar is a single row at every width */
+  html:has(.site-header-compact) {
+    --site-header-h: 56px;
+  }
+
+  /* Each page keeps its own spacing and starts below the bar */
+  body > main.layout-wrapper {
+    margin-top: var(--site-header-h);
+  }
+
+  /* Page changes: the bar stays in place while the content fades (browsers that support it) */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+</style>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--site-header-h);
+    background: rgb(8 9 10 / 72%);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .site-header-inner {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    max-width: var(--page-max);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+
+  .site-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    opacity: 0.92;
+    transition: opacity 0.15s ease;
+  }
+
+  .site-brand:hover {
+    opacity: 1;
+  }
+
+  .site-brand img {
+    display: block;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 0.15rem;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .site-nav-link {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.15s ease,
+      background 0.15s ease;
+  }
+
+  .site-nav-link:hover {
+    background: rgb(255 255 255 / 4%);
+    color: var(--text-primary);
+  }
+
+  .site-nav-link.is-active {
+    background: rgb(255 255 255 / 6%);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .site-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .site-nav + .site-actions {
+    margin-left: 0;
+  }
+
+  .site-action {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    height: 30px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 3%);
+    color: var(--text-secondary);
+    font: 500 0.75rem var(--font-sans);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .site-action:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  .site-action-icon {
+    justify-content: center;
+    width: 30px;
+    padding: 0;
+  }
+
+  .site-action-search {
+    padding-right: 0.3rem;
+  }
+
+  /* Text font: the ⌘ sign is missing from the mono font and looked stretched on Windows */
+  .site-kbd {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 0.35rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 4px;
+    background: rgb(255 255 255 / 6%);
+    color: var(--text-muted);
+    font: 500 0.65rem/1 var(--font-sans);
+    letter-spacing: 0.02em;
+  }
+
+  .site-brand:focus-visible,
+  .site-nav-link:focus-visible,
+  .site-action:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+
+  @media (width <= 860px) {
+    /* Touch screens have no keyboard: the search button becomes a round icon like the QR one */
+    .site-action-label,
+    .site-kbd {
+      display: none;
+    }
+
+    .site-action-search {
+      justify-content: center;
+      width: 30px;
+      padding: 0;
+    }
+
+    /* Two rows: logo and actions, then the links in a row that scrolls sideways */
+    .site-header:not(.site-header-compact) .site-header-inner {
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-content: space-between;
+      padding-top: 0.6rem;
+    }
+
+    .site-nav {
+      order: 3;
+      width: calc(100% + 2rem);
+      margin: 0 -1rem;
+      padding: 0.35rem 1rem 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .site-nav + .site-actions {
+      margin-left: auto;
+    }
+  }
+</style>
