@@ -279,7 +279,8 @@ Principe : les données portent leurs textes en `fr` et `en` à côté des champ
 ### 4e : mise en ligne de l'anglais
 
 - [ ] Index de recherche par langue
-- [ ] Sélecteur de langue (drapeaux existants), `hreflang`
+- [x] Sélecteur de langue dans la barre, à droite de la recherche et du QR : les deux drapeaux, la langue en cours surlignée, l'autre grisée ; même page dans l'autre langue. Affiché seulement en local (`pnpm dev`) tant que l'anglais n'est pas publié (PR #21)
+- [ ] `hreflang`
 - [ ] CV par langue (FR → `CV_ANASS_ASRIR.pdf`, EN → `RESUME_ANASS_ASRIR.pdf`)
 - [ ] Retrait du `noindex`
 
