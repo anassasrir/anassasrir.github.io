@@ -6,6 +6,8 @@ import { ui } from '../i18n/ui';
 
 const lang = asLocale(Astro.currentLocale);
 const text = ui[lang].cv;
+// The version in the language of the page comes first
+const versions = [...cvVersions].sort((a, b) => Number(b.lang === lang) - Number(a.lang === lang));
 ---
 
 <div class="cv-dropdown-wrapper" id="cvDropdownWrapper">
@@ -25,7 +27,7 @@ const text = ui[lang].cv;
     <span class="cv-btn-label-desktop">{text.label}</span>
     <span class="cv-btn-label-mobile">{text.shortLabel}</span>
     <span class="cv-badge-group">
-      {cvVersions.map((cv) => (
+      {versions.map((cv) => (
         <span
           class="cv-badge-lang"
           data-dl-lang={cv.lang}
@@ -44,7 +46,7 @@ const text = ui[lang].cv;
       <span class="cv-menu-header-dot">●</span>
       <span>{text.menuTitle}</span>
     </div>
-    {cvVersions.map((cv) => (
+    {versions.map((cv) => (
       <a href={`/${cv.file}`} download={cv.file} class="cv-menu-item" role="menuitem">
         <img
           src={cv.flag.src}
