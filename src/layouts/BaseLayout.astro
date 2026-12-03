@@ -1,4 +1,6 @@
 ---
+// Shared styles, linked before the bundled styles of components and pages so those override them
+import siteCss from '../styles/site.css?url';
 // Fonts served by the site itself (no request to Google); the browser only downloads the weights in use
 import '@fontsource/inter/300.css';
 import '@fontsource/inter/400.css';
@@ -60,10 +62,10 @@ const imageUrl = image && new URL(image, Astro.site).href;
       href="/blog/rss.xml"
     />
     <slot name="head" />
+    <link rel="stylesheet" href={siteCss} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <link rel="stylesheet" href="/style.css" />
   </head>
   <body class={bodyClass}>
     <div class="ambient-glow"></div>
