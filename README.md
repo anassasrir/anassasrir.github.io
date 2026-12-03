@@ -2,7 +2,7 @@
 
 Personal portfolio of Anass Asrir: Senior SDET / QA Architect. Live at https://anassasrir.github.io
 
-> Migration to Astro (FR + EN) is in progress: see [docs/ROADMAP.md](docs/ROADMAP.md). Every page is now an Astro page rendered from `src/data/`; the shared script and stylesheet in `public/` are being split next.
+> The English version is being written page by page (see [docs/ROADMAP.md](docs/ROADMAP.md)): it lives under `/en` and stays unlisted until every page is translated.
 
 ## Stack
 
@@ -57,7 +57,9 @@ Add `src/content/blog/<url-slug>.mdx` with its front matter (title of 70 charact
 
 | Path                   | Purpose                                                                                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/pages/`           | Routes, rendered from the data with their own styles                                                                                             |
+| `src/pages/`           | Routes, rendered from the data with their own styles; `en/` holds the English routes                                                             |
+| `src/views/`           | Pages shared by both languages (`/` and `/en`), rendered in the language of the route                                                            |
+| `src/i18n/`            | Languages, localized addresses, interface texts and the messages of the scripts                                                                  |
 | `src/components/`      | Shared parts (header, footer, contact form, search palette...); `blog/` holds the parts of the articles (demo video, code sample, tool logos...) |
 | `src/content/blog/`    | Blog articles, one MDX file each; the file name is the URL (`/blog/<file name>`) and the front matter is checked by `src/content.config.ts`      |
 | `src/data/`            | Content: profile, jobs, projects, courses, tool logos...                                                                                         |

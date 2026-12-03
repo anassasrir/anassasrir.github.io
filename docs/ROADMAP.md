@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3i (socle partagé) terminé, en revue (PR #20) : la phase 3 est complète.
+**Dernière mise à jour :** 2026-12-03, lot 4a (socle de traduction et accueil EN) terminé, en revue (PR à venir).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 4 : FR + EN**, à démarrer sur `main` après le merge de la PR #20. Le site n'a plus de script ni de feuille de style hérités : les textes de l'interface sont tous dans des composants et des modules typés, prêts à être traduits. Commencer par l'i18n Astro (FR à `/`, EN à `/en/`), le sélecteur de langue et `hreflang`, puis traduire page par page.
+**Lot 4b** : Parcours et Catch My Stack en anglais, après le merge du lot 4a. Ensuite 4b (Parcours, Catch My Stack), 4c (Projets, Formations), 4d (blog, article et RSS), 4e (recherche EN, sélecteur de langue, `hreflang`, CV par langue, mise en ligne de l'anglais).
 
 ---
 
@@ -248,11 +248,30 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 
 ## Phase 4 : FR + EN
 
-- [ ] i18n Astro : `defaultLocale: 'fr'`, `prefixDefaultLocale: false`
-- [ ] Switch de langue (drapeaux existants), `hreflang`, `<html lang>`
-- [ ] Traduction des chaînes UI et des collections
+Tout le site est traduit, article du blog compris ; Anass relit les textes anglais dans chaque PR. **L'anglais reste invisible jusqu'au lot 4e** (aucun lien, pas de sélecteur, pages EN en `noindex`) pour qu'aucune page à moitié traduite ne soit visible en production. Tant qu'une page n'est pas traduite, ses liens depuis une page anglaise mènent à la version française.
+
+Principe : les données portent leurs textes en `fr` et `en` à côté des champs communs ; l'interface a un dictionnaire typé (`src/i18n/`) ; chaque page devient une vue partagée par `/x` et `/en/x` (`src/views/`).
+
+### 4a : socle et accueil ✅
+
+- [x] i18n Astro : `defaultLocale: 'fr'`, `prefixDefaultLocale: false` ; `<html lang>`, `og:locale`, `noindex` des pages EN tant que l'anglais n'est pas publié
+- [x] `src/i18n/` : langues, adresse d'une page dans une langue (repli sur le français), dictionnaire de l'interface et messages des scripts
+- [x] Barre, formulaire de contact, fenêtre QR, palette ⌘K, menu du CV traduits
+- [x] Accueil `/en` (vue `src/views/HomePage.astro` partagée avec `/`)
+- [x] `tests/i18n.spec.ts` : langue, `noindex`, textes EN du formulaire et de la palette, liens EN vers les pages FR non traduites ; aucun lien vers `/en` depuis le français. Captures FR inchangées (0 pixel)
+
+### 4b : Parcours et Catch My Stack
+
+### 4c : Projets et Formations
+
+### 4d : blog, article et flux RSS
+
+### 4e : mise en ligne de l'anglais
+
+- [ ] Index de recherche par langue
+- [ ] Sélecteur de langue (drapeaux existants), `hreflang`
 - [ ] CV par langue (FR → `CV_ANASS_ASRIR.pdf`, EN → `RESUME_ANASS_ASRIR.pdf`)
-- [ ] Messages de recherche, toast et formulaire localisés
+- [ ] Retrait du `noindex`
 
 ## Phase 5 : quality gates
 
@@ -304,3 +323,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Blog : le case study devient un article   | #17 | Collection MDX, index, RSS, page article long format (Inter, auteur, temps de lecture, sommaire, progression, partage, carte auteur), JSON-LD et Open Graph ; vrais logos Jira / SonarQube / Infisical ; vidéos avec aperçu et chargement à la lecture ; « Blog » dans la navigation et sur l'accueil, case study retiré de l'accueil ; 162 tests verts |
 | 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; accueil en hub simplifié (choisi entre deux versions) et nouveau pitch ; puces du parcours homogénéisées ; menu du CV en composant ; 170 tests verts                                                           |
 | 2026-12-03 | Lot 3i : socle partagé                    | #20 | `style.css` découpé et compilé, cascade inchangée (0 pixel) ; `shared.js` et `portfolio-data.js` remplacés par des modules typés ; fenêtre QR en composant ; message de refus du formulaire échappé ; 190 tests verts                                                                                                                                   |
+| 2026-12-03 | Lot 4a : socle i18n et accueil EN         |     | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits, accueil `/en` en `noindex`                                                                                                                                                                                                    |
