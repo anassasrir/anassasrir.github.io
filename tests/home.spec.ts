@@ -20,7 +20,8 @@ test('every hub link leads to its page', async ({ page }) => {
     await expect(button).toHaveAttribute('title', link.title);
   }
   await expect(bar.locator('a[target="_blank"]')).toHaveCount(socialLinks.length);
-  await expect(bar.locator('.is-featured')).toHaveAttribute('href', '/tms-case-study');
+  // The blog is a section like the others: no article is pushed on the home page
+  await expect(bar.locator('a[href^="/blog/"]')).toHaveCount(0);
 });
 
 test('the CV menu opens on click and closes with Escape or a click outside', async ({ page }) => {
