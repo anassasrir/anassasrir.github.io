@@ -56,11 +56,9 @@ export const projects = [
     linkLabel: 'Voir le code',
     title: "Tests E2E Cypress d'une application bancaire",
     status: { label: 'Open source' },
-    problem:
-      'Montrer une suite de bout en bout maintenable sur une vraie application de paiement : la Real World App de Cypress.',
-    solution:
-      "Page Objects, commandes personnalisées et jeux de données ; la CI GitHub Actions démarre l'application et sa base PostgreSQL avant les tests.",
-    result: 'Chaque push et chaque pull request sont validés de bout en bout avant la fusion.',
+    problem: "Prouver qu'une suite E2E reste maintenable sur une vraie application bancaire.",
+    solution: 'Page Objects, commandes Cypress et CI GitHub Actions avec PostgreSQL.',
+    result: 'Chaque pull request est validée de bout en bout avant la fusion.',
     stack: ['cypress', 'javascript', 'githubactions', 'postgresql'],
     cover: {
       kind: 'code',
@@ -94,11 +92,9 @@ export const projects = [
     linkLabel: 'Voir le code',
     title: 'Framework BDD Selenium, Cucumber et Java',
     status: { label: 'Open source' },
-    problem:
-      'Apprendre à construire un framework de tests complet, au-delà des exemples isolés des tutoriels.',
-    solution:
-      "Scénarios Gherkin avec Cucumber, Page Objects Selenium WebDriver, tests d'API avec RestAssured, données Excel et exécution ciblée par tags avec Maven.",
-    result: `Le code source complet de ma formation vidéo gratuite (${playlist.length} vidéos), réutilisable comme base de projet.`,
+    problem: 'Aller au-delà des exemples isolés des tutoriels.',
+    solution: "BDD avec Cucumber, Page Objects Selenium et tests d'API RestAssured.",
+    result: `Le code complet de ma formation vidéo (${playlist.length} vidéos).`,
     stack: ['java', 'selenium', 'cucumber'],
     cover: {
       kind: 'code',
@@ -137,11 +133,9 @@ export const projects = [
     linkLabel: 'Voir le code',
     title: 'GEMAT : tests mobiles de jeux Unity',
     status: { label: 'Open source' },
-    problem:
-      "Un jeu Unity n'expose pas d'éléments d'interface : les sélecteurs Appium classiques n'y trouvent rien à cibler.",
-    solution:
-      "Un moteur C#/.NET au-dessus d'Appium, avec des stratégies d'interaction interchangeables : par coordonnées sur des zones d'écran cartographiées, par reconnaissance d'image ou de couleur, ou native pour les écrans classiques.",
-    result: 'Un socle réutilisable pour automatiser des parcours de jeu sur Android et iOS.',
+    problem: "Un jeu Unity n'expose aucun élément qu'Appium puisse cibler.",
+    solution: 'Interactions par coordonnées, image ou couleur, en C#/.NET sur Appium.',
+    result: 'Des parcours de jeu automatisés sur Android et iOS.',
     stack: ['csharp', 'dotnet', 'appium'],
     cover: {
       kind: 'code',
@@ -182,12 +176,9 @@ export const projects = [
     linkLabel: 'Voir le code',
     title: 'Tests mobiles Appium et WebdriverIO',
     status: { label: 'Open source' },
-    problem:
-      'Automatiser une application mobile sur Android et iOS sans écrire les tests deux fois.',
-    solution:
-      "Une configuration WebdriverIO commune, déclinée pour un appareil Android, un iPhone et le simulateur iOS ; Page Objects en TypeScript et nettoyage de l'application après chaque test.",
-    result:
-      'Chaque exécution produit des rapports Allure, JUnit et vidéo, et une notification Slack.',
+    problem: 'Tester une app mobile sur Android et iOS sans écrire les tests deux fois.',
+    solution: 'Une configuration WebdriverIO commune et des Page Objects TypeScript.',
+    result: 'Rapports Allure, JUnit et vidéo, avec notification Slack.',
     stack: ['appium', 'webdriverio', 'typescript'],
     cover: {
       kind: 'code',
@@ -223,12 +214,9 @@ export const projects = [
     linkLabel: 'Ouvrir le jeu',
     title: 'Jolipas : jeu éducatif pour les tout-petits',
     status: { label: 'En ligne', tone: 'live' },
-    problem:
-      'Proposer aux jeunes enfants un jeu simple et sans publicité, à utiliser sur tablette.',
-    solution:
-      'Une application web progressive en Vue et Vite : grandes cartes tactiles, un univers d’animaux et un espace parent protégé.',
-    result:
-      "En ligne sur Cloudflare Pages, installable sur l'écran d'accueil comme une application.",
+    problem: 'Un jeu simple et sans publicité pour les tout-petits, sur tablette.',
+    solution: 'Une PWA Vue : grandes cartes tactiles et espace parent protégé.',
+    result: 'En ligne, installable comme une application.',
     stack: ['vuejs', 'vite', 'pwa', 'cloudflare'],
     cover: {
       kind: 'image',
@@ -257,10 +245,8 @@ export const projects = [
     linkLabel: 'Voir le site',
     title: "Les Équier'Mômes : site d'une association de parents d'élèves",
     status: { label: 'En ligne', tone: 'live' },
-    problem:
-      "Une association a besoin d'un seul endroit pour présenter ses actions, recruter des bénévoles et gérer les inscriptions.",
-    solution:
-      'Un site Next.js et TypeScript : agenda des événements, inscription aux créneaux de bénévoles par stand, espace des élus protégé avec export Excel, e-mails de confirmation et base PostgreSQL.',
+    problem: 'Une association doit réunir ses actions et ses bénévoles en un seul lieu.',
+    solution: 'Next.js et PostgreSQL : agenda, créneaux de bénévoles, espace des élus.',
     result: "En ligne pour l'école Equiernolles de Bétheny.",
     stack: ['nextjs', 'typescript', 'postgresql', 'resend', 'vercel'],
     cover: {
@@ -292,10 +278,9 @@ export const projects = [
     linkLabel: 'Suivre la formation',
     title: 'Formation gratuite : construire un framework de tests',
     status: { label: `${playlist.length} vidéos` },
-    problem:
-      "Les ressources en français pour bâtir un framework de tests complet, de l'environnement à l'API, sont rares.",
-    solution: `${playlist.length} vidéos pas à pas : environnement, Selenium WebDriver, Cucumber, Page Objects et tests d'API, avec un lecteur intégré au site.`,
-    result: 'Gratuite sur YouTube, avec le code source complet sur GitHub.',
+    problem: 'Peu de ressources en français pour bâtir un framework de tests complet.',
+    solution: `${playlist.length} vidéos pas à pas, de l'environnement aux tests d'API.`,
+    result: 'Gratuite sur YouTube, code source sur GitHub.',
     stack: ['java', 'selenium', 'cucumber'],
     cover: {
       kind: 'image',
