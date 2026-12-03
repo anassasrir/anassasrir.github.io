@@ -32,7 +32,7 @@
 | 2026-12-03 | **Un blog au premier niveau** (`/blog`) : le case study TMS devient son premier article (`/blog/cockpit-qualite-e2e-plateforme-tms`), mis en page comme un article de blog long format (colonne de lecture unique dans la police du site, Inter, auteur, date, temps de lecture, couverture, sommaire, partage, carte auteur). Le bouton du case study quitte l'accueil, où « Blog » rejoint Parcours / Projets / Formations ; l'ancienne adresse et `/tms`, `/case-study` redirigent vers l'article |
 | 2026-12-03 | **Catch My Stack quitte la navigation et l'accueil** : la page reste en ligne, sans lien, et se trouve par la recherche ⌘K                                                                                                                                                                                                                                                                                                                                                                           |
 | 2026-12-03 | **Accueil en hub simplifié sur un écran**, choisi parmi deux versions (landing complète ou hub) : portrait, nom, titre, pitch, deux actions (Me contacter en principal, CV FR/EN), liens discrets vers les sections, réseaux. **Nouveau pitch** : « Depuis 2016, j'aide les équipes produit (FinTech, SaaS, e-commerce) à livrer plus vite sans régressions : stratégie QA, tests automatisés fiables en CI et pilotage par les métriques. »                                                         |
-| 2026-12-03 | **Cartes projets au format problème → solution → résultat**, avec un visuel (capture du site, ou extrait du vrai code du dépôt) et les logos officiels de la stack ; plus de filtre, trois sections ; l'article TMS n'est plus listé parmi les projets (il est dans le blog)                                                                                                                                                                                                                         |
+| 2026-12-03 | **Cartes projets au format problème → solution → résultat**, avec un visuel (capture du site, ou logos des outils principaux pour les frameworks de tests) et les logos officiels de la stack ; plus de filtre, trois sections ; l'article TMS n'est plus listé parmi les projets (il est dans le blog)                                                                                                                                                                                              |
 | 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat                                                                                                                                                                                                            |
 
 ## Décisions en attente (à trancher par Anass)
@@ -233,7 +233,7 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Deux accueils à comparer, non indexés et sans lien : `/home-1` (landing : héros, preuves, « Ce que j'apporte », dernier article, projets à la une, appel final) et `/home-2` (hub sur un écran) ; menu du CV en composant `CvMenu`
 - [x] Tests : `projects.spec.ts` réécrit, `home-versions.spec.ts`, navigation (page hors navigation) ; baselines mises à jour
 - [x] Hub retenu : il remplace `/`, les deux brouillons et leurs tests sont supprimés ; nouveau pitch (accueil et carte auteur du blog)
-- [x] Cartes projets compactées après deux revues : une phrase courte par ligne problème / solution / résultat (le détail reste dans les dépôts et la recherche ⌘K), visuel en bandeau, libellés en tête de ligne sur mobile ; environ −38 % de hauteur par carte, page −26 % sur ordinateur et −33 % sur mobile
+- [x] Cartes projets compactées après revue : une phrase courte par ligne problème / solution / résultat (le détail reste dans les dépôts et la recherche ⌘K), libellés en tête de ligne ; chaque section tient sur une ligne sur grand écran (les 4 frameworks côte à côte, 2 par ligne sur tablette) ; les extraits de code des frameworks remplacés par les logos de leurs outils (Cypress + JavaScript, Selenium + Java, Appium + C#, Appium + TypeScript) ; page −36 % sur ordinateur et −28 % sur mobile
 
 ### 3i : socle partagé
 
@@ -270,7 +270,7 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 ## Phase 7 : UX et contenu _(issue de l'étude)_
 
 - [x] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), sections en liens discrets (#19)
-- [x] Visuels sur les cartes projets : captures et extraits de code (#19)
+- [x] Visuels sur les cartes projets : captures et logos des outils (#19)
 - [ ] Tags de stack sous chaque poste de la timeline
 - [ ] Bandeau d'activité GitLab sur la carte Anatec
 - [ ] Une ligne de contexte sous chaque métrique
