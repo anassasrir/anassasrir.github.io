@@ -15,12 +15,10 @@ test.describe('English home page', () => {
     await page.goto('/en');
   });
 
-  test('is in English and stays out of search engines until the site is translated', async ({
-    page,
-  }) => {
+  test('is in English and open to search engines', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle(en.home.title);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
     await expect(page.locator('.hub-pitch')).toHaveText(pitch.en);
     await expect(page.locator('.hub-ctas [data-open-contact]')).toHaveText(en.home.contact);
@@ -51,13 +49,55 @@ test.describe('English home page', () => {
   });
 });
 
-test('French pages have no English marks', async ({ page }) => {
+test('French pages stay in French', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_FR');
-  // No link leads to the English version before it is published
-  await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
+});
+
+const SITE = 'https://anassasrir.github.io';
+
+test('each page names its versions in both languages for search engines', async ({ page }) => {
+  for (const [fr, en] of [
+    ['/', '/en'],
+    ['/about', '/en/about'],
+    ['/blog/cockpit-qualite-e2e-plateforme-tms', '/en/blog/cockpit-qualite-e2e-plateforme-tms'],
+  ]) {
+    for (const path of [fr, en]) {
+      await page.goto(path);
+      const link = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+      await expect(link('fr')).toHaveAttribute('href', `${SITE}${fr}`);
+      await expect(link('en')).toHaveAttribute('href', `${SITE}${en}`);
+      await expect(link('x-default')).toHaveAttribute('href', `${SITE}${fr}`);
+    }
+  }
+});
+
+test('the English search finds English texts and leads to English pages', async ({ page }) => {
+  await page.goto('/en/about');
+  await page.locator('#openCmdBtn').click();
+  await page.locator('#cmdSearchInput').fill('flaky');
+  const first = page.locator('#cmdResultsList .cmd-item').first();
+  await expect(first).toBeVisible();
+  await page.locator('#cmdSearchInput').fill('side projects');
+  await expect(page.locator('.cmd-item-title', { hasText: 'Side Projects & Dev' })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/en\/projects$/);
+});
+
+test('the CV menu offers the version of the page language first', async ({ page }) => {
+  for (const [path, first] of [
+    ['/', 'fr'],
+    ['/en', 'en'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('.cv-badge-lang').first()).toHaveAttribute('data-dl-lang', first);
+    await expect(page.locator('.cv-menu-item').first()).toHaveAttribute(
+      'download',
+      first === 'fr' ? 'CV_ANASS_ASRIR.pdf' : 'RESUME_ANASS_ASRIR.pdf',
+    );
+  }
 });
 
 test.describe('English career page', () => {
@@ -188,11 +228,14 @@ test('the other language of a page is the same page', () => {
   );
 });
 
-test('the language switch stays hidden in production until English is published', async ({
-  page,
-}) => {
-  for (const path of ['/', '/about', '/en', '/en/about']) {
-    await page.goto(path);
-    await expect(page.locator('.site-lang')).toHaveCount(0);
-  }
+test('the language switch leads to the same page in the other language', async ({ page }) => {
+  await page.goto('/about');
+  const current = page.locator('.site-lang [aria-current]');
+  await expect(current).toHaveText('FR');
+  await page.locator('.site-lang a').click();
+  await expect(page).toHaveURL(/\/en\/about$/);
+  await expect(current).toHaveText('EN');
+  await page.locator('.site-lang a').click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 });

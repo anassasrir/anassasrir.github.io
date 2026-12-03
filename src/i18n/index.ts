@@ -7,8 +7,8 @@ export const locales = ['fr', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'fr';
 
-/** Turned on once the whole site is translated */
-export const englishPublished = false;
+/** English is listed (language switch, hreflang) and indexed by search engines */
+export const englishPublished = true;
 
 /** Pages that exist in English; links to the others stay on the French page */
 const translatedPaths = new Set([

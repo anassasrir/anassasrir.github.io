@@ -2,7 +2,7 @@
 
 Personal portfolio of Anass Asrir: Senior SDET / QA Architect. Live at https://anassasrir.github.io
 
-> The English version is being written page by page (see [docs/ROADMAP.md](docs/ROADMAP.md)): it lives under `/en` and stays unlisted until every page is translated.
+> The site is in French at `/` and in English under `/en`; the switch in the header leads to the same page in the other language. Each page carries the search index of its language.
 
 ## Stack
 
