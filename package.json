@@ -1,20 +1,26 @@
 {
   "name": "anassasrir-portfolio",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@11.0.8",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
-    "dev": "node serve.js",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",
     "test:report": "playwright show-report"
   },
-  "dependencies": {
-    "qrcode": "^1.5.4"
-  },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.14",
+    "qrcode": "^1.5.4",
+    "typescript": "^6.0.3"
   }
 }

@@ -14,3 +14,7 @@ Thumbs.db
 # Playwright
 test-results/
 playwright-report/
+
+# Astro
+dist/
+.astro/

@@ -24,9 +24,10 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'node serve.js',
-    env: { PORT: String(PORT) },
+    // Tests run against the production build, not the dev server
+    command: `pnpm build && pnpm preview --port ${PORT}`,
     url: `http://localhost:${PORT}`,
+    timeout: 120_000,
     reuseExistingServer: !process.env.CI,
   },
 });

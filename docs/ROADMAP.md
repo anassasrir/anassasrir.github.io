@@ -4,14 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 2 terminé (baselines visuelles, PR #2).
+**Dernière mise à jour :** 2026-12-03, Phase 1a terminée (PR #3).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 1 : socle Astro + outillage**, à démarrer sur `main` **après le merge de la PR #2**.
-Commencer par initialiser Astro à côté des pages existantes, sans rien porter : les pages `*.html` doivent continuer à fonctionner et `pnpm test` rester vert.
+**Phase 1b : outillage qualité** (`.gitattributes`, Prettier, ESLint, Stylelint, hooks), à démarrer sur `main` **après le merge de la PR #3** et la vérification de son déploiement.
 
 ---
 
@@ -57,15 +56,29 @@ Commencer par initialiser Astro à côté des pages existantes, sans rien porter
 
 ## Phase 1 : socle Astro + outillage
 
-- [ ] Initialiser Astro (TypeScript strict) dans le repo
-- [ ] Structure : `src/layouts`, `src/components`, `src/pages`, `src/content`, `src/i18n`, `src/scripts`, `src/styles`, `public/`
-- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`)
+Découpée en deux PR pour garder des revues courtes.
+
+### 1a : Astro + déploiement du build ✅ (PR #3)
+
+Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles sont servies telles quelles par des routes Astro (`src/pages/*.astro` qui renvoient le HTML brut de `src/legacy/*.html`). Chaque page pourra ensuite être portée une par une en Phase 3, en remplaçant simplement sa route.
+
+- [x] **Prérequis : Node mis à jour sur le poste** (Node 26 LTS installé ; Astro 7 demande Node ≥ 22.23.4)
+- [x] Astro 7 (TypeScript strict), `site: https://anassasrir.github.io`, `build.format: 'file'` (`/about` → `about.html`, comme aujourd'hui)
+- [x] Ressources statiques → `public/` (CSS, JS, icônes, vidéos, PDF, favicon, portrait, QR)
+- [x] Pages → `src/legacy/*.html` + routes `src/pages/*.astro`
+- [x] Redirections des anciennes URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) dans `astro.config.mjs`, couvertes par `tests/redirects.spec.ts`
+- [x] Scripts : `dev`, `build`, `preview`, `check` ; `engines.node >= 24` ; TypeScript 6 épinglé (`astro check` ne gère pas encore TS 7) ; `tools/qr/*.js` → `.cjs` (le projet est en ES modules)
+- [x] Supprimer `serve.js` ; Playwright tourne sur `astro build` + `astro preview`
+- [x] **Déploiement : publier `dist/` uniquement** (avancé depuis la Phase 5, obligatoire dès que les fichiers quittent la racine)
+- [x] `pnpm test` reste vert **sans régénérer les captures** (32/32) et les 6 pages construites sont identiques octet pour octet aux originales
+- [ ] Après merge : vérifier le déploiement (le workflow publie `dist/` ; plus de `tests/`, `docs/`, `tools/` en ligne)
+
+### 1b : outillage qualité
+
 - [ ] `.gitattributes` (`* text=auto eol=lf`) pour supprimer les avertissements CRLF/LF
 - [ ] ESLint (+ `eslint-plugin-astro`), Stylelint, Prettier (+ `prettier-plugin-astro`)
 - [ ] Hooks pre-commit (lefthook ou husky + lint-staged)
-- [ ] Scripts : `dev`, `build`, `preview`, `lint`, `format`, `check`, `test:e2e`
-- [ ] Redirections des anciennes URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) dans `astro.config.mjs`
-- [ ] Supprimer `serve.js` (remplacé par `astro dev`) et pointer `webServer` de `playwright.config.ts` sur `astro preview`
+- [ ] Scripts `lint`, `format`
 
 ## Phase 2 : modèle de contenu (source unique)
 
@@ -79,6 +92,7 @@ Commencer par initialiser Astro à côté des pages existantes, sans rien porter
 ## Phase 3 : portage des pages (rendu identique)
 
 - [ ] `BaseLayout.astro` (head, meta, fond, footer, toast)
+- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) *(déplacé depuis la Phase 1 : ça touche au rendu, donc à faire avec le layout)*
 - [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN *(issu de l'étude)*
 - [ ] Porter page par page : accueil, parcours, projets, formations, case study TMS, catch-my-stack
 - [ ] Découper `shared.js` en modules chargés uniquement là où ils servent
@@ -102,7 +116,7 @@ Commencer par initialiser Astro à côté des pages existantes, sans rien porter
 - [ ] Régression visuelle contre les baselines (références Linux générées dans un conteneur Playwright), vérificateur de liens
 - [ ] Transformer les scripts utiles de `scratch/` en specs
 - [ ] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI (budgets ≥ 90)
-- [ ] Déploiement : `actions/upload-pages-artifact` + `actions/deploy-pages`, **`dist/` uniquement**, après la CI
+- [ ] Déploiement : passer aux actions officielles `actions/upload-pages-artifact` + `actions/deploy-pages`, après la CI (la publication de `dist/` seul est faite en 1a)
 - [ ] Dependabot ou Renovate
 
 ## Phase 6 : performance, SEO, accessibilité
@@ -129,3 +143,4 @@ Commencer par initialiser Astro à côté des pages existantes, sans rien porter
 | 2026-12-03 | Phase 0 : nettoyage | #1 | 9 commits ; logos officiels ; correctif de port de `serve.js` |
 | 2026-12-03 | Étude site + archi | #1 | `docs/ETUDE-SITE.md`, ajout de la Phase 7 |
 | 2026-12-03 | Lot 2 : baselines visuelles | #2 | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update` |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3 | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures |

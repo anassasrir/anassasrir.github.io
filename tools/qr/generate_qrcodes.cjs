@@ -5,7 +5,7 @@ const path = require('path');
 const targetUrl = 'https://anassasrir.github.io/';
 const outputDir = __dirname;
 // qrcode-light.png is served by the site (QR modal), so it goes to the public qr/ folder
-const publicDir = path.join(__dirname, '..', '..', 'qr');
+const publicDir = path.join(__dirname, '..', '..', 'public', 'qr');
 
 if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
