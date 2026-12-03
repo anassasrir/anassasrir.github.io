@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { keyFigures, skillFamilies } from '../src/data/about';
 import { experiences } from '../src/data/experiences';
+import { courses, playlist, syllabus } from '../src/data/formations';
 import { pitch, sectionLinks } from '../src/data/home';
 import { projectCategories, projects } from '../src/data/projects';
 import { stacks } from '../src/data/stacks';
@@ -116,4 +117,16 @@ test('the English projects page tells each story in English', async ({ page }) =
     'aria-label',
     'Cypress and JavaScript',
   );
+});
+
+test('the English courses page describes the French videos in English', async ({ page }) => {
+  await page.goto('/en/formations');
+  await expect(page.locator('.formation-card-title').first()).toHaveText(courses[0].title.en);
+  await expect(page.locator('.page-subtitle')).toContainText('The videos are in French');
+  await page.locator('[data-open-course]').click();
+  await expect(page.locator('#activeVideoDesc')).toHaveText(playlist[0].description.en);
+  await page.locator('#nextVideoBtn').click();
+  await expect(page.locator('#activeVideoDesc')).toHaveText(playlist[1].description.en);
+  await expect(page.locator('.yt-queue-item.is-active .yt-queue-idx')).toHaveText('▶ NOW PLAYING');
+  await expect(page.locator('.curriculum-title').first()).toHaveText(syllabus[0].title.en);
 });

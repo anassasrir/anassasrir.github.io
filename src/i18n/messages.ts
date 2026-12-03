@@ -27,6 +27,9 @@ const fr = {
     allCaptured: "🏆 Impressionnant ! Vous avez exploré toutes les stacks techniques d'Anass !",
     reset: 'Arène réinitialisée. Prêt pour la chasse aux stacks !',
   },
+  course: {
+    playing: '▶ EN LECTURE',
+  },
 };
 
 type Messages = typeof fr;
@@ -56,6 +59,9 @@ const en: Messages = {
     soundOn: 'Turn sound on',
     allCaptured: "🏆 Impressive! You've explored all of Anass's tech stacks!",
     reset: 'Arena reset. Ready to hunt the stacks!',
+  },
+  course: {
+    playing: '▶ NOW PLAYING',
   },
 };
 

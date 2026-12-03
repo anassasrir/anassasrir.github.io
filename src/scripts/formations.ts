@@ -1,4 +1,6 @@
 import { courseId, playlist, playlistId, videoUrl } from '../data/formations';
+import { documentLocale } from '../i18n';
+import { pageMessages } from '../i18n/messages';
 
 function byId<T extends HTMLElement = HTMLElement>(id: string) {
   return document.getElementById(id) as T;
@@ -9,6 +11,8 @@ function byId<T extends HTMLElement = HTMLElement>(id: string) {
  * The course view is opened from the catalogue or from the URL (#framework-tests-automatises&v=3).
  */
 export function initFormationsPage() {
+  const lang = documentLocale();
+  const { playing } = pageMessages().course;
   const catalogView = byId('formationsCatalogView');
   const courseView = byId('coursePlaylistView');
   const navTrail = byId('formationsNavTrail');
@@ -34,7 +38,7 @@ export function initFormationsPage() {
     modulePill.textContent = `MODULE ${video.num} / ${total}`;
     durationEl.textContent = `⏱ ${video.duration}`;
     titleEl.textContent = video.title;
-    descEl.textContent = video.description;
+    descEl.textContent = video.description[lang];
     ytLink.href = videoUrl(video.id, index);
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === playlist.length - 1;
@@ -42,7 +46,7 @@ export function initFormationsPage() {
     queueItems.forEach((item, i) => {
       item.classList.toggle('is-active', i === index);
       item.querySelector('.yt-queue-idx')!.textContent =
-        i === index ? '▶ EN LECTURE' : `MODULE ${item.dataset.num}`;
+        i === index ? playing : `MODULE ${item.dataset.num}`;
     });
 
     history.replaceState(null, '', `#${courseId}&v=${index + 1}`);
