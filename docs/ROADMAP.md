@@ -54,7 +54,7 @@
 - [x] `shared.js` : entrées de l'index de recherche et sous-titre de la fenêtre QR
 - [x] Régénérer les captures visuelles concernées (changement voulu) et les relire
 - [x] Faille du filet corrigée : la tolérance de 1 % laissait passer ce changement de texte (~1 000 px) ; tolérance passée à 0 pixel + 1 relance automatique pour le bruit de rendu rare des pages très hautes (vérifié : un vrai changement échoue deux fois)
-- [ ] **En attente de réponse d'Anass** (optionnel) : supports perso de `tools/qr` (carte digitale, signature mail, pass wallet), à re-rendre en PNG
+- [x] Supports perso de `tools/qr` (carte digitale, signature mail, pass wallet) et PNG re-rendus (PR #6) ; pass wallet : « Head of QA » + « SDET Architect » sur deux champs pour éviter la troncature iOS
 
 ## Lot 2 : baselines visuelles (filet de sécurité) ✅ (PR #2)
 
@@ -161,3 +161,4 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 | 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                               |
 | 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3 |
 | 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                |
+| 2026-12-03 | Lot 2b : supports perso                   | #6  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                 |

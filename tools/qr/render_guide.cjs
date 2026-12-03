@@ -3,7 +3,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const targetUrl = 'http://localhost:3000/qr/pass2u_layout_guide.html';
+// Opened from disk: the dev server no longer serves tools/
+const targetUrl = 'file:///' + path.join(__dirname, 'pass2u_layout_guide.html').replace(/\\/g, '/');
 const outputDir = __dirname;
 
 async function renderGuide(width, height, outputFilename) {
