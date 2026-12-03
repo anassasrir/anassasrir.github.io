@@ -1,0 +1,16 @@
+# Build output and generated files
+dist/
+.astro/
+pnpm-lock.yaml
+playwright-report/
+test-results/
+tests/**/*-snapshots/
+
+# Legacy site, rewritten during Phase 3: formatting it now would only produce noise
+src/legacy/
+public/
+
+# Personal tooling and raw data exports
+tools/
+scratch/
+data/
