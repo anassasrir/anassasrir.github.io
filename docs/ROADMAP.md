@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, PR #3 mergée et déploiement vérifié ; Phase 1b démarrée.
+**Dernière mise à jour :** 2026-12-03, Phase 1b terminée (PR #4) ; Phase 1 complète.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 1b : outillage qualité**, en cours sur `chore/quality-tooling`.
+**Phase 2 : modèle de contenu**, à démarrer sur `main` **après le merge de la PR #4**. Prérequis côté Anass : trancher l'intitulé principal unique (voir « Décisions en attente »), car il sera défini une seule fois dans `profile`.
 
 ---
 
@@ -73,17 +73,17 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 - [x] `pnpm test` reste vert **sans régénérer les captures** (32/32) et les 6 pages construites sont identiques octet pour octet aux originales
 - [x] Après merge : déploiement vérifié (pages en ligne identiques aux sources ; `tests/`, `docs/`, `tools/`, `src/`, `package.json` en 404)
 
-### 1b : outillage qualité _(en cours, branche `chore/quality-tooling`)_
+### 1b : outillage qualité ✅ (PR #4)
 
 Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `tools/` sont **exclus** du formatage et du lint : ils seront réécrits en Phase 3, les reformater maintenant produirait des diffs énormes sans valeur.
 
-- [ ] `.gitattributes` (`* text=auto eol=lf`, binaires marqués) pour supprimer les avertissements CRLF/LF
-- [ ] Prettier (+ `prettier-plugin-astro`)
-- [ ] ESLint en flat config (+ `typescript-eslint`, `eslint-plugin-astro`)
-- [ ] Stylelint (`stylelint-config-standard`), prêt pour les `<style>` des composants
-- [ ] Hooks pre-commit avec lefthook (format + lint des fichiers indexés)
-- [ ] Scripts `lint`, `format`, `format:check`
-- [ ] **CI minimale sur les PR** (`ci.yml` : lint, check, build), avancée depuis la Phase 5 ; tests Playwright en CI toujours en Phase 5 (captures Linux)
+- [x] `.gitattributes` (`* text=auto eol=lf`, binaires marqués) pour supprimer les avertissements CRLF/LF
+- [x] Prettier (+ `prettier-plugin-astro`)
+- [x] ESLint en flat config (+ `typescript-eslint`, `eslint-plugin-astro`)
+- [x] Stylelint (`stylelint-config-standard`), prêt pour les `<style>` des composants
+- [x] Hooks pre-commit avec lefthook (format + lint des fichiers indexés)
+- [x] Scripts `lint`, `format`, `format:check`
+- [x] **CI minimale sur les PR** (`ci.yml` : lint, check, build), avancée depuis la Phase 5 ; tests Playwright en CI toujours en Phase 5 (captures Linux)
 
 ## Phase 2 : modèle de contenu (source unique)
 
@@ -143,9 +143,10 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 
 ## Journal des lots
 
-| Date       | Lot                                       | PR  | Notes                                                                                                 |
-| ---------- | ----------------------------------------- | --- | ----------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                         |
-| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                             |
-| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                              |
-| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures |
+| Date       | Lot                                       | PR  | Notes                                                                                                                               |
+| ---------- | ----------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                                                       |
+| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                                                           |
+| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                            |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                               |
+| 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3 |
