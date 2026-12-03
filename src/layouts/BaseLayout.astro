@@ -1,4 +1,15 @@
 ---
+// Fonts served by the site itself (no request to Google); the browser only downloads the weights in use
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
 import CommandPalette from '../components/CommandPalette.astro';
 import Header from '../components/Header.astro';
 import Toast from '../components/Toast.astro';
@@ -10,15 +21,9 @@ interface Props {
   bodyClass?: string;
   /** Stylesheets loaded after style.css */
   stylesheets?: string[];
-  /** The case study also uses the heaviest weights */
-  extraFontWeights?: boolean;
 }
 
-const { title, description, bodyClass, stylesheets = [], extraFontWeights = false } = Astro.props;
-
-const fonts = extraFontWeights
-  ? 'family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700'
-  : 'family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600';
+const { title, description, bodyClass, stylesheets = [] } = Astro.props;
 ---
 
 <!doctype html>
@@ -35,9 +40,6 @@ const fonts = extraFontWeights
     {stylesheets.map((href) => (
       <link rel="stylesheet" href={href} />
     ))}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} rel="stylesheet" />
   </head>
   <body class={bodyClass}>
     <div class="ambient-glow"></div>
