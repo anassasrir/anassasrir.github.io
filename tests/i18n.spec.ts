@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { keyFigures, skillFamilies } from '../src/data/about';
+import { experiences } from '../src/data/experiences';
 import { pitch, sectionLinks } from '../src/data/home';
+import { localizePath } from '../src/i18n';
 import { ui } from '../src/i18n/ui';
 
 const en = ui.en;
@@ -21,9 +24,11 @@ test.describe('English home page', () => {
     await expect(page.locator('.site-brand')).toHaveAttribute('href', '/en');
   });
 
-  test('links to the French pages that are not translated yet', async ({ page }) => {
+  test('links to the English pages, or to the French ones not translated yet', async ({ page }) => {
+    await expect(page.locator('.hub-nav a[href="/en/about"]')).toHaveText('Career');
     for (const { href, label } of sectionLinks) {
-      await expect(page.locator(`.hub-nav a[href="${href}"]`)).toHaveText(label.en);
+      const url = localizePath(href, 'en');
+      await expect(page.locator(`.hub-nav a[href="${url}"]`)).toHaveText(label.en);
     }
   });
 
@@ -50,4 +55,36 @@ test('French pages have no English marks', async ({ page }) => {
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_FR');
   // No link leads to the English version before it is published
   await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
+});
+
+test.describe('English career page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/en/about');
+  });
+
+  test('shows the jobs, figures and skills in English', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    const cards = page.locator('.timeline-card');
+    for (const [index, job] of experiences.entries()) {
+      await expect(cards.nth(index).locator('.timeline-role')).toHaveText(job.role.en);
+      await expect(cards.nth(index).locator('.timeline-bullets li')).toHaveCount(
+        job.bullets.en.length,
+      );
+    }
+    await expect(page.locator('#anatec strong').first()).toHaveText('QA strategy for 4 squads');
+    await expect(page.locator('.timeline-period').first()).toContainText('Current role · Since');
+    for (const figure of keyFigures) {
+      await expect(page.locator('.bento-label', { hasText: figure.label.en })).toBeVisible();
+    }
+    for (const family of skillFamilies) {
+      await expect(page.locator('.sh-family-name', { hasText: family.name.en })).toBeVisible();
+    }
+  });
+
+  test('the header highlights the section and links to the English pages', async ({ page }) => {
+    const active = page.locator('.site-nav-link.is-active');
+    await expect(active).toHaveText('Career');
+    await expect(active).toHaveAttribute('href', '/en/about');
+    await expect(page.locator('.site-brand')).toHaveAttribute('href', '/en');
+  });
 });

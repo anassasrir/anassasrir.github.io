@@ -483,7 +483,7 @@ export const searchIndex: SearchEntry[] = [
     action: 'Voir poste ↵',
     ...search,
     // The visible bullets, without their bold and code marks
-    content: bullets.join(' ').replace(/\*\*|`/g, ''),
+    content: bullets.fr.join(' ').replace(/\*\*|`/g, ''),
   })),
   certifications,
   // External projects; the course has its own page entry

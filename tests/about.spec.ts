@@ -13,9 +13,9 @@ test('every job is shown from the data, most recent first', async ({ page }) => 
   for (const [index, job] of experiences.entries()) {
     const card = cards.nth(index);
     await expect(card).toHaveAttribute('id', job.id);
-    await expect(card.locator('.timeline-role')).toHaveText(job.role);
+    await expect(card.locator('.timeline-role')).toHaveText(job.role.fr);
     await expect(card.locator('.timeline-period')).toContainText(monthYear(job.start));
-    await expect(card.locator('.timeline-bullets li')).toHaveCount(job.bullets.length);
+    await expect(card.locator('.timeline-bullets li')).toHaveCount(job.bullets.fr.length);
   }
 });
 
