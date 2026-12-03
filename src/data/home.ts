@@ -1,9 +1,9 @@
 import { profile } from './profile';
 
-/** Home page hub: the pitch under the name, then the rows of links */
+/** Home page hub: the pitch under the name, the two actions, then the links */
 
 export const pitch =
-  "J'aide les équipes produit et tech à accélérer leurs cycles de livraison sans compromis sur la qualité, grâce à une ingénierie QA moderne, des tests automatisés robustes et une culture Shift-Left orientée impact.";
+  "Depuis 2016, j'aide les équipes produit (FinTech, SaaS, e-commerce) à livrer plus vite sans régressions : stratégie QA, tests automatisés fiables en CI et pilotage par les métriques.";
 
 export interface HubLink {
   href: string;
@@ -12,9 +12,6 @@ export interface HubLink {
   title: string;
   /** SVG path in a 24×24 box */
   icon: string;
-  /** Drawn as a line instead of filled */
-  outline?: boolean;
-  badge?: string;
 }
 
 export const socialLinks = [
@@ -32,45 +29,29 @@ export const socialLinks = [
   },
 ] as const satisfies readonly HubLink[];
 
-/** The site's sections, side by side on one row */
+/** The site's sections, a discreet row of links */
 export const sectionLinks = [
   {
     href: '/about',
     label: 'Parcours',
     title: 'Parcours et chiffres clés',
-    icon: 'M4 19h16v2H4v-2zm2-8h3v6H6v-6zm5-6h3v12h-3V5zm5 4h3v8h-3V9z',
   },
   {
     href: '/projects',
     label: 'Projets Perso',
     title: 'Projets personnels et dev',
-    icon: 'M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
   },
   {
     href: '/formations',
     label: 'Formations',
     title: 'Espace Formations et cours vidéo',
-    icon: 'M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-9 11V9l5 3-5 3z',
   },
   {
     href: '/blog',
     label: 'Blog',
     title: "Blog : retours d'expérience en ingénierie qualité",
-    icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
   },
-] as const satisfies readonly HubLink[];
-
-/** One row each */
-export const showcaseLinks = [
-  {
-    href: '/catch-my-stack',
-    label: 'Catch My Stack',
-    title: 'Catch My Stack — Terrain de jeu interactif des technologies',
-    icon: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
-    outline: true,
-    badge: '● Interactif',
-  },
-] as const satisfies readonly HubLink[];
+] as const satisfies readonly Omit<HubLink, 'icon'>[];
 
 /** CV versions offered by the download menu */
 export const cvVersions = [

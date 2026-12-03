@@ -6,7 +6,6 @@ const NAV = [
   { label: 'Projets', path: '/projects' },
   { label: 'Formations', path: '/formations' },
   { label: 'Blog', path: '/blog' },
-  { label: 'Catch My Stack', path: '/catch-my-stack' },
 ];
 
 for (const entry of PAGES) {
@@ -14,6 +13,11 @@ for (const entry of PAGES) {
     await page.goto(entry.path);
     const header = page.locator('.site-header');
     await expect(header).toBeVisible();
+    // A page left out of the navigation marks nothing
+    if ('nav' in entry && !entry.nav) {
+      await expect(header.locator('[aria-current]')).toHaveCount(0);
+      return;
+    }
     // A sub-page (an article) marks its section instead of a page
     const section = 'section' in entry ? entry.section : undefined;
     const current = header.locator(section ? '[aria-current="true"]' : '[aria-current="page"]');

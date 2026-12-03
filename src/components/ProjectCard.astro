@@ -1,268 +1,336 @@
 ---
-// Card of a project on /projects: an external link or a page of the site.
+// Card of a project on /projects: a cover (a screenshot, or the logos of its main tools),
+// the problem it answers, what was built and what it brings
 import type { Project } from '../data/projects';
+import { tools } from '../data/tools';
+import ToolLogos from './blog/ToolLogos.astro';
 
 interface Props {
   project: Project;
-  /** Across the whole row of the grid (wide screens) */
+  /** Position on the page, to stagger the entrance */
+  index: number;
+  /** Alone in its section: across the whole row, cover beside the text (wide screens) */
   wide?: boolean;
 }
 
-const { project, wide = false } = Astro.props;
-const { url, featured, card } = project;
+const { project, index, wide = false } = Astro.props;
+const { url, linkLabel, title, status, problem, solution, result, stack, cover } = project;
 const external = /^https?:/.test(url);
+const story = [
+  { label: 'Problème', text: problem },
+  { label: 'Solution', text: solution },
+  { label: 'Résultat', text: result },
+];
 ---
 
-<a
-  href={url}
-  target={external ? '_blank' : undefined}
-  rel={external ? 'noopener noreferrer' : undefined}
-  class:list={['link-card', { 'is-featured': featured, 'is-wide': wide }]}
->
-  <div class="link-card-top">
-    <div class="link-card-identity">
-      <div class="link-icon-box">{card.icon}</div>
-      <div class="link-title-wrapper">
-        <span class="link-title">
-          {card.title}
-          <span class:list={['link-badge', card.badge.tone]}>{card.badge.label}</span>
-        </span>
+<article class:list={['project-card', { 'is-wide': wide }]} style={`--i: ${index}`}>
+  <div class="project-cover">
+    {cover.kind === 'image' ? (
+      <img
+        class="project-shot"
+        src={cover.src}
+        alt={cover.alt}
+        width="1280"
+        height="800"
+        loading={index < 2 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <div
+        class="project-logos"
+        role="img"
+        aria-label={cover.tools.map((id) => tools[id].name).join(' et ')}
+      >
+        {cover.tools.map((id, position) => (
+          <>
+            {position > 0 && <span class="project-logos-plus">+</span>}
+            <img src={tools[id].logo} alt="" width="52" height="52" />
+          </>
+        ))}
       </div>
-    </div>
-    <div class="link-arrow">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M7 17L17 7M17 7H7M17 7V17"></path>
-      </svg>
-    </div>
+    )}
   </div>
-  <p class="link-description">{card.description}</p>
-  <div class="link-tags">
-    {card.tags.map((tag) => (
-      <span class="tag-pill">{tag}</span>
-    ))}
-  </div>
-</a>
 
-<script>
-  // Spotlight that follows the pointer on the card border
-  document.querySelectorAll<HTMLElement>('.link-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-    });
-  });
-</script>
+  <div class="project-body">
+    <div class="project-head">
+      <h3 class="project-title">{title}</h3>
+      <span class:list={['project-status', status.tone]}>{status.label}</span>
+    </div>
+
+    <dl class="project-story">
+      {story.map(({ label, text }) => (
+        <div class="project-story-row">
+          <dt>{label}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="project-foot">
+      <ToolLogos tools={[...stack]} size={20} />
+      <a
+        class="project-link"
+        href={url}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
+        {linkLabel}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          {external ? <path d="M7 17L17 7M17 7H7M17 7V17" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>
 
 <style>
-  .link-card {
+  .project-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.15rem 1.25rem;
-    background: linear-gradient(180deg, rgb(255 255 255 / 2.5%) 0%, rgb(255 255 255 / 1%) 100%);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, rgb(255 255 255 / 3%) 0%, rgb(255 255 255 / 1%) 100%);
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease;
+    animation: project-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(80ms + min(var(--i), 6) * 70ms);
   }
 
-  /* Linear spotlight effect overlay */
-  .link-card::before {
+  /* The whole card leads to the project */
+  .project-link::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--radius-md);
-    padding: 1px;
-    background: radial-gradient(
-      380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      rgb(255 255 255 / 22%),
-      rgb(94 106 210 / 12%) 35%,
-      transparent 70%
-    );
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
   }
 
-  .link-card:hover {
-    background: linear-gradient(180deg, rgb(255 255 255 / 4.5%) 0%, rgb(255 255 255 / 2%) 100%);
+  .project-card:hover {
     border-color: var(--border-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px -10px rgb(0 0 0 / 50%);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 70%);
   }
 
-  .link-card:hover::before {
-    opacity: 1;
+  .project-card:focus-within {
+    border-color: rgb(94 106 210 / 60%);
   }
 
-  .link-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
+  @keyframes project-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
   }
 
-  .link-card-identity {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
+  /* Cover: same frame for screenshots and logos */
+  .project-cover {
+    position: relative;
+    height: 8.5rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+    background: #0d1117;
   }
 
-  .link-icon-box {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 3.5%);
-    border: 1px solid var(--border-subtle);
+  .project-shot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-card:hover .project-shot {
+    transform: scale(1.03);
+  }
+
+  /* Logos of the main tools, on a soft glow */
+  .project-logos {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 1.1rem;
+    height: 100%;
+    background:
+      radial-gradient(circle at 50% 120%, rgb(94 106 210 / 22%), transparent 65%),
+      linear-gradient(180deg, rgb(255 255 255 / 3%), transparent);
+  }
+
+  .project-logos img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / 45%));
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-card:hover .project-logos img {
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  .project-logos-plus {
     font-size: 1.25rem;
-    flex-shrink: 0;
-    transition:
-      transform 0.2s ease,
-      border-color 0.2s ease;
+    font-weight: 300;
+    color: var(--text-muted);
   }
 
-  .link-card:hover .link-icon-box {
-    transform: scale(1.05);
-    border-color: var(--border-medium);
-  }
-
-  .link-title-wrapper {
+  /* Text */
+  .project-body {
     display: flex;
+    flex: 1;
     flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem 1.05rem;
   }
 
-  .link-title {
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
+  /* The status above the title, so narrow cards keep the full width for it */
+  .project-head {
     display: flex;
-    align-items: center;
-    gap: 0.4rem;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0.45rem;
   }
 
-  .link-badge {
-    font-size: 0.6875rem;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    padding: 0.15rem 0.5rem;
+  .project-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  .project-status {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid rgb(94 106 210 / 30%);
     border-radius: var(--radius-full);
     background: rgb(94 106 210 / 15%);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
     color: #a5b4fc;
-    border: 1px solid rgb(94 106 210 / 30%);
+    white-space: nowrap;
   }
 
-  .link-badge.live {
+  .project-status.live {
+    border-color: rgb(48 209 88 / 30%);
     background: rgb(48 209 88 / 12%);
     color: #6ee7b7;
-    border-color: rgb(48 209 88 / 30%);
   }
 
-  .link-badge.video {
-    background: rgb(239 68 68 / 12%);
-    color: #fca5a5;
-    border-color: rgb(239 68 68 / 30%);
+  .project-story {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
 
-  .link-arrow {
+  /* Each label leads its line */
+  .project-story dt,
+  .project-story dd {
+    display: inline;
+  }
+
+  .project-story dt {
+    margin-right: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .project-story dd {
+    color: var(--text-secondary);
+  }
+
+  .project-story-row:last-child dd {
+    color: var(--text-primary);
+  }
+
+  .project-foot {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-full);
-    color: var(--text-muted);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
   }
 
-  .link-arrow svg {
-    width: 16px;
-    height: 16px;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .link-card:hover .link-arrow {
-    color: var(--text-primary);
-    transform: translate(2px, -2px);
-  }
-
-  .link-description {
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    padding-left: 0.1rem;
-  }
-
-  .link-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.2rem;
-  }
-
-  .link-card:hover .tag-pill {
-    color: var(--text-secondary);
-    border-color: var(--border-subtle);
-  }
-
-  /* Highlighted card (case study): its colours stay the same on hover */
-  .link-card.is-featured,
-  .link-card.is-featured:hover {
-    border-color: rgb(94 106 210 / 45%);
-    background: linear-gradient(180deg, rgb(94 106 210 / 9%) 0%, rgb(255 255 255 / 2%) 100%);
-  }
-
-  .link-card.is-featured .link-icon-box,
-  .link-card.is-featured:hover .link-icon-box {
-    background: rgb(94 106 210 / 20%);
-    border-color: rgb(94 106 210 / 40%);
+    font-weight: 500;
     color: #a5b4fc;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .link-badge.case-study {
-    background: rgb(52 211 153 / 15%);
-    color: #34d399;
-    border-color: rgb(52 211 153 / 30%);
+  .project-link:focus-visible {
+    outline: none;
   }
 
-  /* Its lead technology stands out */
-  .link-card.is-featured .tag-pill:first-child,
-  .link-card.is-featured:hover .tag-pill:first-child {
-    color: #a5b4fc;
-    border-color: rgb(94 106 210 / 30%);
+  .project-link svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-card:hover .project-link {
+    color: var(--text-primary);
+  }
+
+  .project-card:hover .project-link svg {
+    transform: translateX(3px);
   }
 
   @media (width <= 640px) {
-    .link-card {
-      padding: 1rem;
-    }
-
-    .link-title {
-      font-size: 0.975rem;
+    .project-body {
+      padding: 0.9rem 0.95rem 0.95rem;
     }
   }
 
-  /* Wide screens: two cards per row (see the grid of the page) */
+  /* A lone card in its section: the cover beside the text */
   @media (width >= 900px) {
-    .link-card.is-wide {
-      grid-column: 1 / -1;
+    .project-card.is-wide {
+      flex-direction: row;
     }
 
-    /* Badges stay on one line in the narrower cards */
-    .link-badge {
-      white-space: nowrap;
+    .is-wide .project-cover {
+      flex: 0 0 40%;
+      height: auto;
+      min-height: 100%;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-shot,
+    .project-logos img,
+    .project-link svg {
+      transition: none;
+      animation: none;
+    }
+
+    .project-card:hover,
+    .project-card:hover .project-shot,
+    .project-card:hover .project-logos img {
+      transform: none;
     }
   }
 </style>

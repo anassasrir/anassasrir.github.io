@@ -37,6 +37,8 @@ test('the form is on every page, opened from the search palette', async ({ page 
 test('a valid message is sent and confirmed', async ({ page }) => {
   await page.goto('/');
   await page.locator('#openContactBtn').click();
+  // The form moves the focus to its first field once open: wait for it before typing
+  await expect(page.locator('#contactName')).toBeFocused();
   await page.locator('#contactName').fill('Test');
   await page.locator('#contactEmail').fill('test@example.com');
   await page.locator('#contactMessage').fill('Bonjour, ceci est un test.');

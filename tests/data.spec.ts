@@ -18,7 +18,7 @@ test.describe('command palette', () => {
   });
 
   test('finds a word that only appears in the content of a job', async ({ page }) => {
-    await page.locator('#cmdSearchInput').fill('flakiness');
+    await page.locator('#cmdSearchInput').fill('instables');
     const results = page.locator('#cmdResultsList .cmd-item');
     await expect(results.first()).toContainText('Anatec / WeSave');
     await expect(results.first()).toContainText('Extrait');

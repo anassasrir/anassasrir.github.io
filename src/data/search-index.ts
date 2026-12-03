@@ -2,6 +2,7 @@ import { experiences } from './experiences';
 import { formationsSearch, playlistUrl } from './formations';
 import { profile } from './profile';
 import { projects } from './projects';
+import { tools } from './tools';
 import type { SearchEntry } from './types';
 
 // Entries that only exist for the search: pages and actions
@@ -475,26 +476,38 @@ const PROJECT_CATEGORY = { qa: 'Projets QA & Outils', dev: 'Projets Développeme
  */
 export const searchIndex: SearchEntry[] = [
   ...pages,
-  ...experiences.map(({ id, search }) => ({
+  ...experiences.map(({ id, search, bullets }) => ({
     id: `exp-${id}`,
     url: `/about#${id}`,
     category: 'Expériences & Postes',
     action: 'Voir poste ↵',
     ...search,
+    // The visible bullets, without their bold and code marks
+    content: bullets.join(' ').replace(/\*\*|`/g, ''),
   })),
   certifications,
+  // External projects; the course has its own page entry
   ...projects.flatMap((project) =>
-    'search' in project
-      ? [
+    project.kind === 'video'
+      ? []
+      : [
           {
             id: `proj-${project.id}`,
             url: project.url,
             category: PROJECT_CATEGORY[project.kind],
-            action: project.action,
-            ...project.search,
+            action: `${project.linkLabel} ↗`,
+            title: project.title,
+            subtitle: project.problem,
+            icon: project.search.icon,
+            content: [
+              project.problem,
+              project.solution,
+              project.result,
+              ...project.stack.map((id) => tools[id].name),
+            ].join(' '),
+            keywords: project.search.keywords,
           },
-        ]
-      : [],
+        ],
   ),
   {
     id: 'video-youtube-playlist',
