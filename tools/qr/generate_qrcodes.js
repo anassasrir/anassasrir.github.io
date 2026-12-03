@@ -3,7 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const targetUrl = 'https://anassasrir.github.io/';
-const outputDir = path.join(__dirname, 'qr');
+const outputDir = __dirname;
+// qrcode-light.png is served by the site (QR modal), so it goes to the public qr/ folder
+const publicDir = path.join(__dirname, '..', '..', 'qr');
 
 if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
@@ -13,7 +15,7 @@ async function generateQRCodes() {
   console.log('Generating QR Codes for:', targetUrl);
 
   // 1. Classic Light (Ideal for Print, PDF, Business Cards)
-  await QRCode.toFile(path.join(outputDir, 'qrcode-light.png'), targetUrl, {
+  await QRCode.toFile(path.join(publicDir, 'qrcode-light.png'), targetUrl, {
     errorCorrectionLevel: 'H',
     type: 'png',
     quality: 1,

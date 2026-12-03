@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
+
+# Package manager: pnpm only (pnpm-lock.yaml is committed)
 package-lock.json
+yarn.lock
 
 # Temporary test scripts, logs and scratch artifacts
 scratch/
