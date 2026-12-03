@@ -476,12 +476,14 @@ const PROJECT_CATEGORY = { qa: 'Projets QA & Outils', dev: 'Projets Développeme
  */
 export const searchIndex: SearchEntry[] = [
   ...pages,
-  ...experiences.map(({ id, search }) => ({
+  ...experiences.map(({ id, search, bullets }) => ({
     id: `exp-${id}`,
     url: `/about#${id}`,
     category: 'Expériences & Postes',
     action: 'Voir poste ↵',
     ...search,
+    // The visible bullets, without their bold and code marks
+    content: bullets.join(' ').replace(/\*\*|`/g, ''),
   })),
   certifications,
   // External projects; the course has its own page entry

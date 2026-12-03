@@ -21,7 +21,9 @@ test('every job is shown from the data, most recent first', async ({ page }) => 
 
 test('bullets keep their bold and code parts', async ({ page }) => {
   const anatec = page.locator('#anatec');
-  await expect(anatec.locator('strong', { hasText: '6 à 8 heures par jour' })).toBeVisible();
+  await expect(
+    anatec.locator('strong', { hasText: 'Suite de tests de 6 à 8 h ramenée à quelques minutes' }),
+  ).toBeVisible();
   await expect(anatec.locator('code', { hasText: '.or()' })).toBeVisible();
   await expect(anatec.locator('.timeline-bullets')).not.toContainText('**');
   await expect(anatec.locator('a[href="/blog/cockpit-qualite-e2e-plateforme-tms"]')).toBeVisible();
