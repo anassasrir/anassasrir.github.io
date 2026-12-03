@@ -1,0 +1,129 @@
+# Roadmap : socle du portfolio (Astro + FR/EN + qualité)
+
+> **Document vivant.** À relire au début de chaque lot et à mettre à jour à la fin de chaque lot : cocher ce qui est fait, noter la PR, ajuster le reste. Si une session s'arrête en cours de route, l'état réel doit pouvoir se reconstruire à partir de ce fichier + `git log`.
+>
+> Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
+
+**Dernière mise à jour :** 2026-12-03, Phase 0 terminée (PR #1 ouverte), étude faite.
+
+---
+
+## ▶ Prochaine étape
+
+**Lot 2 : baselines visuelles Playwright du site actuel**, à prendre sur `main` **après le merge de la PR #1**.
+Ces captures servent de filet de sécurité : chaque page portée vers Astro devra rester visuellement identique.
+
+---
+
+## Décisions prises
+
+| Date | Décision |
+| --- | --- |
+| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages) |
+| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/` |
+| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates |
+| 2026-12-03 | Gestionnaire de paquets : **pnpm** |
+| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit) |
+| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr) |
+| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile) |
+| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés |
+
+## Décisions en attente (à trancher par Anass)
+
+- [ ] **Intitulé principal unique** : aujourd'hui « Senior QA Engineer | Test Automation » (hero), « Senior SDET Architect & Builder » (title) et « Head of QA / Lead SDET Architect » (timeline). Lequel garder ?
+- [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
+- [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne.
+
+---
+
+## Phase 0 : nettoyage ✅ (PR #1)
+
+- [x] pnpm standardisé, lockfile versionné, `packageManager` + `engines`, script `dev`
+- [x] `.editorconfig`, `README.md`
+- [x] Suppression des fichiers morts (CV dupliqués, `anass-transparent.png`, `data/portfolio.json`)
+- [x] `qr/` → `tools/qr/` (seul `qr/qrcode-light.png` reste publié) + correction du dossier de sortie du générateur
+- [x] Logos officiels HD dans la timeline (Capgemini, kodehyve, Raja, Enablon, WeSave)
+- [x] `serve.js` : bascule automatique sur un port libre si 3000 est pris
+- [x] Données d'activité GitLab Anatec (`data/activity/anatec.json`)
+- [ ] **Merge de la PR #1** et vérification du déploiement (`/about` avec les nouveaux logos)
+
+## Lot 2 : baselines visuelles (filet de sécurité)
+
+- [ ] Ajouter `@playwright/test` + `playwright.config.ts` (serveur : `node serve.js`)
+- [ ] Captures pleine page des 6 pages, en desktop (1440) et mobile (390)
+- [ ] Specs smoke : HTTP 200, 0 erreur console, `<title>` présent
+- [ ] Commiter les captures de référence
+
+## Phase 1 : socle Astro + outillage
+
+- [ ] Initialiser Astro (TypeScript strict) dans le repo
+- [ ] Structure : `src/layouts`, `src/components`, `src/pages`, `src/content`, `src/i18n`, `src/scripts`, `src/styles`, `public/`
+- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`)
+- [ ] `.gitattributes` (`* text=auto eol=lf`) pour supprimer les avertissements CRLF/LF
+- [ ] ESLint (+ `eslint-plugin-astro`), Stylelint, Prettier (+ `prettier-plugin-astro`)
+- [ ] Hooks pre-commit (lefthook ou husky + lint-staged)
+- [ ] Scripts : `dev`, `build`, `preview`, `lint`, `format`, `check`, `test:e2e`
+- [ ] Redirections des anciennes URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) dans `astro.config.mjs`
+- [ ] Supprimer `serve.js` (remplacé par `astro dev`)
+
+## Phase 2 : modèle de contenu (source unique)
+
+- [ ] Collection `experiences` (entreprise, logo, rôle, période, puces, métriques **avec contexte**, stack, `activity` optionnel → `data/activity/<id>.json`)
+- [ ] Collection `projects` (catégorie, liens, tags, **`cover`** image)
+- [ ] Collection `formations` (playlist : vidéos et durées, aujourd'hui `PLAYLIST_VIDEOS` dans `shared.js`)
+- [ ] Collection `stacks` (Stack Hunter) **reliée aux `experiences` par identifiant** (aujourd'hui les entreprises sont écrites en texte libre)
+- [ ] `profile.ts` : **intitulé unique**, accroche, date de début de carrière, réseaux, email, clé Web3Forms (`PUBLIC_WEB3FORMS_KEY`)
+- [ ] Index de recherche généré au build (`search-index.{fr,en}.json`) à partir des collections, en réutilisant `normalizeText` / `matchToken` / `extractSnippet`
+
+## Phase 3 : portage des pages (rendu identique)
+
+- [ ] `BaseLayout.astro` (head, meta, fond, footer, toast)
+- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN *(issu de l'étude)*
+- [ ] Porter page par page : accueil, parcours, projets, formations, case study TMS, catch-my-stack
+- [ ] Découper `shared.js` en modules chargés uniquement là où ils servent
+- [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
+- [ ] Découper `style.css` : `tokens.css` + base + CSS par composant ; intégrer `case-study.css` à sa page
+- [ ] Supprimer les `style=""` inline (38 dans la case study)
+- [ ] Chaque page validée contre les baselines du lot 2
+
+## Phase 4 : FR + EN
+
+- [ ] i18n Astro : `defaultLocale: 'fr'`, `prefixDefaultLocale: false`
+- [ ] Switch de langue (drapeaux existants), `hreflang`, `<html lang>`
+- [ ] Traduction des chaînes UI et des collections
+- [ ] CV par langue (FR → `CV_ANASS_ASRIR.pdf`, EN → `RESUME_ANASS_ASRIR.pdf`)
+- [ ] Messages de recherche, toast et formulaire localisés
+
+## Phase 5 : quality gates
+
+- [ ] Specs smoke page × langue, parcours (⌘K, contact avec Web3Forms mocké, QR, CV, filtres, switch de langue)
+- [ ] axe-core sur chaque page (échec sur serious/critical)
+- [ ] Régression visuelle contre les baselines, vérificateur de liens
+- [ ] Transformer les scripts utiles de `scratch/` en specs
+- [ ] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI (budgets ≥ 90)
+- [ ] Déploiement : `actions/upload-pages-artifact` + `actions/deploy-pages`, **`dist/` uniquement**, après la CI
+- [ ] Dependabot ou Renovate
+
+## Phase 6 : performance, SEO, accessibilité
+
+- [ ] `<Picture>` Astro pour le portrait et les logos (AVIF/WebP)
+- [ ] Vidéos : `poster`, `preload="none"`, lecture à l'entrée dans le viewport, repli MP4
+- [ ] OG/Twitter + image OG par page, canonical, sitemap, `robots.txt`, 404 localisée, JSON-LD `Person`
+- [ ] `prefers-reduced-motion`, focus trap des modales, `aria-modal`, focus visible, contraste de `--text-muted`
+
+## Phase 7 : UX et contenu *(issue de l'étude)*
+
+- [ ] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), la case study TMS en vitrine ; le reste de la navigation passe dans le header
+- [ ] Visuels sur les cartes projets (images tirées des vidéos TMS, captures)
+- [ ] Tags de stack sous chaque poste de la timeline
+- [ ] Bandeau d'activité GitLab sur la carte Anatec
+- [ ] Une ligne de contexte sous chaque métrique
+
+---
+
+## Journal des lots
+
+| Date | Lot | PR | Notes |
+| --- | --- | --- | --- |
+| 2026-12-03 | Phase 0 : nettoyage | #1 | 9 commits ; logos officiels ; correctif de port de `serve.js` |
+| 2026-12-03 | Étude site + archi | #1 | `docs/ETUDE-SITE.md`, ajout de la Phase 7 |

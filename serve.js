@@ -121,9 +121,25 @@ function getLocalIp() {
   return '127.0.0.1';
 }
 
-server.listen(PORT, '0.0.0.0', () => {
+// Start on PORT, moving to the next port if it is already taken (e.g. another dev server on 3000)
+function listen(port, attemptsLeft = 10) {
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attemptsLeft > 0) {
+      console.log(`Port ${port} is in use, trying ${port + 1}...`);
+      listen(port + 1, attemptsLeft - 1);
+    } else {
+      throw err;
+    }
+  });
+  server.listen(port, '0.0.0.0');
+}
+
+server.once('listening', () => {
+  const { port } = server.address();
   const localIp = getLocalIp();
   console.log(`Portfolio server running on:`);
-  console.log(`  - Local:   http://localhost:${PORT}/`);
-  console.log(`  - Mobile:  http://${localIp}:${PORT}/`);
+  console.log(`  - Local:   http://localhost:${port}/`);
+  console.log(`  - Mobile:  http://${localIp}:${port}/`);
 });
+
+listen(Number(PORT));
