@@ -4,10 +4,9 @@ import type { SearchText } from './types';
 
 export type ProjectKind = 'qa' | 'dev' | 'video';
 
-/** Picture at the top of a card: a screenshot, or an excerpt of the project's own code */
+/** Picture at the top of a card: a screenshot, or the logos of the project's main tools */
 export type ProjectCover =
-  | { kind: 'image'; src: string; alt: string }
-  | { kind: 'code'; file: string; lang: 'js' | 'ts' | 'gherkin' | 'csharp'; code: string };
+  { kind: 'image'; src: string; alt: string } | { kind: 'logos'; tools: readonly ToolId[] };
 
 export interface Project {
   id: string;
@@ -60,17 +59,7 @@ export const projects = [
     solution: 'Page Objects, commandes Cypress et CI GitHub Actions avec PostgreSQL.',
     result: 'Chaque pull request est validée de bout en bout avant la fusion.',
     stack: ['cypress', 'javascript', 'githubactions', 'postgresql'],
-    cover: {
-      kind: 'code',
-      file: 'cypress/tests/ui/auth.spec.js',
-      lang: 'js',
-      code: `it("should display error on invalid login", () => {
-  LoginPage.login("invalidUser", "wrongPassword");
-  cy.get(LoginPage.errorMessageContainer)
-    .should("be.visible")
-    .and("contain", "Username or password is invalid");
-});`,
-    },
+    cover: { kind: 'logos', tools: ['cypress', 'javascript'] },
     search: {
       icon: '⚡',
       keywords: [
@@ -96,20 +85,7 @@ export const projects = [
     solution: "BDD avec Cucumber, Page Objects Selenium et tests d'API RestAssured.",
     result: `Le code complet de ma formation vidéo (${playlist.length} vidéos).`,
     stack: ['java', 'selenium', 'cucumber'],
-    cover: {
-      kind: 'code',
-      file: 'features/the-internet/AddRemoveElements.feature',
-      lang: 'gherkin',
-      code: `Feature: Add/Remove Elements
-
-  Background:
-    Given user lands on the The Internet Herokuapp application
-    And user opens the "Add/Remove Elements" page
-
-  Scenario: Add one element
-    When user clicks once the button Add Element
-    Then one new element is added on the page`,
-    },
+    cover: { kind: 'logos', tools: ['selenium', 'java'] },
     search: {
       icon: '🎯',
       keywords: [
@@ -137,19 +113,7 @@ export const projects = [
     solution: 'Interactions par coordonnées, image ou couleur, en C#/.NET sur Appium.',
     result: 'Des parcours de jeu automatisés sur Android et iOS.',
     stack: ['csharp', 'dotnet', 'appium'],
-    cover: {
-      kind: 'code',
-      file: 'GEMAT.Core/Interactions/CoordinateInteraction.cs',
-      lang: 'csharp',
-      code: `public void Tap(Coordinate coordinate, int waitAfterMs = 500)
-{
-    var actions = new Actions(_driver);
-    actions.MoveToLocation(coordinate.X, coordinate.Y)
-           .Click()
-           .Perform();
-    Thread.Sleep(waitAfterMs);
-}`,
-    },
+    cover: { kind: 'logos', tools: ['appium', 'csharp'] },
     search: {
       icon: '🎮',
       keywords: [
@@ -180,17 +144,7 @@ export const projects = [
     solution: 'Une configuration WebdriverIO commune et des Page Objects TypeScript.',
     result: 'Rapports Allure, JUnit et vidéo, avec notification Slack.',
     stack: ['appium', 'webdriverio', 'typescript'],
-    cover: {
-      kind: 'code',
-      file: 'test/smoke.test.ts',
-      lang: 'ts',
-      code: `describe("A. Detailed Privacy Consent Verification and Acceptance", () => {
-  it('should launch the app, verify all consent content, and then click "Accept"', async () => {
-    await PrivacyPage.verifyPrivacyPopupContent();
-    await PrivacyPage.clickAccept();
-  });
-});`,
-    },
+    cover: { kind: 'logos', tools: ['appium', 'typescript'] },
     search: {
       icon: '📱',
       keywords: [

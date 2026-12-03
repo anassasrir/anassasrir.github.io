@@ -37,18 +37,26 @@ test('the stack is shown with official logos, not emojis', async ({ page }) => {
   }
 });
 
-test('every cover is a screenshot that loads or an excerpt of code', async ({ page }) => {
+test('every cover is a screenshot or the logos of the main tools, and loads', async ({ page }) => {
   for (const project of projects) {
     const card = page.locator('.project-card').filter({ hasText: project.title });
-    if (project.cover.kind === 'image') {
-      const image = card.locator('.project-cover img');
+    const images = card.locator(
+      project.cover.kind === 'image' ? '.project-shot' : '.project-logos img',
+    );
+    await expect(images).toHaveCount(
+      project.cover.kind === 'image' ? 1 : project.cover.tools.length,
+    );
+    for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect
         .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
         .toBeGreaterThan(0);
-    } else {
-      await expect(card.locator('.project-code-file')).toHaveText(project.cover.file);
-      await expect(card.locator('pre.astro-code')).toBeVisible();
+    }
+    if (project.cover.kind === 'logos') {
+      await expect(card.locator('.project-logos')).toHaveAttribute(
+        'aria-label',
+        project.cover.tools.map((id) => tools[id].name).join(' et '),
+      );
     }
   }
 });
