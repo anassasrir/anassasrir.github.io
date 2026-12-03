@@ -6,12 +6,15 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node serve.js"
+    "dev": "node serve.js",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "playwright": "^1.65.1"
+    "@playwright/test": "^1.65.2"
   }
 }

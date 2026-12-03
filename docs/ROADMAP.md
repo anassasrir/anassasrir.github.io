@@ -4,14 +4,14 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 0 terminée (PR #1 ouverte), étude faite.
+**Dernière mise à jour :** 2026-12-03, lot 2 terminé (baselines visuelles, PR #2).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 2 : baselines visuelles Playwright du site actuel**, à prendre sur `main` **après le merge de la PR #1**.
-Ces captures servent de filet de sécurité : chaque page portée vers Astro devra rester visuellement identique.
+**Phase 1 : socle Astro + outillage**, à démarrer sur `main` **après le merge de la PR #2**.
+Commencer par initialiser Astro à côté des pages existantes, sans rien porter : les pages `*.html` doivent continuer à fonctionner et `pnpm test` rester vert.
 
 ---
 
@@ -45,14 +45,15 @@ Ces captures servent de filet de sécurité : chaque page portée vers Astro dev
 - [x] Logos officiels HD dans la timeline (Capgemini, kodehyve, Raja, Enablon, WeSave)
 - [x] `serve.js` : bascule automatique sur un port libre si 3000 est pris
 - [x] Données d'activité GitLab Anatec (`data/activity/anatec.json`)
-- [ ] **Merge de la PR #1** et vérification du déploiement (`/about` avec les nouveaux logos)
+- [x] **Merge de la PR #1** et vérification du déploiement (logos et QR servis en production)
 
-## Lot 2 : baselines visuelles (filet de sécurité)
+## Lot 2 : baselines visuelles (filet de sécurité) ✅ (PR #2)
 
-- [ ] Ajouter `@playwright/test` + `playwright.config.ts` (serveur : `node serve.js`)
-- [ ] Captures pleine page des 6 pages, en desktop (1440) et mobile (390)
-- [ ] Specs smoke : HTTP 200, 0 erreur console, `<title>` présent
-- [ ] Commiter les captures de référence
+- [x] `@playwright/test` + `playwright.config.ts` (serveur : `node serve.js` sur le port 4310) ; le paquet `playwright` en double est retiré
+- [x] Captures pleine page des 6 pages, en desktop (1440×900) et mobile (Pixel 7) ; horloge figée au 2026-12-01 ; Stack Hunter et vidéos masqués
+- [x] Specs smoke : HTTP 200, 0 erreur console, 0 requête en échec, `<title>` et `<h1>` présents
+- [x] Captures de référence commitées (`tests/visual.spec.ts-snapshots/`, suffixe `-win32`) ; 24/24 verts, stables sur 3 exécutions
+- [ ] Note pour la Phase 5 : les captures dépendent de l'OS, il faudra générer des références Linux pour la CI
 
 ## Phase 1 : socle Astro + outillage
 
@@ -64,7 +65,7 @@ Ces captures servent de filet de sécurité : chaque page portée vers Astro dev
 - [ ] Hooks pre-commit (lefthook ou husky + lint-staged)
 - [ ] Scripts : `dev`, `build`, `preview`, `lint`, `format`, `check`, `test:e2e`
 - [ ] Redirections des anciennes URLs (`/parcours`, `/projets`, `/tms`, `/case-study`) dans `astro.config.mjs`
-- [ ] Supprimer `serve.js` (remplacé par `astro dev`)
+- [ ] Supprimer `serve.js` (remplacé par `astro dev`) et pointer `webServer` de `playwright.config.ts` sur `astro preview`
 
 ## Phase 2 : modèle de contenu (source unique)
 
@@ -98,7 +99,7 @@ Ces captures servent de filet de sécurité : chaque page portée vers Astro dev
 
 - [ ] Specs smoke page × langue, parcours (⌘K, contact avec Web3Forms mocké, QR, CV, filtres, switch de langue)
 - [ ] axe-core sur chaque page (échec sur serious/critical)
-- [ ] Régression visuelle contre les baselines, vérificateur de liens
+- [ ] Régression visuelle contre les baselines (références Linux générées dans un conteneur Playwright), vérificateur de liens
 - [ ] Transformer les scripts utiles de `scratch/` en specs
 - [ ] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI (budgets ≥ 90)
 - [ ] Déploiement : `actions/upload-pages-artifact` + `actions/deploy-pages`, **`dist/` uniquement**, après la CI
@@ -127,3 +128,4 @@ Ces captures servent de filet de sécurité : chaque page portée vers Astro dev
 | --- | --- | --- | --- |
 | 2026-12-03 | Phase 0 : nettoyage | #1 | 9 commits ; logos officiels ; correctif de port de `serve.js` |
 | 2026-12-03 | Étude site + archi | #1 | `docs/ETUDE-SITE.md`, ajout de la Phase 7 |
+| 2026-12-03 | Lot 2 : baselines visuelles | #2 | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update` |
