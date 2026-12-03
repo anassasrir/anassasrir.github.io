@@ -227,7 +227,7 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 ### 7a : accueil et projets ✅ (PR #19)
 
 - [x] Catch My Stack retiré de la barre et de l'accueil ; page conservée, trouvable par ⌘K
-- [x] Projets : cartes problème / solution / résultat, capture ou extrait de code, logos officiels (5 ajoutés : WebdriverIO, JavaScript, .NET, Vite, PWA), lien de la carte sur toute sa surface ; filtre supprimé, sections avec introduction ; entrée en cascade légère (CSS seul, désactivée avec `prefers-reduced-motion`)
+- [x] Projets : cartes problème / solution / résultat, capture du site ou logos des outils principaux, logos officiels (5 ajoutés : WebdriverIO, JavaScript, .NET, Vite, PWA), lien de la carte sur toute sa surface ; filtre supprimé, sections avec introduction ; entrée en cascade légère (CSS seul, désactivée avec `prefers-reduced-motion`)
 - [x] Descriptions corrigées d'après les dépôts : `selenium-framework` est en Java (pas en C#), GEMAT teste des jeux Unity sur mobile ; carte TMS retirée
 - [x] Captures des projets générées par `tools/project-covers` (WebP) ; index ⌘K des projets tiré des mêmes textes
 - [x] Deux accueils à comparer, non indexés et sans lien : `/home-1` (landing : héros, preuves, « Ce que j'apporte », dernier article, projets à la une, appel final) et `/home-2` (hub sur un écran) ; menu du CV en composant `CvMenu`
