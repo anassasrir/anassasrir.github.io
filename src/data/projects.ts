@@ -41,13 +41,13 @@ export const projects = [
   {
     id: 'tms',
     kind: 'qa',
-    url: '/tms-case-study',
+    url: '/blog/cockpit-qualite-e2e-plateforme-tms',
     featured: true,
     card: {
       title: 'Plateforme TMS & Cockpit Qualité E2E',
       icon: '🚀',
       badge: {
-        label: 'Case Study & 8 Vidéos',
+        label: 'Article & 8 Vidéos',
         tone: 'case-study',
       },
       description:

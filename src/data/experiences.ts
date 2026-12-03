@@ -38,8 +38,8 @@ export const experiences = [
       '**Sécurité CI/CD, Cloudflare Zero Trust & Infisical :** Déploiement continu sous GitLab CI avec injection de Service Tokens **Cloudflare Access Zero Trust** pour les runners headless et gestion centralisée, chiffrée et dynamique des secrets machine-to-machine via **Infisical**.',
     ],
     caseStudy: {
-      url: '/tms-case-study',
-      label: "🚀 Découvrir l'Étude de Cas Dédiée & les 8 Vidéos Showcases ➔",
+      url: '/blog/cockpit-qualite-e2e-plateforme-tms',
+      label: "🚀 Lire l'article dédié & voir les 8 vidéos ➔",
     },
     search: {
       title: 'Anatec / WeSave — Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',

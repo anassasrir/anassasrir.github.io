@@ -120,11 +120,11 @@ const pages: SearchEntry[] = [
   },
   {
     id: 'nav-tms-case-study',
-    url: '/tms-case-study',
+    url: '/blog/cockpit-qualite-e2e-plateforme-tms',
     category: 'Projets Phares',
     action: 'Explorer ↵',
     ...{
-      title: 'Case Study : Plateforme TMS & Cockpit Qualité',
+      title: 'Article : Plateforme TMS & Cockpit Qualité',
       subtitle: 'Architecture Playwright-BDD, régression visuelle A/B et 8 vidéos showcases',
       icon: '🚀',
       content:
@@ -133,6 +133,8 @@ const pages: SearchEntry[] = [
         'tms',
         'test management system',
         'case study',
+        'blog',
+        'article',
         'etude de cas',
         'cockpit',
         'qualite',
@@ -168,6 +170,20 @@ const pages: SearchEntry[] = [
         'sonarqube',
         'qa dashboard',
       ],
+    },
+  },
+  {
+    id: 'nav-blog',
+    url: '/blog',
+    category: 'Navigation',
+    action: 'Aller ↵',
+    ...{
+      title: 'Blog',
+      subtitle: "Retours d'expérience en ingénierie qualité",
+      icon: '📝',
+      content:
+        "Articles et retours d'expérience en ingénierie qualité : architecture de tests, automatisation E2E, CI/CD et pilotage de la qualité logicielle.",
+      keywords: ['blog', 'articles', 'article', 'retour d experience', 'rss', 'lecture'],
     },
   },
   {
