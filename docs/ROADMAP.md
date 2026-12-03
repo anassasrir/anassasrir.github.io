@@ -32,7 +32,7 @@
 
 - [x] **Intitulé principal unique** : tranché le 2026-12-03 (voir « Décisions prises »)
 - [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
-- [ ] **Durée totale de la formation** : la page affiche « +3h45 », mais la somme des 16 durées de `src/data/formations.ts` donne 3h55. Lesquelles sont justes ? (en Phase 3, le total sera calculé à partir des durées)
+- [x] **Durée totale de la formation** : tranché le 2026-12-03, les durées sont justes, le total est **3h55** (et non 3h45)
 - [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne.
 
 ---
@@ -106,6 +106,7 @@ Principe : les données que `shared.js` contenait en dur sont désormais défini
 - [x] Stacks **reliées aux postes par identifiant** (`experience: 'kodehyve'`, 15 usages reliés ; les projets perso gardent un libellé libre)
 - [x] `search-index.ts` : index ⌘K **assemblé au build** à partir des postes, projets et formations (+ pages et actions) ; `shared.js` garde son moteur (`normalizeText` / `matchToken` / `extractSnippet`)
 - [x] `shared.js` : −917 lignes de données en dur
+- [x] Durée totale de la playlist **calculée** à partir des 16 durées (`playlistTotal()`, 3h55) pour le compteur de la file de lecture ; les 3 mentions écrites dans `formations.html` corrigées de 3h45 à 3h55 (elles seront calculées au portage de la page)
 - [x] `tests/data.spec.ts` : palette ⌘K (toutes les entrées, recherche dans le contenu, mot-clé caché), Stack Hunter (26 technos), playlist (16 vidéos), ancres des postes
 - [ ] **Reporté en Phase 3** : contenu affiché des postes et projets (puces, métriques avec contexte, logos, images `cover`) et `activity` (données GitLab d'Anatec). Ils sont encore dans le HTML des pages : les modéliser maintenant créerait des données que rien n'affiche ni ne vérifie ; ils rejoignent `src/data` au portage de chaque page
 - [ ] **Reporté en Phase 4** : index de recherche par langue (`fr` / `en`)
