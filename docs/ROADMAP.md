@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3b terminé (PR #10).
+**Dernière mise à jour :** 2026-12-03, lot 3c terminé (PR #11).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 3c : porter Catch My Stack en vrai Astro** (la plus petite page), à démarrer sur `main` **après le merge de la PR #10**. Rendu identique attendu : captures à 0 pixel d'écart.
+**Lot 3d : porter Projets en vrai Astro**, à démarrer sur `main` **après le merge de la PR #11**. Modéliser l'affichage des projets dans `src/data/projects.ts` (catégories, badges, tags), sortir le filtre par catégorie (script inline) et le CSS propre à la page, utiliser `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart.
 
 ---
 
@@ -143,9 +143,19 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Captures régénérées et relues (12) ; 84 tests verts
 - [x] Raccourci de recherche adapté au système : « Ctrl K » sous Windows et Linux, « ⌘K » sur Mac (le ⌘ manquait à la police mono et paraissait étiré sous Windows) ; icône seule sur mobile
 
-### 3c et suivants : une page par PR
+### 3c : Catch My Stack ✅ (PR #11)
 
-- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : catch-my-stack (la plus petite), projets, formations, parcours, accueil, case study TMS
+- [x] `StackHunter.astro` : les 26 logos rendus au build depuis `src/data/stacks.ts`, popover rempli depuis un `<template>` (plus de HTML en chaîne), styles limités au composant
+- [x] `src/scripts/stack-hunter.ts` : déplacement, popover, capture et son en module typé, chargé seulement sur cette page ; un seul contexte audio réutilisé
+- [x] `Footer.astro` : pied de page commun (identique sur les 5 sous-pages), utilisé ici en premier
+- [x] Sortis des fichiers partagés : 339 lignes de `shared.js`, 544 de `style.css` (dont les règles d'un compteur de score jamais affiché), `stacks` de `window.PORTFOLIO_DATA` ; `src/legacy/catch-my-stack.html` supprimé
+- [x] **Bug corrigé** : le bouton ↺ plantait (il écrivait dans le compteur de score absent de la page) et n'affichait jamais son message
+- [x] Vérifié : captures identiques (0 pixel) ; DOM comparé avant/après (26 logos identiques) ; aucune erreur console sur les 6 pages
+- [x] `tests/catch-my-stack.spec.ts` : popover au survol, capture, réinitialisation et son message, félicitations quand tout est capturé ; 90 tests verts
+
+### 3d et suivants : une page par PR
+
+- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), projets, formations, parcours, accueil, case study TMS
 - [ ] À chaque portage : sortir de `shared.js` et `style.css` ce qui ne sert qu'à cette page (module et CSS de la page), supprimer les `style=""` inline (38 dans la case study), modéliser le contenu affiché dans `src/data` (puces, métriques, logos, `cover`, `activity`)
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
 - [ ] Fin de phase : `tokens.css` + base + CSS par composant ; `case-study.css` intégré à sa page ; `src/legacy/` supprimé
@@ -187,15 +197,16 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 
 ## Journal des lots
 
-| Date       | Lot                                       | PR  | Notes                                                                                                                                                                                                                     |
-| ---------- | ----------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                                                                                                                                             |
-| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                                                                                                                                                 |
-| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                                                                                                                  |
-| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                                                                                                                     |
-| 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3                                                                                       |
-| 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                                                                                                      |
-| 2026-12-03 | Lot 2b : supports perso                   | #7  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                                                                                                       |
-| 2026-12-03 | Phase 2 : modèle de contenu               | #8  | Données de `shared.js` → `src/data` (TS typé), `portfolio-data.js` généré au build, identique à l'original ; 44 tests verts                                                                                               |
-| 2026-12-03 | Lot 3a : layout commun                    | #9  | `BaseLayout` + palette et toast uniques ; ⌘K réparé sur Catch My Stack ; captures et DOM identiques                                                                                                                       |
-| 2026-12-03 | Lot 3b : navigation + polices             | #10 | Barre de navigation globale (maquette validée), logo réel, accueil en hub de liens, barre immobile entre les pages, largeurs harmonisées, défilement du case study corrigé ; polices servies par le site ; 84 tests verts |
+| Date       | Lot                                       | PR  | Notes                                                                                                                                                                                                                            |
+| ---------- | ----------------------------------------- | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Phase 0 : nettoyage                       | #1  | 9 commits ; logos officiels ; correctif de port de `serve.js`                                                                                                                                                                    |
+| 2026-12-03 | Étude site + archi                        | #1  | `docs/ETUDE-SITE.md`, ajout de la Phase 7                                                                                                                                                                                        |
+| 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                                                                                                                         |
+| 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                                                                                                                            |
+| 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3                                                                                              |
+| 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                                                                                                             |
+| 2026-12-03 | Lot 2b : supports perso                   | #7  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                                                                                                              |
+| 2026-12-03 | Phase 2 : modèle de contenu               | #8  | Données de `shared.js` → `src/data` (TS typé), `portfolio-data.js` généré au build, identique à l'original ; 44 tests verts                                                                                                      |
+| 2026-12-03 | Lot 3a : layout commun                    | #9  | `BaseLayout` + palette et toast uniques ; ⌘K réparé sur Catch My Stack ; captures et DOM identiques                                                                                                                              |
+| 2026-12-03 | Lot 3b : navigation + polices             | #10 | Barre de navigation globale (maquette validée), logo réel, accueil en hub de liens, barre immobile entre les pages, largeurs harmonisées, défilement du case study corrigé ; polices servies par le site ; 84 tests verts        |
+| 2026-12-03 | Lot 3c : Catch My Stack                   | #11 | Première page en vrai Astro : composant `StackHunter`, module typé, styles limités au composant, `Footer` commun ; −883 lignes dans `shared.js` et `style.css` ; réinitialisation réparée ; captures identiques ; 90 tests verts |
