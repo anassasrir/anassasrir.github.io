@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 2 terminée (PR #8).
+**Dernière mise à jour :** 2026-12-03, lot 3a terminé (PR #9).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 3 : portage des pages**, à démarrer sur `main` **après le merge de la PR #8**. Commencer par `BaseLayout.astro` + `Header.astro`, puis une page par PR.
+**Lot 3b : navigation globale (`Header.astro`) + polices auto-hébergées**, à démarrer sur `main` **après le merge de la PR #9**. Premier changement visible de la Phase 3 : proposer une maquette à Anass avant de l'appliquer, puis régénérer les captures.
 
 ---
 
@@ -113,15 +113,30 @@ Principe : les données que `shared.js` contenait en dur sont désormais défini
 
 ## Phase 3 : portage des pages (rendu identique)
 
-- [ ] `BaseLayout.astro` (head, meta, fond, footer, toast)
-- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) _(déplacé depuis la Phase 1 : ça touche au rendu, donc à faire avec le layout)_
-- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, switch FR/EN _(issu de l'étude)_
-- [ ] Porter page par page : accueil, parcours, projets, formations, case study TMS, catch-my-stack
-- [ ] Découper `shared.js` en modules chargés uniquement là où ils servent
+Découpée en lots courts, une PR chacun. Chaque lot est validé par les captures visuelles (0 pixel d'écart) et une comparaison du DOM avant/après.
+
+### 3a : layout commun ✅ (PR #9)
+
+- [x] `BaseLayout.astro` : `<head>` (titre, description, favicons, CSS, polices), fond ambiant, palette ⌘K, toast, scripts `portfolio-data.js` + `shared.js`
+- [x] `CommandPalette.astro` et `Toast.astro` : **un seul balisage** au lieu de 6 copies (−858 lignes dans `src/legacy/`). Les résultats sont rendus par `shared.js` à l'ouverture, les entrées écrites en dur dans chaque page ne servaient à rien
+- [x] Les 6 routes passent par `BaseLayout` ; le corps de chaque page reste le HTML d'origine (`src/legacy/<page>.html` ne contient plus que le contenu propre à la page)
+- [x] **Bug corrigé** : sur Catch My Stack, le bouton Recherche et ⌘K ne faisaient rien (balisage de palette différent, sans liste de résultats)
+- [x] **Bug corrigé** : sur Projets, l'en-tête de la palette utilisait une classe sans style
+- [x] `tests/palette.spec.ts` : la palette s'ouvre avec toutes les entrées et se ferme avec Échap, sur les 6 pages
+- [x] Vérifié : captures identiques (0 pixel) ; DOM identique sur les 6 pages (titre, description, liens, classe du body, `<main>`, modales propres à la page, scripts)
+
+### 3b : navigation globale + polices (change le rendu)
+
+- [ ] **`Header.astro` : navigation globale persistante**, page active surlignée, ⌘K, QR _(issu de l'étude)_ ; le switch FR/EN arrive en Phase 4. Maquette à valider par Anass
+- [ ] Polices auto-hébergées (`@fontsource/inter`, `@fontsource/jetbrains-mono`) _(déplacé depuis la Phase 1 : ça touche au rendu)_
+- [ ] Régénérer et relire les captures
+
+### 3c et suivants : une page par PR
+
+- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : catch-my-stack (la plus petite), projets, formations, parcours, accueil, case study TMS
+- [ ] À chaque portage : sortir de `shared.js` et `style.css` ce qui ne sert qu'à cette page (module et CSS de la page), supprimer les `style=""` inline (38 dans la case study), modéliser le contenu affiché dans `src/data` (puces, métriques, logos, `cover`, `activity`)
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
-- [ ] Découper `style.css` : `tokens.css` + base + CSS par composant ; intégrer `case-study.css` à sa page
-- [ ] Supprimer les `style=""` inline (38 dans la case study)
-- [ ] Chaque page validée contre les baselines du lot 2
+- [ ] Fin de phase : `tokens.css` + base + CSS par composant ; `case-study.css` intégré à sa page ; `src/legacy/` supprimé
 
 ## Phase 4 : FR + EN
 
@@ -170,3 +185,4 @@ Principe : les données que `shared.js` contenait en dur sont désormais défini
 | 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                |
 | 2026-12-03 | Lot 2b : supports perso                   | #7  | Carte, signature et pass wallet au nouveau titre ; script du guide corrigé (ouvre le fichier local)                                 |
 | 2026-12-03 | Phase 2 : modèle de contenu               | #8  | Données de `shared.js` → `src/data` (TS typé), `portfolio-data.js` généré au build, identique à l'original ; 44 tests verts         |
+| 2026-12-03 | Lot 3a : layout commun                    | #9  | `BaseLayout` + palette et toast uniques ; ⌘K réparé sur Catch My Stack ; captures et DOM identiques                                 |
