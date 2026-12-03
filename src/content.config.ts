@@ -2,9 +2,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-/** Blog articles: one MDX file per article in src/content/blog, its file name is the URL slug */
+/**
+ * Blog articles: one MDX file per article in src/content/blog, its file name is the URL slug.
+ * The English version of an article has the same file name in src/content/blog/en.
+ */
 const blog = defineCollection({
-  loader: glob({ pattern: '*.mdx', base: './src/content/blog' }),
+  loader: glob({ pattern: ['*.mdx', 'en/*.mdx'], base: './src/content/blog' }),
   schema: z.object({
     /** Headline: short enough to be shown whole in search results */
     title: z.string().max(70),

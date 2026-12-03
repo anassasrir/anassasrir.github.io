@@ -1,5 +1,7 @@
 ---
 // One recorded demo: a video that only loads when played, with its poster frame and caption
+import { asLocale } from '../../i18n';
+
 interface Props {
   /** File name in public/showcase_videos, without extension */
   video: string;
@@ -9,6 +11,10 @@ interface Props {
 }
 
 const { video, number, module, caption } = Astro.props;
+const text = {
+  fr: { fallback: 'Votre navigateur ne lit pas les vidéos WebM.', demo: 'Démo' },
+  en: { fallback: 'Your browser cannot play WebM videos.', demo: 'Demo' },
+}[asLocale(Astro.currentLocale)];
 ---
 
 <figure class="demo wide" id={`demo-${number}`}>
@@ -23,11 +29,11 @@ const { video, number, module, caption } = Astro.props;
     poster={`/showcase_videos/posters/${video}.webp`}
   >
     <source src={`/showcase_videos/${video}.webm`} type="video/webm" />
-    Votre navigateur ne lit pas les vidéos WebM.
+    {text.fallback}
   </video>
   <figcaption>
     <span class="demo-number">
-      Démo {number} · {module}
+      {text.demo} {number} · {module}
     </span>
     {caption}
   </figcaption>

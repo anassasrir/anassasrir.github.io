@@ -30,6 +30,11 @@ const fr = {
   course: {
     playing: '▶ EN LECTURE',
   },
+  article: {
+    copy: 'Copier',
+    copied: 'Copié !',
+    linkCopied: 'Lien de l’article copié',
+  },
 };
 
 type Messages = typeof fr;
@@ -62,6 +67,11 @@ const en: Messages = {
   },
   course: {
     playing: '▶ NOW PLAYING',
+  },
+  article: {
+    copy: 'Copy',
+    copied: 'Copied!',
+    linkCopied: 'Article link copied',
   },
 };
 

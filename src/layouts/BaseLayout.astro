@@ -18,7 +18,7 @@ import ContactModal from '../components/ContactModal.astro';
 import Header from '../components/Header.astro';
 import QrModal from '../components/QrModal.astro';
 import Toast from '../components/Toast.astro';
-import { asLocale, englishPublished } from '../i18n';
+import { asLocale, englishPublished, localizePath } from '../i18n';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -62,7 +62,12 @@ const imageUrl = image && new URL(image, Astro.site).href;
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     {imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
-    <link rel="alternate" type="application/rss+xml" title={ui[lang].rss} href="/blog/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={ui[lang].rss}
+      href={localizePath('/blog/rss.xml', lang)}
+    />
     <slot name="head" />
     <link rel="stylesheet" href={siteCss} />
     <link rel="icon" type="image/png" href="/favicon.png" />

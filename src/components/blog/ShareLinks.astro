@@ -1,20 +1,36 @@
 ---
 // Share buttons of an article: LinkedIn, X and copying its address
+import { asLocale } from '../../i18n';
+
 interface Props {
   url: string;
   title: string;
 }
 
 const { url, title } = Astro.props;
+const text = {
+  fr: {
+    linkedin: 'Partager sur LinkedIn',
+    x: 'Partager sur X',
+    copyLabel: "Copier le lien de l'article",
+    copy: 'Copier le lien',
+  },
+  en: {
+    linkedin: 'Share on LinkedIn',
+    x: 'Share on X',
+    copyLabel: 'Copy the link of the article',
+    copy: 'Copy link',
+  },
+}[asLocale(Astro.currentLocale)];
 const encoded = encodeURIComponent(url);
 const links = [
   {
-    label: 'Partager sur LinkedIn',
+    label: text.linkedin,
     href: `https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`,
     icon: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
   },
   {
-    label: 'Partager sur X',
+    label: text.x,
     href: `https://x.com/intent/post?url=${encoded}&text=${encodeURIComponent(title)}`,
     icon: 'M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z',
   },
@@ -40,8 +56,8 @@ const links = [
     type="button"
     class="share-link share-copy"
     data-url={url}
-    aria-label="Copier le lien de l'article"
-    title="Copier le lien"
+    aria-label={text.copyLabel}
+    title={text.copy}
   >
     <svg
       viewBox="0 0 24 24"
@@ -61,12 +77,13 @@ const links = [
 </div>
 
 <script>
+  import { pageMessages } from '../../i18n/messages';
   import { showToast } from '../../scripts/site/toast';
 
   document.querySelectorAll<HTMLButtonElement>('.share-copy').forEach((button) => {
     button.addEventListener('click', async () => {
       await navigator.clipboard.writeText(button.dataset.url ?? location.href);
-      showToast('Lien de l’article copié');
+      showToast(pageMessages().article.linkCopied);
     });
   });
 </script>

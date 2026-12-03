@@ -11,7 +11,17 @@ export const defaultLocale: Locale = 'fr';
 export const englishPublished = false;
 
 /** Pages that exist in English; links to the others stay on the French page */
-const translatedPaths = new Set(['/', '/about', '/catch-my-stack', '/projects', '/formations']);
+const translatedPaths = new Set([
+  '/',
+  '/about',
+  '/catch-my-stack',
+  '/projects',
+  '/formations',
+  '/blog',
+  '/blog/rss.xml',
+]);
+/** Every article of the blog exists in both languages (checked by the tests) */
+const isTranslated = (path: string) => translatedPaths.has(path) || path.startsWith('/blog/');
 
 /** A text in every language */
 export type Localized<T = string> = Record<Locale, T>;
@@ -24,7 +34,7 @@ export const asLocale = (value: string | undefined): Locale =>
 export function localizePath(path: string, lang: Locale) {
   if (lang === defaultLocale) return path;
   const [pathname, hash] = path.split('#');
-  if (!translatedPaths.has(pathname)) return path;
+  if (!isTranslated(pathname)) return path;
   const localized = pathname === '/' ? '/en' : `/en${pathname}`;
   return hash ? `${localized}#${hash}` : localized;
 }
@@ -32,7 +42,7 @@ export function localizePath(path: string, lang: Locale) {
 /** Address of the same page in the other language, or nothing if it is not translated */
 export function alternatePath(pathname: string, lang: Locale) {
   const base = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
-  if (!translatedPaths.has(base)) return undefined;
+  if (!isTranslated(base)) return undefined;
   return lang === defaultLocale ? base : localizePath(base, 'en');
 }
 
