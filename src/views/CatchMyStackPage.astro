@@ -1,0 +1,51 @@
+---
+// Catch My Stack game page (/catch-my-stack and /en/catch-my-stack)
+import Footer from '../components/Footer.astro';
+import StackHunter from '../components/StackHunter.astro';
+import { asLocale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const fr = {
+  description:
+    'Jeu interactif Catch My Stack : capturez les technologies et frameworks maîtrisés par Anass Asrir, Head of QA & SDET Architect.',
+  badge: '● Expérience Interactive',
+  intro:
+    "Cliquez sur les logos en mouvement pour les capturer, figer leur position et révéler les projets et métriques d'usage associés.",
+};
+const en: typeof fr = {
+  description:
+    'Catch My Stack, an interactive game: capture the technologies and frameworks mastered by Anass Asrir, Head of QA & SDET Architect.',
+  badge: '● Interactive Experience',
+  intro:
+    'Click the moving logos to capture them, freeze them in place and reveal the projects and usage metrics behind each one.',
+};
+const text = { fr, en }[asLocale(Astro.currentLocale)];
+---
+
+<BaseLayout title="Catch My Stack — Anass Asrir" description={text.description}>
+  <main class="layout-wrapper layout-wrapper-game">
+    <header class="page-title-section">
+      <div class="page-badge">{text.badge}</div>
+      <h1 class="page-main-title">Catch My Stack</h1>
+      <p class="page-subtitle">{text.intro}</p>
+    </header>
+
+    <StackHunter />
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<style>
+  .layout-wrapper-game {
+    padding-top: 1rem;
+    gap: 0.75rem;
+  }
+
+  @media (width <= 680px) {
+    .layout-wrapper-game {
+      padding: 0.5rem 0.75rem 1.5rem;
+      gap: 0.5rem;
+    }
+  }
+</style>

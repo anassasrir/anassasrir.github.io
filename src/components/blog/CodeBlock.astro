@@ -1,5 +1,7 @@
 ---
 // Code sample of an article: file name, a copy button, then the highlighted code block of the slot
+import { asLocale } from '../../i18n';
+
 interface Props {
   title: string;
   /** Shown under the code */
@@ -7,13 +9,14 @@ interface Props {
 }
 
 const { title, caption } = Astro.props;
+const copy = { fr: 'Copier', en: 'Copy' }[asLocale(Astro.currentLocale)];
 ---
 
 <figure class="code-block">
   <div class="code-block-bar">
     <span class="code-block-title">{title}</span>
     <button type="button" class="code-block-copy">
-      Copier
+      {copy}
     </button>
   </div>
   <slot />
@@ -21,15 +24,18 @@ const { title, caption } = Astro.props;
 </figure>
 
 <script>
+  import { pageMessages } from '../../i18n/messages';
+
+  const text = pageMessages().article;
   document.querySelectorAll<HTMLButtonElement>('.code-block-copy').forEach((button) => {
     button.addEventListener('click', async () => {
       const code = button.closest('.code-block')?.querySelector('pre code');
       if (!(code instanceof HTMLElement)) return;
       await navigator.clipboard.writeText(code.innerText);
-      button.textContent = 'Copié !';
+      button.textContent = text.copied;
       button.classList.add('is-copied');
       setTimeout(() => {
-        button.textContent = 'Copier';
+        button.textContent = text.copy;
         button.classList.remove('is-copied');
       }, 2000);
     });

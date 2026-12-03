@@ -1,3 +1,4 @@
+import type { Localized } from '../i18n';
 import type { SearchText } from './types';
 
 export interface Experience {
@@ -8,13 +9,13 @@ export interface Experience {
   start: string;
   /** Last month, YYYY-MM; none for the current job */
   end?: string;
-  role: string;
+  role: Localized;
   logo: string;
   /** Achievements; **bold** and `code` are rendered as such */
-  bullets: readonly string[];
-  /** Link to the case study of this job */
-  caseStudy?: { url: string; label: string };
-  /** ⌘K palette; the searched text is built from the bullets */
+  bullets: Localized<readonly string[]>;
+  /** Link to the case study of this job (French address, localized when rendered) */
+  caseStudy?: { url: string; label: Localized };
+  /** ⌘K palette; the searched text is built from the French bullets */
   search: Omit<SearchText, 'content'>;
 }
 
@@ -27,18 +28,30 @@ export const experiences = [
     id: 'anatec',
     company: 'Anatec / WeSave',
     start: '2026-01',
-    role: 'Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
+    role: {
+      fr: 'Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
+      en: 'Head of QA / Lead SDET Architect (Reporting to the CTO — 4 Squads)',
+    },
     logo: '/icons/anatec.jpg',
-    bullets: [
-      "**Stratégie QA pour 4 squads**, rattaché au CTO : processus, standards d'automatisation et Shift-Left.",
-      '**Suite de tests de 6 à 8 h ramenée à quelques minutes** : nouveau socle Playwright-BDD parallélisé, 0 % de tests instables (locators `.or()`, animations neutralisées).',
-      '**Bug Escape Rate de 69 % à 8 %, MTTR de 59 à 9,5 jours** sur les périmètres critiques, suivis avec les métriques DORA.',
-      '**194 captures de régression visuelle** pour migrer de Vue 2 à Vue 3 et Tailwind CSS 4 sans régression visible.',
-      '**TMS sur mesure** multi-projets (Living Documentation en Gherkin) et CI GitLab sécurisée (Cloudflare Zero Trust, Infisical).',
-    ],
+    bullets: {
+      fr: [
+        "**Stratégie QA pour 4 squads**, rattaché au CTO : processus, standards d'automatisation et Shift-Left.",
+        '**Suite de tests de 6 à 8 h ramenée à quelques minutes** : nouveau socle Playwright-BDD parallélisé, 0 % de tests instables (locators `.or()`, animations neutralisées).',
+        '**Bug Escape Rate de 69 % à 8 %, MTTR de 59 à 9,5 jours** sur les périmètres critiques, suivis avec les métriques DORA.',
+        '**194 captures de régression visuelle** pour migrer de Vue 2 à Vue 3 et Tailwind CSS 4 sans régression visible.',
+        '**TMS sur mesure** multi-projets (Living Documentation en Gherkin) et CI GitLab sécurisée (Cloudflare Zero Trust, Infisical).',
+      ],
+      en: [
+        '**QA strategy for 4 squads**, reporting to the CTO: processes, automation standards and Shift-Left.',
+        '**Test suite cut from 6–8 h to a few minutes**: new parallel Playwright-BDD foundation, 0% flaky tests (`.or()` locators, animations disabled).',
+        '**Bug Escape Rate from 69% to 8%, MTTR from 59 to 9.5 days** on critical areas, tracked with DORA metrics.',
+        '**194 visual regression snapshots** to migrate from Vue 2 to Vue 3 and Tailwind CSS 4 with no visible regression.',
+        '**Custom multi-project TMS** (Living Documentation in Gherkin) and a secured GitLab CI (Cloudflare Zero Trust, Infisical).',
+      ],
+    },
     caseStudy: {
       url: '/blog/cockpit-qualite-e2e-plateforme-tms',
-      label: "Lire l'article : 8 démos en vidéo →",
+      label: { fr: "Lire l'article : 8 démos en vidéo →", en: 'Read the article: 8 video demos →' },
     },
     search: {
       title: 'Anatec / WeSave — Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
@@ -121,14 +134,25 @@ export const experiences = [
     company: 'kodehyve',
     start: '2023-07',
     end: '2026-01',
-    role: 'Quality Assurance Manager / SDET Architect (Rattaché CTO)',
+    role: {
+      fr: 'Quality Assurance Manager / SDET Architect (Rattaché CTO)',
+      en: 'Quality Assurance Manager / SDET Architect (Reporting to the CTO)',
+    },
     logo: '/icons/kodehyve.png',
-    bullets: [
-      "**Processus qualité Shift-Left**, rattaché au CTO : standards d'automatisation pour toute la plateforme.",
-      '**Framework Cypress / TypeScript** qui valide chaque pull request.',
-      '**−90 % de temps sur les tests critiques** grâce aux workflows GitHub Actions.',
-      '**Données de test automatisées** : génération et nettoyage par API et SQL (PostgreSQL).',
-    ],
+    bullets: {
+      fr: [
+        "**Processus qualité Shift-Left**, rattaché au CTO : standards d'automatisation pour toute la plateforme.",
+        '**Framework Cypress / TypeScript** qui valide chaque pull request.',
+        '**−90 % de temps sur les tests critiques** grâce aux workflows GitHub Actions.',
+        '**Données de test automatisées** : génération et nettoyage par API et SQL (PostgreSQL).',
+      ],
+      en: [
+        '**Shift-Left quality process**, reporting to the CTO: automation standards for the whole platform.',
+        '**Cypress / TypeScript framework** that validates every pull request.',
+        '**−90% time on critical tests** thanks to GitHub Actions workflows.',
+        '**Automated test data**: generated and cleaned up through API and SQL (PostgreSQL).',
+      ],
+    },
     search: {
       title: 'kodehyve — QA Manager / SDET Architect (Rattaché CTO)',
       subtitle: 'Shift-Left, Cypress TypeScript, GitHub Actions & Postgres (07/2023 – 01/2026)',
@@ -190,13 +214,23 @@ export const experiences = [
     company: 'Raja',
     start: '2021-05',
     end: '2023-07',
-    role: 'Quality Assurance Lead (CI/CD Industrialization)',
+    role: {
+      fr: 'Quality Assurance Lead (CI/CD Industrialization)',
+      en: 'Quality Assurance Lead (CI/CD Industrialization)',
+    },
     logo: '/icons/raja.png',
-    bullets: [
-      "**Parcours d'achat et tunnels de paiement couverts** : référent automatisation d'un e-commerce à haute disponibilité.",
-      '**100 % des mises en production validées automatiquement** : Cypress intégré à Azure DevOps.',
-      "**−15 % d'anomalies d'interface en production** grâce à la régression visuelle avec Percy.",
-    ],
+    bullets: {
+      fr: [
+        "**Parcours d'achat et tunnels de paiement couverts** : référent automatisation d'un e-commerce à haute disponibilité.",
+        '**100 % des mises en production validées automatiquement** : Cypress intégré à Azure DevOps.',
+        "**−15 % d'anomalies d'interface en production** grâce à la régression visuelle avec Percy.",
+      ],
+      en: [
+        '**Purchase journeys and checkout flows covered**: automation lead for a high-availability e-commerce site.',
+        '**100% of production releases validated automatically**: Cypress integrated into Azure DevOps.',
+        '**−15% UI defects in production** thanks to visual regression testing with Percy.',
+      ],
+    },
     search: {
       title: 'Raja — QA Lead (CI/CD Industrialization)',
       subtitle: 'E-commerce critique, Azure DevOps, Cypress & Percy (05/2021 – 07/2023)',
@@ -247,13 +281,23 @@ export const experiences = [
     company: 'Enablon',
     start: '2018-04',
     end: '2021-05',
-    role: 'Quality Assurance Engineer (Strategy & Frameworks)',
+    role: {
+      fr: 'Quality Assurance Engineer (Strategy & Frameworks)',
+      en: 'Quality Assurance Engineer (Strategy & Frameworks)',
+    },
     logo: '/icons/enablon.png',
-    bullets: [
-      '**Stratégie QA commune à plusieurs squads**, outils harmonisés : Selenium C#, Ranorex, Appium.',
-      '**Tableaux de bord Power BI** construits sur les résultats de tests pour guider les décisions produit.',
-      '**+30 % de maintenabilité des suites de tests** grâce à des architectures standardisées.',
-    ],
+    bullets: {
+      fr: [
+        '**Stratégie QA commune à plusieurs squads**, outils harmonisés : Selenium C#, Ranorex, Appium.',
+        '**Tableaux de bord Power BI** construits sur les résultats de tests pour guider les décisions produit.',
+        '**+30 % de maintenabilité des suites de tests** grâce à des architectures standardisées.',
+      ],
+      en: [
+        '**One QA strategy shared by several squads**, with harmonized tools: Selenium C#, Ranorex, Appium.',
+        '**Power BI dashboards** built on test results to guide product decisions.',
+        '**+30% test suite maintainability** thanks to standardized architectures.',
+      ],
+    },
     search: {
       title: 'Enablon — QA Engineer (Strategy & Frameworks)',
       subtitle: 'Harmonisation multi-squads, Power BI, Q-KPIs & Selenium C# (04/2018 – 05/2021)',
@@ -304,13 +348,20 @@ export const experiences = [
     company: 'Capgemini',
     start: '2016-08',
     end: '2018-03',
-    role: 'Test Analyst',
+    role: { fr: 'Test Analyst', en: 'Test Analyst' },
     logo: '/icons/capgemini.svg',
-    bullets: [
-      '**Migration de HP UFT vers Selenium WebDriver**, une suite open source sans licence.',
-      "**Framework BDD Java / Cucumber** qui permet aux testeurs fonctionnels d'automatiser leurs scénarios.",
-      '**Exécution parallèle avec Selenium Grid** et builds nocturnes sous Jenkins.',
-    ],
+    bullets: {
+      fr: [
+        '**Migration de HP UFT vers Selenium WebDriver**, une suite open source sans licence.',
+        "**Framework BDD Java / Cucumber** qui permet aux testeurs fonctionnels d'automatiser leurs scénarios.",
+        '**Exécution parallèle avec Selenium Grid** et builds nocturnes sous Jenkins.',
+      ],
+      en: [
+        '**Migration from HP UFT to Selenium WebDriver**, an open-source suite with no license fees.',
+        '**Java / Cucumber BDD framework** that lets functional testers automate their own scenarios.',
+        '**Parallel execution with Selenium Grid** and nightly builds on Jenkins.',
+      ],
+    },
     search: {
       title: 'Capgemini — Test Analyst',
       subtitle: 'Migration open-source, Selenium WebDriver, BDD Java & Jenkins (08/2016 – 03/2018)',

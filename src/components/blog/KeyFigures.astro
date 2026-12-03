@@ -1,13 +1,16 @@
 ---
 // Key figures of an article, as a definition list
+import { asLocale } from '../../i18n';
+
 interface Props {
   items: { value: string; label: string; detail: string }[];
 }
 
 const { items } = Astro.props;
+const label = { fr: 'En chiffres', en: 'In figures' }[asLocale(Astro.currentLocale)];
 ---
 
-<dl class="key-figures" aria-label="En chiffres">
+<dl class="key-figures" aria-label={label}>
   {items.map(({ value, label, detail }) => (
     <div class="key-figure">
       <dt>

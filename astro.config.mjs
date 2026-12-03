@@ -8,6 +8,12 @@ export default defineConfig({
   // Assets are linked from the root (/style.css, /icons/…) so nested pages such as /blog/… find them
   build: { format: 'file' },
   trailingSlash: 'never',
+  // French at the root, English under /en
+  i18n: {
+    defaultLocale: 'fr',
+    locales: ['fr', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   redirects: {
     '/parcours': '/about',
     '/projets': '/projects',

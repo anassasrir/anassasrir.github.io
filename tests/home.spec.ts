@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 test('name, title and pitch come from the data', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText(profile.name);
   await expect(page.locator('.hub-title')).toHaveText(profile.title);
-  await expect(page.locator('.hub-pitch')).toHaveText(pitch);
+  await expect(page.locator('.hub-pitch')).toHaveText(pitch.fr);
 });
 
 test('contact and CV come first, then the sections and the networks', async ({ page }) => {
@@ -18,8 +18,8 @@ test('contact and CV come first, then the sections and the networks', async ({ p
 
   for (const { href, label, title } of sectionLinks) {
     const link = page.locator(`.hub-nav a[href="${href}"]`);
-    await expect(link).toHaveText(label);
-    await expect(link).toHaveAttribute('title', title);
+    await expect(link).toHaveText(label.fr);
+    await expect(link).toHaveAttribute('title', title.fr);
   }
   for (const { href, label } of socialLinks) {
     const link = page.locator(`.hub-socials a[href="${href}"]`);
@@ -65,6 +65,6 @@ for (const cv of cvVersions) {
     await expect(page.locator('#cvMenuPopover')).not.toHaveClass(/is-open/);
     // The toast draws its own check mark: the message must not add another
     await expect(page.locator('#toast')).toHaveClass(/show/);
-    await expect(page.locator('#toastMsg')).toHaveText(cv.toast);
+    await expect(page.locator('#toastMsg')).toHaveText(cv.toast.fr);
   });
 }

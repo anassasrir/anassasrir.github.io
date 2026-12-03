@@ -1,6 +1,7 @@
 ---
 // "Branché sur…" note under a demo: the tools it is plugged into and how
 import { tools as allTools, type ToolId } from '../../data/tools';
+import { asLocale } from '../../i18n';
 import ToolLogos from './ToolLogos.astro';
 
 interface Props {
@@ -8,15 +9,25 @@ interface Props {
 }
 
 const { tools } = Astro.props;
-const names = new Intl.ListFormat('fr', { type: 'conjunction' }).format(
+const lang = asLocale(Astro.currentLocale);
+const text = {
+  fr: { label: 'Intégration', plugged: 'Branché sur' },
+  en: { label: 'Integration', plugged: 'Plugged into' },
+}[lang];
+const names = new Intl.ListFormat(lang, { type: 'conjunction' }).format(
   tools.map((id) => allTools[id].name),
 );
 ---
 
-<aside class="tool-note" aria-label={`Intégration : ${names}`}>
+<aside
+  class="tool-note"
+  aria-label={lang === 'fr' ? `${text.label} : ${names}` : `${text.label}: ${names}`}
+>
   <ToolLogos tools={tools} />
   <div class="tool-note-text">
-    <span class="tool-note-label">Branché sur {names}</span>
+    <span class="tool-note-label">
+      {text.plugged} {names}
+    </span>
     <slot />
   </div>
 </aside>

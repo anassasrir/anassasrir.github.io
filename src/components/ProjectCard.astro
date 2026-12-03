@@ -3,6 +3,7 @@
 // the problem it answers, what was built and what it brings
 import type { Project } from '../data/projects';
 import { tools } from '../data/tools';
+import { asLocale, localizePath } from '../i18n';
 import ToolLogos from './blog/ToolLogos.astro';
 
 interface Props {
@@ -15,11 +16,16 @@ interface Props {
 
 const { project, index, wide = false } = Astro.props;
 const { url, linkLabel, title, status, problem, solution, result, stack, cover } = project;
+const lang = asLocale(Astro.currentLocale);
 const external = /^https?:/.test(url);
+const labels = {
+  fr: { problem: 'Problème', solution: 'Solution', result: 'Résultat', and: ' et ' },
+  en: { problem: 'Problem', solution: 'Solution', result: 'Result', and: ' and ' },
+}[lang];
 const story = [
-  { label: 'Problème', text: problem },
-  { label: 'Solution', text: solution },
-  { label: 'Résultat', text: result },
+  { label: labels.problem, text: problem[lang] },
+  { label: labels.solution, text: solution[lang] },
+  { label: labels.result, text: result[lang] },
 ];
 ---
 
@@ -29,7 +35,7 @@ const story = [
       <img
         class="project-shot"
         src={cover.src}
-        alt={cover.alt}
+        alt={cover.alt[lang]}
         width="1280"
         height="800"
         loading={index < 2 ? 'eager' : 'lazy'}
@@ -39,7 +45,7 @@ const story = [
       <div
         class="project-logos"
         role="img"
-        aria-label={cover.tools.map((id) => tools[id].name).join(' et ')}
+        aria-label={cover.tools.map((id) => tools[id].name).join(labels.and)}
       >
         {cover.tools.map((id, position) => (
           <>
@@ -53,8 +59,8 @@ const story = [
 
   <div class="project-body">
     <div class="project-head">
-      <h3 class="project-title">{title}</h3>
-      <span class:list={['project-status', status.tone]}>{status.label}</span>
+      <h3 class="project-title">{title[lang]}</h3>
+      <span class:list={['project-status', status.tone]}>{status.label[lang]}</span>
     </div>
 
     <dl class="project-story">
@@ -70,11 +76,11 @@ const story = [
       <ToolLogos tools={[...stack]} size={20} />
       <a
         class="project-link"
-        href={url}
+        href={external ? url : localizePath(url, lang)}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
       >
-        {linkLabel}
+        {linkLabel[lang]}
         <svg
           viewBox="0 0 24 24"
           fill="none"

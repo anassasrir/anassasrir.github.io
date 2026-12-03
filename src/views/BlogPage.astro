@@ -1,0 +1,185 @@
+---
+// Blog index (/blog and /en/blog): the articles in the language of the page
+import Footer from '../components/Footer.astro';
+import { asLocale, localizePath } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getPosts, isoDate, postUrl, readingMinutes } from '../lib/blog';
+
+const lang = asLocale(Astro.currentLocale);
+const posts = await getPosts(lang);
+const fr = {
+  description:
+    "Retours d'expérience en ingénierie qualité : architecture de tests, automatisation E2E, CI/CD et pilotage de la qualité logicielle, par Anass Asrir.",
+  intro:
+    "Retours d'expérience en ingénierie qualité : architecture de tests, automatisation E2E, CI/CD et pilotage de la qualité logicielle.",
+  rss: "S'abonner au flux RSS",
+  articles: 'Articles',
+  reading: (minutes: number) => `${minutes} min de lecture`,
+};
+const en: typeof fr = {
+  description:
+    'Field notes on quality engineering: test architecture, E2E automation, CI/CD and steering software quality, by Anass Asrir.',
+  intro:
+    'Field notes on quality engineering: test architecture, E2E automation, CI/CD and steering software quality.',
+  rss: 'Subscribe to the RSS feed',
+  articles: 'Articles',
+  reading: (minutes) => `${minutes} min read`,
+};
+const text = { fr, en }[lang];
+---
+
+<BaseLayout title="Blog — Anass Asrir" description={text.description}>
+  <main class="layout-wrapper blog-page">
+    <header class="page-title-section">
+      <div class="page-badge">● Blog</div>
+      <h1 class="page-main-title">Blog</h1>
+      <p class="page-subtitle">{text.intro}</p>
+      <a href={localizePath('/blog/rss.xml', lang)} class="blog-rss">
+        {text.rss}
+      </a>
+    </header>
+
+    <ol class="post-list" aria-label={text.articles}>
+      {posts.map((post) => (
+        <li>
+          <article class="post-card">
+            <div class="post-card-text">
+              <p class="post-card-tags">{post.data.tags.slice(0, 3).join(' · ')}</p>
+              <h2 class="post-card-title">
+                <a href={postUrl(post)}>{post.data.title}</a>
+              </h2>
+              <p class="post-card-description">{post.data.description}</p>
+              <p class="post-card-meta">
+                <time datetime={isoDate(post.data.pubDate)}>
+                  {formatDate(post.data.pubDate, lang)}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span>{text.reading(readingMinutes(post.body))}</span>
+              </p>
+            </div>
+            <img
+              class="post-card-cover"
+              src={post.data.cover.src}
+              alt=""
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            />
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<style>
+  .blog-rss {
+    align-self: flex-start;
+    font-size: 0.875rem;
+    color: #a5b4fc;
+    text-decoration: none;
+  }
+
+  .blog-rss:hover {
+    text-decoration: underline;
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+    list-style: none;
+  }
+
+  .post-list li + li {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .post-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.75rem;
+  }
+
+  .post-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .post-card-tags {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #a5b4fc;
+  }
+
+  .post-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .post-card-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable through the title link */
+  .post-card-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .post-card-title a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .post-card:hover .post-card-title a {
+    text-decoration: underline;
+  }
+
+  .post-card-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .post-card-meta {
+    display: flex;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .post-card-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+  }
+
+  @media (width <= 720px) {
+    .post-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .post-card-cover {
+      order: -1;
+    }
+
+    .post-card-title {
+      font-size: 1.3rem;
+    }
+  }
+</style>

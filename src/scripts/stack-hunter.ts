@@ -1,4 +1,6 @@
 import { stacks, type Stack } from '../data/stacks';
+import { documentLocale, localizePath } from '../i18n';
+import { pageMessages } from '../i18n/messages';
 import { showToast } from './site/toast';
 
 interface Item {
@@ -42,13 +44,16 @@ export function initStackHunter() {
   const expTemplate = byId<HTMLTemplateElement>('shExpTemplate');
   const popoverImg = byId<HTMLImageElement>('shPopoverImg');
 
+  const lang = documentLocale();
+  const text = pageMessages().game;
+
   // Sound (Web Audio synthesiser), remembered between visits
   let soundEnabled = localStorage.getItem('sh_sound') !== 'off';
   let audio: AudioContext | undefined;
 
   function updateSoundIcon() {
     soundIconEl.textContent = soundEnabled ? '🔊' : '🔇';
-    soundToggleBtn.title = soundEnabled ? 'Couper le son' : 'Activer le son';
+    soundToggleBtn.title = soundEnabled ? text.soundOff : text.soundOn;
   }
 
   function playPopSound() {
@@ -155,21 +160,21 @@ export function initStackHunter() {
     cancelHidePopover();
     const { data } = item;
 
-    byId('shPopoverCategoryText').textContent = data.category;
-    byId('shPopoverTimingText').textContent = data.timing;
+    byId('shPopoverCategoryText').textContent = data.category[lang];
+    byId('shPopoverTimingText').textContent = data.timing[lang];
     popoverImg.src = data.icon;
     popoverImg.alt = data.name;
     byId('shPopoverTitle').textContent = data.name;
-    byId('shPopoverRole').textContent = data.role;
+    byId('shPopoverRole').textContent = data.role[lang];
     byId('shPopoverExpList').replaceChildren(
       ...data.experiences.map(({ label, metric }) => {
         const node = expTemplate.content.cloneNode(true) as DocumentFragment;
-        node.querySelector('.sh-exp-company')!.textContent = label;
-        node.querySelector('.sh-exp-metric')!.textContent = metric;
+        node.querySelector('.sh-exp-company')!.textContent = label[lang];
+        node.querySelector('.sh-exp-metric')!.textContent = metric[lang];
         return node;
       }),
     );
-    byId<HTMLAnchorElement>('shPopoverLink').href = data.link;
+    byId<HTMLAnchorElement>('shPopoverLink').href = localizePath(data.link, lang);
 
     // Measure the real height, then keep the popover inside the arena
     updateArenaDimensions();
@@ -215,7 +220,7 @@ export function initStackHunter() {
     playPopSound();
 
     if (items.every((i) => i.isCaptured)) {
-      showToast("🏆 Impressionnant ! Vous avez exploré toutes les stacks techniques d'Anass !");
+      showToast(text.allCaptured);
     }
   }
 
@@ -230,7 +235,7 @@ export function initStackHunter() {
       Object.assign(item, randomVelocity());
       place(item);
     });
-    showToast('Arène réinitialisée. Prêt pour la chasse aux stacks !');
+    showToast(text.reset);
   });
 
   // Animation loop: logos bounce off the edges; a hovered or captured logo stays still

@@ -1,8 +1,11 @@
 ---
 // Wide table of an article: full width on large screens, scrolled sideways on small ones
+import { asLocale } from '../../i18n';
+
+const label = { fr: 'Tableau', en: 'Table' }[asLocale(Astro.currentLocale)];
 ---
 
-<div class="table-scroll wide" tabindex="0" role="region" aria-label="Tableau">
+<div class="table-scroll wide" tabindex="0" role="region" aria-label={label}>
   <slot />
 </div>
 

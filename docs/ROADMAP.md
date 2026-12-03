@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3i (socle partagé) terminé, en revue (PR #20) : la phase 3 est complète.
+**Dernière mise à jour :** 2026-12-03, lots 4a à 4d terminés : tout le site existe en anglais sous `/en`, encore invisible, en revue dans la PR #21.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 4 : FR + EN**, à démarrer sur `main` après le merge de la PR #20. Le site n'a plus de script ni de feuille de style hérités : les textes de l'interface sont tous dans des composants et des modules typés, prêts à être traduits. Commencer par l'i18n Astro (FR à `/`, EN à `/en/`), le sélecteur de langue et `hreflang`, puis traduire page par page.
+**Lot 4e** : mise en ligne de l'anglais (index de recherche EN, sélecteur de langue, `hreflang`, CV par langue, retrait du `noindex`), après le merge de la PR #21 et la relecture des textes anglais par Anass.
 
 ---
 
@@ -248,11 +248,41 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 
 ## Phase 4 : FR + EN
 
-- [ ] i18n Astro : `defaultLocale: 'fr'`, `prefixDefaultLocale: false`
-- [ ] Switch de langue (drapeaux existants), `hreflang`, `<html lang>`
-- [ ] Traduction des chaînes UI et des collections
+Tout le site est traduit, article du blog compris ; Anass relit les textes anglais dans chaque PR. **L'anglais reste invisible jusqu'au lot 4e** (aucun lien, pas de sélecteur, pages EN en `noindex`) pour qu'aucune page à moitié traduite ne soit visible en production. Tant qu'une page n'est pas traduite, ses liens depuis une page anglaise mènent à la version française.
+
+Principe : les données portent leurs textes en `fr` et `en` à côté des champs communs ; l'interface a un dictionnaire typé (`src/i18n/`) ; chaque page devient une vue partagée par `/x` et `/en/x` (`src/views/`).
+
+### 4a : socle et accueil ✅
+
+- [x] i18n Astro : `defaultLocale: 'fr'`, `prefixDefaultLocale: false` ; `<html lang>`, `og:locale`, `noindex` des pages EN tant que l'anglais n'est pas publié
+- [x] `src/i18n/` : langues, adresse d'une page dans une langue (repli sur le français), dictionnaire de l'interface et messages des scripts
+- [x] Barre, formulaire de contact, fenêtre QR, palette ⌘K, menu du CV traduits
+- [x] Accueil `/en` (vue `src/views/HomePage.astro` partagée avec `/`)
+- [x] `tests/i18n.spec.ts` : langue, `noindex`, textes EN du formulaire et de la palette, liens EN vers les pages FR non traduites ; aucun lien vers `/en` depuis le français. Captures FR inchangées (0 pixel)
+
+### 4b : Parcours et Catch My Stack ✅
+
+- [x] Postes, puces, chiffres clés et compétences en FR et EN (`src/data/experiences.ts`, `about.ts`), vue `AboutPage`
+- [x] Les 26 stacks du jeu (catégorie, ancienneté, rôle, usages), légende, messages et lien vers le parcours EN
+
+### 4c : Projets et Formations ✅
+
+- [x] Cartes projets (problème, solution, résultat, liens, statuts, textes alternatifs) et sections
+- [x] Catalogue, cours, programme et lecteur : les vidéos restent en français (titres YouTube), leurs titres courts et descriptions sont traduits, et la page anglaise précise que le cours est en français
+
+### 4d : blog, article et flux RSS ✅
+
+- [x] Un article anglais est le fichier MDX du même nom dans `src/content/blog/en`, publié à `/en/blog/<slug>` (même slug) et dans `/en/blog/rss.xml`
+- [x] Dates (`en-US`), temps de lecture, sommaire, démos, blocs de code, partage et données structurées dans la langue de l'article
+- [x] Article TMS traduit ; un test vérifie que chaque article français a sa version anglaise
+
+### 4e : mise en ligne de l'anglais
+
+- [ ] Index de recherche par langue
+- [x] Sélecteur de langue dans la barre, à droite de la recherche et du QR : les deux drapeaux, la langue en cours surlignée, l'autre grisée ; même page dans l'autre langue. Affiché seulement en local (`pnpm dev`) tant que l'anglais n'est pas publié (PR #21)
+- [ ] `hreflang`
 - [ ] CV par langue (FR → `CV_ANASS_ASRIR.pdf`, EN → `RESUME_ANASS_ASRIR.pdf`)
-- [ ] Messages de recherche, toast et formulaire localisés
+- [ ] Retrait du `noindex`
 
 ## Phase 5 : quality gates
 
@@ -304,3 +334,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Blog : le case study devient un article   | #17 | Collection MDX, index, RSS, page article long format (Inter, auteur, temps de lecture, sommaire, progression, partage, carte auteur), JSON-LD et Open Graph ; vrais logos Jira / SonarQube / Infisical ; vidéos avec aperçu et chargement à la lecture ; « Blog » dans la navigation et sur l'accueil, case study retiré de l'accueil ; 162 tests verts |
 | 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; accueil en hub simplifié (choisi entre deux versions) et nouveau pitch ; puces du parcours homogénéisées ; menu du CV en composant ; 170 tests verts                                                           |
 | 2026-12-03 | Lot 3i : socle partagé                    | #20 | `style.css` découpé et compilé, cascade inchangée (0 pixel) ; `shared.js` et `portfolio-data.js` remplacés par des modules typés ; fenêtre QR en composant ; message de refus du formulaire échappé ; 190 tests verts                                                                                                                                   |
+| 2026-12-03 | Lots 4a à 4d : socle i18n et site en EN   | #21 | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits ; accueil, parcours, jeu, projets, formations, blog et article en anglais sous `/en`, en `noindex` et sans lien ; captures FR inchangées                                                                                       |
