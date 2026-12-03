@@ -1,0 +1,42 @@
+---
+// ⌘K palette. Results are rendered by shared.js from the search index when it opens.
+---
+
+<div
+  id="cmdPalette"
+  class="cmd-palette-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Palette de commande"
+>
+  <div class="cmd-palette-modal">
+    <div class="cmd-search-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="text"
+        id="cmdSearchInput"
+        class="cmd-search-input"
+        placeholder="Rechercher une page, un projet ou une action..."
+        autocomplete="off"
+      />
+      <span class="cmd-kbd-badge">ESC</span>
+    </div>
+
+    <div class="cmd-palette-body" id="cmdResultsList"></div>
+
+    <div class="cmd-footer">
+      <span>Navigation : flèches ↑ / ↓</span>
+      <div class="cmd-footer-keys">
+        <span class="cmd-footer-key">
+          <span class="cmd-kbd-badge">↵</span> Sélectionner
+        </span>
+        <span class="cmd-footer-key">
+          <span class="cmd-kbd-badge">ESC</span> Fermer
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

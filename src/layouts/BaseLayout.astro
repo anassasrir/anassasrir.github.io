@@ -1,0 +1,54 @@
+---
+import CommandPalette from '../components/CommandPalette.astro';
+import Toast from '../components/Toast.astro';
+
+interface Props {
+  /** Full tab title */
+  title: string;
+  description: string;
+  bodyClass?: string;
+  /** Stylesheets loaded after style.css */
+  stylesheets?: string[];
+  /** The case study also uses the heaviest weights */
+  extraFontWeights?: boolean;
+}
+
+const { title, description, bodyClass, stylesheets = [], extraFontWeights = false } = Astro.props;
+
+const fonts = extraFontWeights
+  ? 'family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700'
+  : 'family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+    {stylesheets.map((href) => (
+      <link rel="stylesheet" href={href} />
+    ))}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} rel="stylesheet" />
+  </head>
+  <body class={bodyClass}>
+    <div class="ambient-glow"></div>
+    <div class="ambient-grid"></div>
+
+    <slot />
+
+    <CommandPalette />
+    <Toast />
+
+    <!-- Data generated from src/data, then the shared behaviour (palette, modals, toast...) -->
+    <script is:inline src="portfolio-data.js"></script>
+    <script is:inline src="shared.js"></script>
+  </body>
+</html>
