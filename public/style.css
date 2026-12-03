@@ -649,8 +649,9 @@ body {
   border: 1px solid var(--border-subtle);
   backdrop-filter: blur(12px);
   position: sticky;
-  top: 1rem;
-  z-index: 100;
+  /* Stops below the fixed navigation bar */
+  top: calc(var(--site-header-h, 0px) + 0.75rem);
+  z-index: 40;
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
