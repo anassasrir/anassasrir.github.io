@@ -2,12 +2,16 @@
 // Global navigation, fixed at the top of every page. Its search and QR buttons open the palette
 // (CommandPalette.astro) and the QR window (QrModal.astro).
 // The home page is the link hub (Linktree style): it keeps the logo and actions, without the links.
-const links = [
-  { href: '/about', label: 'Parcours' },
-  { href: '/projects', label: 'Projets' },
-  { href: '/formations', label: 'Formations' },
-  { href: '/blog', label: 'Blog' },
-];
+import { asLocale, localizePath } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const lang = asLocale(Astro.currentLocale);
+const text = ui[lang].header;
+const links = (['about', 'projects', 'formations', 'blog'] as const).map((page) => ({
+  href: `/${page}`,
+  url: localizePath(`/${page}`, lang),
+  label: text.links[page],
+}));
 
 // With build.format 'file' the home page is built as /index
 const current =
@@ -15,29 +19,31 @@ const current =
     .replace(/\.html$/, '')
     .replace(/\/index$/, '')
     .replace(/\/$/, '') || '/';
-const isHome = current === '/';
+const isHome = current === '/' || current === '/en';
 // A section stays highlighted on its sub-pages (/blog on an article)
-const isIn = (href: string) => current === href || current.startsWith(`${href}/`);
+// (compared without the /en prefix, so a translated page highlights its section too)
+const section = current.replace(/^\/en(?=\/)/, '');
+const isIn = (href: string) => section === href || section.startsWith(`${href}/`);
 ---
 
 <header class:list={['site-header', { 'site-header-compact': isHome }]}>
   <div class="site-header-inner">
     <a
-      href="/"
+      href={localizePath('/', lang)}
       class="site-brand"
-      aria-label="Anass Asrir, accueil"
+      aria-label={text.home}
       aria-current={isHome ? 'page' : undefined}
     >
       <img src="/logo.png" width="30" height="30" alt="" />
     </a>
 
     {!isHome && (
-      <nav class="site-nav" aria-label="Navigation principale">
-        {links.map(({ href, label }) => (
+      <nav class="site-nav" aria-label={text.navigation}>
+        {links.map(({ href, url, label }) => (
           <a
-            href={href}
+            href={url}
             class:list={['site-nav-link', { 'is-active': isIn(href) }]}
-            aria-current={href === current ? 'page' : isIn(href) ? 'true' : undefined}
+            aria-current={href === section ? 'page' : isIn(href) ? 'true' : undefined}
           >
             {label}
           </a>
@@ -51,8 +57,8 @@ const isIn = (href: string) => current === href || current.startsWith(`${href}/`
         class="site-action site-action-icon"
         id="openQrBtn"
         data-open-qr
-        title="QR Code du portfolio"
-        aria-label="QR Code du portfolio"
+        title={text.qr}
+        aria-label={text.qr}
       >
         <svg
           viewBox="0 0 24 24"
@@ -73,8 +79,9 @@ const isIn = (href: string) => current === href || current.startsWith(`${href}/`
         type="button"
         class="site-action site-action-search"
         id="openCmdBtn"
-        aria-label="Recherche (Ctrl K)"
+        aria-label={text.searchShortcut}
         aria-keyshortcuts="Control+K Meta+K"
+        data-mac-label={text.searchShortcutMac}
       >
         <svg
           viewBox="0 0 24 24"
@@ -88,7 +95,7 @@ const isIn = (href: string) => current === href || current.startsWith(`${href}/`
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <span class="site-action-label">Recherche</span>
+        <span class="site-action-label">{text.search}</span>
         <kbd class="site-kbd" data-shortcut>
           Ctrl K
         </kbd>
@@ -108,7 +115,7 @@ const isIn = (href: string) => current === href || current.startsWith(`${href}/`
       kbd.textContent = '⌘K';
     });
     const button = document.getElementById('openCmdBtn');
-    if (button) button.setAttribute('aria-label', 'Recherche (⌘K)');
+    if (button) button.setAttribute('aria-label', button.dataset.macLabel);
   })();
 </script>
 

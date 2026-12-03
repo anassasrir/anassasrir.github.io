@@ -1,4 +1,5 @@
 import type { SearchEntry } from '../../data/types';
+import { pageMessages } from '../../i18n/messages';
 import { openContactForm } from './contact-form';
 import { openQrModal } from './qr-modal';
 import { searchEntries, type SearchResult } from './search';
@@ -73,7 +74,7 @@ export function initCommandPalette(index: readonly SearchEntry[]) {
   };
 
   const renderEmpty = (query: string) => {
-    const empty = element('div', 'cmd-empty', 'Aucun résultat pour ');
+    const empty = element('div', 'cmd-empty', pageMessages().palette.noResult);
     empty.append(element('strong', 'cmd-empty-query', `"${query}"`), '.');
     const suggestions = element('div', 'cmd-empty-suggestions');
     for (const word of SUGGESTIONS) {

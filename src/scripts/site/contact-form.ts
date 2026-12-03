@@ -1,8 +1,8 @@
 import { profile } from '../../data/profile';
+import { pageMessages } from '../../i18n/messages';
 import { closeOnOutsideOrEscape, setDialogOpen } from './dialog';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DEFAULT_SUBJECT = 'Nouveau message portfolio';
 
 interface Message {
   name: string;
@@ -17,19 +17,19 @@ const FIELDS = [
     id: 'contactName',
     errorId: 'nameError',
     isValid: (value: string) => value.length >= 2,
-    error: 'Veuillez indiquer votre nom ou société.',
+    error: 'nameError',
   },
   {
     id: 'contactEmail',
     errorId: 'emailError',
     isValid: (value: string) => EMAIL_PATTERN.test(value),
-    error: 'Veuillez entrer une adresse email valide.',
+    error: 'emailError',
   },
   {
     id: 'contactMessage',
     errorId: 'messageError',
     isValid: (value: string) => value.length >= 5,
-    error: 'Veuillez saisir votre message (min. 5 caractères).',
+    error: 'messageError',
   },
 ] as const;
 
@@ -45,6 +45,7 @@ export function openContactForm() {
 
 /** Sends through Web3Forms; returns the reason of a failure, or nothing once sent */
 async function send(message: Message): Promise<string | undefined> {
+  const text = pageMessages().contact;
   try {
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -61,19 +62,20 @@ async function send(message: Message): Promise<string | undefined> {
       message?: string;
     } | null;
     if (response.ok && (data?.success === true || data?.success === 'true')) return undefined;
-    return data?.message || `Erreur Web3Forms (code ${response.status})`;
+    return data?.message || text.serviceError(response.status);
   } catch {
-    return "Erreur de connexion lors de l'envoi du message.";
+    return text.networkError;
   }
 }
 
 /** A link that writes the same message in the visitor's own mail application */
 function mailtoLink({ name, email, subject, message }: Message) {
-  const body = `De : ${name} <${email}>\n\n${message}`;
+  const text = pageMessages().contact;
+  const body = `${text.from} ${name} <${email}>\n\n${message}`;
   const link = document.createElement('a');
   link.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   link.className = 'contact-form-alert-link';
-  link.textContent = "Cliquez ici pour l'envoyer directement via votre messagerie";
+  link.textContent = text.mailto;
   return link;
 }
 
@@ -85,6 +87,7 @@ export function initContactForm() {
   const alert = byId('contactFormError');
   const submit = byId<HTMLButtonElement>('submitContactBtn');
   if (!dialog || !form || !success || !alert || !submit) return;
+  const text = pageMessages().contact;
   const submitLabel = submit.querySelector('.btn-text');
   const spinner = submit.querySelector<HTMLElement>('.btn-spinner');
 
@@ -99,7 +102,7 @@ export function initContactForm() {
   };
   const setSending = (sending: boolean) => {
     submit.disabled = sending;
-    if (submitLabel) submitLabel.textContent = sending ? 'Envoi en cours...' : 'Envoyer le message';
+    if (submitLabel) submitLabel.textContent = sending ? text.sending : text.send;
     if (spinner) spinner.hidden = !sending;
   };
 
@@ -143,13 +146,13 @@ export function initContactForm() {
     event.preventDefault();
     clearErrors();
     const invalid = FIELDS.filter((field) => !field.isValid(valueOf(field.id)));
-    invalid.forEach((field) => setError(field, field.error));
+    invalid.forEach((field) => setError(field, text[field.error]));
     if (invalid.length) return;
 
     const message: Message = {
       name: valueOf('contactName'),
       email: valueOf('contactEmail'),
-      subject: valueOf('contactSubject') || DEFAULT_SUBJECT,
+      subject: valueOf('contactSubject') || text.defaultSubject,
       message: valueOf('contactMessage'),
     };
     setSending(true);
@@ -163,7 +166,7 @@ export function initContactForm() {
     }
     // The reason comes from the server: written as text, never as HTML
     const title = document.createElement('strong');
-    title.textContent = "Échec d'envoi :";
+    title.textContent = text.failed;
     alert.replaceChildren(
       '⚠️ ',
       title,

@@ -1,8 +1,8 @@
+import { pageMessages } from '../../i18n/messages';
 import { closeOnOutsideOrEscape, setDialogOpen } from './dialog';
 import { showToast } from './toast';
 
 const SITE_URL = 'https://anassasrir.github.io/';
-const COPIED = 'Lien du portfolio copié dans le presse-papier !';
 
 let dialog: HTMLElement | null = null;
 
@@ -41,6 +41,6 @@ export function initQrModal() {
     } catch {
       copyWithSelection(SITE_URL);
     }
-    showToast(COPIED);
+    showToast(pageMessages().qr.copied);
   });
 }

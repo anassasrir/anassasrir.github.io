@@ -1,5 +1,9 @@
 ---
 // ⌘K palette: full-text search of the site, results rendered from the search index
+import { asLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const text = ui[asLocale(Astro.currentLocale)].palette;
 ---
 
 <div
@@ -7,7 +11,7 @@
   class="cmd-palette-backdrop"
   role="dialog"
   aria-modal="true"
-  aria-label="Palette de commande"
+  aria-label={text.label}
 >
   <div class="cmd-palette-modal">
     <div class="cmd-search-header">
@@ -19,7 +23,7 @@
         type="text"
         id="cmdSearchInput"
         class="cmd-search-input"
-        placeholder="Rechercher une page, un projet ou une action..."
+        placeholder={text.placeholder}
         autocomplete="off"
       />
       <span class="cmd-kbd-badge">ESC</span>
@@ -28,13 +32,13 @@
     <div class="cmd-palette-body" id="cmdResultsList"></div>
 
     <div class="cmd-footer">
-      <span>Navigation : flèches ↑ / ↓</span>
+      <span>{text.navigate}</span>
       <div class="cmd-footer-keys">
         <span class="cmd-footer-key">
-          <span class="cmd-kbd-badge">↵</span> Sélectionner
+          <span class="cmd-kbd-badge">↵</span> {text.select}
         </span>
         <span class="cmd-footer-key">
-          <span class="cmd-kbd-badge">ESC</span> Fermer
+          <span class="cmd-kbd-badge">ESC</span> {text.close}
         </span>
       </div>
     </div>

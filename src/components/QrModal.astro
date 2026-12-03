@@ -1,6 +1,10 @@
 ---
 // Window with the QR code of the site, opened by any [data-open-qr] element or the search palette
 import { profile } from '../data/profile';
+import { asLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const text = ui[asLocale(Astro.currentLocale)].qr;
 ---
 
 <div
@@ -16,10 +20,10 @@ import { profile } from '../data/profile';
       <div class="qr-modal-title-group">
         <span class="qr-modal-dot">●</span>
         <span id="qrModalTitle" class="qr-modal-title">
-          Partager le Portfolio
+          {text.title}
         </span>
       </div>
-      <button class="qr-modal-close" id="closeQrModal" aria-label="Fermer">
+      <button class="qr-modal-close" id="closeQrModal" aria-label={text.close}>
         ✕
       </button>
     </div>
@@ -38,7 +42,7 @@ import { profile } from '../data/profile';
       <div class="qr-modal-box">
         <img
           src="/qr/qrcode-light.png"
-          alt="QR Code Portfolio"
+          alt={text.image}
           class="qr-modal-img"
           width="210"
           height="210"
@@ -50,9 +54,7 @@ import { profile } from '../data/profile';
         <span class="qr-url-text">anassasrir.github.io</span>
       </div>
 
-      <p class="qr-modal-hint">
-        Scannez avec l'appareil photo de votre smartphone pour ouvrir le portfolio instantanément.
-      </p>
+      <p class="qr-modal-hint">{text.hint}</p>
 
       <div class="qr-modal-actions">
         <button class="social-button highlight" id="copyQrUrlBtn" type="button">
@@ -67,7 +69,7 @@ import { profile } from '../data/profile';
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span>Copier le lien</span>
+          <span>{text.copy}</span>
         </button>
         <a href="/qr/qrcode-light.png" download="QR-Code-Anass-Asrir.png" class="social-button">
           <svg
@@ -82,7 +84,7 @@ import { profile } from '../data/profile';
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Télécharger QR (PNG)</span>
+          <span>{text.download}</span>
         </a>
       </div>
     </div>
