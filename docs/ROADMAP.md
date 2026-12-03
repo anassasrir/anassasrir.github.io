@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 1a terminée (PR #3).
+**Dernière mise à jour :** 2026-12-03, PR #3 mergée et déploiement vérifié ; Phase 1b démarrée.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 1b : outillage qualité** (`.gitattributes`, Prettier, ESLint, Stylelint, hooks), à démarrer sur `main` **après le merge de la PR #3** et la vérification de son déploiement.
+**Phase 1b : outillage qualité**, en cours sur `chore/quality-tooling`.
 
 ---
 
@@ -71,14 +71,19 @@ Principe : **aucune page n'est encore réécrite**. Les 6 pages HTML actuelles s
 - [x] Supprimer `serve.js` ; Playwright tourne sur `astro build` + `astro preview`
 - [x] **Déploiement : publier `dist/` uniquement** (avancé depuis la Phase 5, obligatoire dès que les fichiers quittent la racine)
 - [x] `pnpm test` reste vert **sans régénérer les captures** (32/32) et les 6 pages construites sont identiques octet pour octet aux originales
-- [ ] Après merge : vérifier le déploiement (le workflow publie `dist/` ; plus de `tests/`, `docs/`, `tools/` en ligne)
+- [x] Après merge : déploiement vérifié (pages en ligne identiques aux sources ; `tests/`, `docs/`, `tools/`, `src/`, `package.json` en 404)
 
-### 1b : outillage qualité
+### 1b : outillage qualité *(en cours, branche `chore/quality-tooling`)*
 
-- [ ] `.gitattributes` (`* text=auto eol=lf`) pour supprimer les avertissements CRLF/LF
-- [ ] ESLint (+ `eslint-plugin-astro`), Stylelint, Prettier (+ `prettier-plugin-astro`)
-- [ ] Hooks pre-commit (lefthook ou husky + lint-staged)
-- [ ] Scripts `lint`, `format`
+Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `tools/` sont **exclus** du formatage et du lint : ils seront réécrits en Phase 3, les reformater maintenant produirait des diffs énormes sans valeur.
+
+- [ ] `.gitattributes` (`* text=auto eol=lf`, binaires marqués) pour supprimer les avertissements CRLF/LF
+- [ ] Prettier (+ `prettier-plugin-astro`)
+- [ ] ESLint en flat config (+ `typescript-eslint`, `eslint-plugin-astro`)
+- [ ] Stylelint (`stylelint-config-standard`), prêt pour les `<style>` des composants
+- [ ] Hooks pre-commit avec lefthook (format + lint des fichiers indexés)
+- [ ] Scripts `lint`, `format`, `format:check`
+- [ ] **CI minimale sur les PR** (`ci.yml` : lint, check, build), avancée depuis la Phase 5 ; tests Playwright en CI toujours en Phase 5 (captures Linux)
 
 ## Phase 2 : modèle de contenu (source unique)
 
