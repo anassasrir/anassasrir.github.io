@@ -1395,6 +1395,8 @@
       const tocLinks = document.querySelectorAll('.cs-toc-link');
       const sections = document.querySelectorAll('.cs-section');
 
+      let activeSectionId = '';
+
       function updateActiveToc() {
         let currentSectionId = '';
         const scrollY = window.scrollY + 120;
@@ -1407,11 +1409,15 @@
           }
         });
 
-        if (currentSectionId) {
+        if (currentSectionId && currentSectionId !== activeSectionId) {
+          activeSectionId = currentSectionId;
           tocLinks.forEach((link) => {
             if (link.getAttribute('href') === '#' + currentSectionId) {
               link.classList.add('active');
-              link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              // Scroll the table of contents sideways only: scrollIntoView() also moved the page
+              const nav = link.parentElement;
+              const offset = link.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+              nav.scrollTo({ left: nav.scrollLeft + offset - (nav.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
             } else {
               link.classList.remove('active');
             }
