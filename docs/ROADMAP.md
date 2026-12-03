@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 7a (accueil et projets) en revue (PR #19).
+**Dernière mise à jour :** 2026-12-03, lot 7a (accueil et projets) terminé, en revue (PR #19).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Choisir l'accueil** : comparer `/home-1` (landing complète) et `/home-2` (hub simplifié), puis remplacer `/` par la version retenue et supprimer l'autre (lot court, après le merge des PR #18 et #19). Ensuite, **lot 3i : finir la phase 3**. Toutes les pages sont portées ; il reste le socle partagé : fenêtre QR en composant (`ensureQrModalHtml`), logique du formulaire de contact, de la palette ⌘K et du toast sortie de `shared.js` en modules typés, `style.css` découpé en `tokens.css` + base + CSS des composants. Au passage : `shared.js` appelle encore `/api/contact` en local (le serveur `serve.js` n'existe plus) et insère le message d'erreur du serveur en HTML sans l'échapper. Rendu identique attendu : captures à 0 pixel d'écart.
+**Lot 3i : finir la phase 3**, à démarrer sur `main` **après le merge des PR #18 puis #19**. Toutes les pages sont portées ; il reste le socle partagé : fenêtre QR en composant (`ensureQrModalHtml`), logique du formulaire de contact, de la palette ⌘K et du toast sortie de `shared.js` en modules typés, `style.css` découpé en `tokens.css` + base + CSS des composants. Au passage : `shared.js` appelle encore `/api/contact` en local (le serveur `serve.js` n'existe plus) et insère le message d'erreur du serveur en HTML sans l'échapper. Rendu identique attendu : captures à 0 pixel d'écart.
 
 ---
 
@@ -31,13 +31,14 @@
 | 2026-12-03 | **Une seule largeur de contenu pour toutes les sous-pages**, alignée sur les bords de la barre (1120 px, variables `--page-max` et `--page-gutter`) ; grilles sur grand écran pour ne rien étirer (chiffres clés du parcours sur 4 colonnes, projets sur 2 colonnes, le case study et les cartes seules sur toute la ligne) ; paragraphes d'introduction limités à 72 caractères par ligne. L'accueil garde sa colonne étroite                                                                       |
 | 2026-12-03 | **Un blog au premier niveau** (`/blog`) : le case study TMS devient son premier article (`/blog/cockpit-qualite-e2e-plateforme-tms`), mis en page comme un article de blog long format (colonne de lecture unique dans la police du site, Inter, auteur, date, temps de lecture, couverture, sommaire, partage, carte auteur). Le bouton du case study quitte l'accueil, où « Blog » rejoint Parcours / Projets / Formations ; l'ancienne adresse et `/tms`, `/case-study` redirigent vers l'article |
 | 2026-12-03 | **Catch My Stack quitte la navigation et l'accueil** : la page reste en ligne, sans lien, et se trouve par la recherche ⌘K                                                                                                                                                                                                                                                                                                                                                                           |
+| 2026-12-03 | **Accueil en hub simplifié sur un écran**, choisi parmi deux versions (landing complète ou hub) : portrait, nom, titre, pitch, deux actions (Me contacter en principal, CV FR/EN), liens discrets vers les sections, réseaux. **Nouveau pitch** : « Depuis 2016, j'aide les équipes produit (FinTech, SaaS, e-commerce) à livrer plus vite sans régressions : stratégie QA, tests automatisés fiables en CI et pilotage par les métriques. »                                                         |
 | 2026-12-03 | **Cartes projets au format problème → solution → résultat**, avec un visuel (capture du site, ou extrait du vrai code du dépôt) et les logos officiels de la stack ; plus de filtre, trois sections ; l'article TMS n'est plus listé parmi les projets (il est dans le blog)                                                                                                                                                                                                                         |
 | 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat                                                                                                                                                                                                            |
 
 ## Décisions en attente (à trancher par Anass)
 
-- [ ] **Accueil** : `/home-1` (landing complète) ou `/home-2` (hub simplifié) ? Les deux gardent le pitch actuel
-- [ ] **Pitch** : garder l'actuel ou passer à une version plus concrète (années, secteurs, résultats)
+- [x] **Accueil** : tranché le 2026-12-03, le hub simplifié (ex-`/home-2`) plutôt que la landing complète
+- [x] **Pitch** : tranché le 2026-12-03, version concrète (voir « Décisions prises »)
 
 - [x] **Intitulé principal unique** : tranché le 2026-12-03 (voir « Décisions prises »)
 - [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
@@ -223,7 +224,7 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Navigation : « Blog » remplace « Case Study » (reste actif sur un article, `aria-current="true"`) ; accueil : bouton du case study retiré, « Blog » ajouté aux sections (2 × 2 sur mobile)
 - [x] `tests/blog.spec.ts` + navigation, redirections, accueil ; baselines mises à jour (libellé de la barre partout, boutons de l'accueil, liens vers l'article) et ajoutées pour `/blog` et l'article ; 162 tests verts
 
-### 7a : accueil et projets 🔄 (PR #19)
+### 7a : accueil et projets ✅ (PR #19)
 
 - [x] Catch My Stack retiré de la barre et de l'accueil ; page conservée, trouvable par ⌘K
 - [x] Projets : cartes problème / solution / résultat, capture ou extrait de code, logos officiels (5 ajoutés : WebdriverIO, JavaScript, .NET, Vite, PWA), lien de la carte sur toute sa surface ; filtre supprimé, sections avec introduction ; entrée en cascade légère (CSS seul, désactivée avec `prefers-reduced-motion`)
@@ -231,7 +232,8 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Captures des projets générées par `tools/project-covers` (WebP) ; index ⌘K des projets tiré des mêmes textes
 - [x] Deux accueils à comparer, non indexés et sans lien : `/home-1` (landing : héros, preuves, « Ce que j'apporte », dernier article, projets à la une, appel final) et `/home-2` (hub sur un écran) ; menu du CV en composant `CvMenu`
 - [x] Tests : `projects.spec.ts` réécrit, `home-versions.spec.ts`, navigation (page hors navigation) ; baselines mises à jour
-- [ ] Choisir la version de l'accueil et remplacer `/`
+- [x] Hub retenu : il remplace `/`, les deux brouillons et leurs tests sont supprimés ; nouveau pitch (accueil et carte auteur du blog)
+- [x] Cartes projets compactées après revue (visuel plus bas, textes plus serrés) : environ −23 % de hauteur par carte, page −16 %
 
 ### 3i : socle partagé
 
@@ -267,7 +269,7 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 
 ## Phase 7 : UX et contenu _(issue de l'étude)_
 
-- [ ] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV) ; le reste de la navigation passe dans le header (le case study n'y est plus en vitrine : c'est un article du blog, #17) ; deux versions à comparer (#19)
+- [x] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), sections en liens discrets (#19)
 - [x] Visuels sur les cartes projets : captures et extraits de code (#19)
 - [ ] Tags de stack sous chaque poste de la timeline
 - [ ] Bandeau d'activité GitLab sur la carte Anatec
@@ -296,4 +298,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Lot 3g : Accueil                          | #15 | Accueil rendu depuis `src/data/home.ts`, formulaire de contact en composant global, menu du CV en module typé ; aperçu YouTube et styles morts supprimés ; flou rétabli dans Chrome (Catch My Stack, timeline) ; captures, survols et DOM identiques ; 134 tests verts                                                                                  |
 | 2026-12-03 | Lot 3h : Case study TMS                   | #16 | Contenu structuré dans `src/data/case-study.ts`, chapitres et exemples de code en composants, sommaire en module typé, `case-study.css` et 35 styles inline intégrés à la page ; `src/legacy/` supprimé ; captures, texte, styles calculés et comportements identiques ; 142 tests verts                                                                |
 | 2026-12-03 | Blog : le case study devient un article   | #17 | Collection MDX, index, RSS, page article long format (Inter, auteur, temps de lecture, sommaire, progression, partage, carte auteur), JSON-LD et Open Graph ; vrais logos Jira / SonarQube / Infisical ; vidéos avec aperçu et chargement à la lecture ; « Blog » dans la navigation et sur l'accueil, case study retiré de l'accueil ; 162 tests verts |
-| 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; `/home-1` et `/home-2` à comparer ; menu du CV en composant                                                                                                                                                    |
+| 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; accueil en hub simplifié (choisi entre deux versions) et nouveau pitch ; menu du CV en composant ; 169 tests verts                                                                                             |
