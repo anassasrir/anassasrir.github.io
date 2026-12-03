@@ -1,30 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Catch My Stack — Anass Asrir</title>
-    <meta
-      name="description"
-      content="Jeu interactif Catch My Stack : capturez les technologies et frameworks maîtrisés par Anass Asrir, Head of QA &amp; SDET Architect."
-    />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="apple-touch-icon" href="favicon.png" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- Ambient Glow & Grid -->
-    <div class="ambient-glow"></div>
-    <div class="ambient-grid"></div>
-
-    <main class="layout-wrapper layout-wrapper-wide layout-wrapper-game">
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Catch My Stack — Anass Asrir</title><meta name="description" content="Jeu interactif Catch My Stack : capturez les technologies et frameworks maîtrisés par Anass Asrir, Head of QA &amp; SDET Architect."><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="apple-touch-icon" href="favicon.png"><link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"></head><body><div class="ambient-glow"></div><div class="ambient-grid"></div>    <main class="layout-wrapper layout-wrapper-wide layout-wrapper-game">
       <!-- Subpage Top Navigation -->
       <nav class="subpage-top-nav">
         <a href="/" class="back-link">
@@ -140,48 +114,4 @@
         </p>
       </footer>
     </main>
-
-    <!-- Global Command Palette Modal (⌘K / Ctrl+K) -->
-    <div id="cmdPaletteModal" class="cmd-palette-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="cmd-palette-container">
-        <div class="cmd-input-wrapper">
-          <svg class="cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="text"
-            id="cmdSearchInput"
-            class="cmd-search-input"
-            placeholder="Rechercher une techno, expérience, outil..."
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <kbd class="cmd-esc-badge" id="cmdEscBadge">ESC</kbd>
-        </div>
-
-        <div class="cmd-results" id="cmdResults">
-          <!-- Dynamically populated -->
-        </div>
-
-        <div class="cmd-footer">
-          <span>Navigation : flèches ↑ / ↓</span>
-          <div class="cmd-footer-keys">
-            <span class="cmd-footer-key"><span class="cmd-kbd-badge">↵</span> Sélectionner</span>
-            <span class="cmd-footer-key"><span class="cmd-kbd-badge">ESC</span> Fermer</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="toast-notice" role="status" aria-live="polite">
-      <span>✓</span>
-      <span id="toastMsg">Action effectuée</span>
-    </div>
-
-    <!-- Core Shared Utilities -->
-    <script src="portfolio-data.js"></script>
-    <script src="shared.js"></script>
-  </body>
-</html>
+<div id="cmdPalette" class="cmd-palette-backdrop" role="dialog" aria-modal="true" aria-label="Palette de commande"><div class="cmd-palette-modal"><div class="cmd-search-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="cmdSearchInput" class="cmd-search-input" placeholder="Rechercher une page, un projet ou une action..." autocomplete="off"><span class="cmd-kbd-badge">ESC</span></div><div class="cmd-palette-body" id="cmdResultsList"></div><div class="cmd-footer"><span>Navigation : flèches ↑ / ↓</span><div class="cmd-footer-keys"><span class="cmd-footer-key"><span class="cmd-kbd-badge">↵</span> Sélectionner</span><span class="cmd-footer-key"><span class="cmd-kbd-badge">ESC</span> Fermer</span></div></div></div></div><div id="toast" class="toast-notice" role="status" aria-live="polite"><span>✓</span><span id="toastMsg"></span></div><!-- Data generated from src/data, then the shared behaviour (palette, modals, toast...) --><script src="portfolio-data.js"></script><script src="shared.js"></script></body></html>

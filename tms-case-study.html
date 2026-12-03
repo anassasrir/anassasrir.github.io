@@ -1,31 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Case Study : Conception d'une Plateforme TMS & Cockpit Qualité E2E — Anass Asrir</title>
-    <meta
-      name="description"
-      content="Étude de cas détaillée sur la conception et le déploiement d'une plateforme de Test Management System (TMS) moderne : Playwright-BDD, Living Documentation, interconnexion GitLab CI / Jira / SonarQube, régression visuelle A/B, métriques DORA et 8 démonstrations vidéo."
-    />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="apple-touch-icon" href="favicon.png" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="case-study.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- Ambient Background Glow & Tech Grid -->
-    <div class="ambient-glow"></div>
-    <div class="ambient-grid"></div>
-
-    <main class="layout-wrapper layout-wrapper-case-study">
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Case Study : Conception d&#39;une Plateforme TMS &amp; Cockpit Qualité E2E — Anass Asrir</title><meta name="description" content="Étude de cas détaillée sur la conception et le déploiement d'une plateforme de Test Management System (TMS) moderne : Playwright-BDD, Living Documentation, interconnexion GitLab CI / Jira / SonarQube, régression visuelle A/B, métriques DORA et 8 démonstrations vidéo."><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="apple-touch-icon" href="favicon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case-study.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></head><body><div class="ambient-glow"></div><div class="ambient-grid"></div>    <main class="layout-wrapper layout-wrapper-case-study">
       <!-- Subpage Top Navigation -->
       <nav class="subpage-top-nav">
         <div style="display: flex; align-items: center; gap: 0.75rem;">
@@ -1435,97 +1408,7 @@
       </footer>
     </main>
 
-    <!-- Command Palette Modal -->
-    <div id="cmdPalette" class="cmd-palette-backdrop">
-      <div class="cmd-palette-modal">
-        <div class="cmd-search-header">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="text"
-            id="cmdSearchInput"
-            class="cmd-search-input"
-            placeholder="Rechercher une page, un projet ou une action..."
-            autocomplete="off"
-          />
-          <span class="cmd-kbd-badge">ESC</span>
-        </div>
 
-        <div class="cmd-palette-body" id="cmdResultsList">
-          <div class="cmd-group-label">Navigation &amp; Pages</div>
-          <a href="/" class="cmd-item">
-            <div class="cmd-item-left">
-              <span class="cmd-item-icon">🏠</span>
-              <div>
-                <span class="cmd-item-title">Accueil (Linktree)</span>
-                <span class="cmd-item-subtitle">Vue d'ensemble et réseaux</span>
-              </div>
-            </div>
-            <span class="cmd-item-action">Aller ↵</span>
-          </a>
-
-          <a href="/about" class="cmd-item">
-            <div class="cmd-item-left">
-              <span class="cmd-item-icon">📊</span>
-              <div>
-                <span class="cmd-item-title">Parcours &amp; Chiffres Clés</span>
-                <span class="cmd-item-subtitle">Expérience, métriques et certifications</span>
-              </div>
-            </div>
-            <span class="cmd-item-action">Aller ↵</span>
-          </a>
-
-          <a href="/projects" class="cmd-item">
-            <div class="cmd-item-left">
-              <span class="cmd-item-icon">⚡</span>
-              <div>
-                <span class="cmd-item-title">Projets Personnels &amp; Dev</span>
-                <span class="cmd-item-subtitle">Frameworks QA, outils et apps web</span>
-              </div>
-            </div>
-            <span class="cmd-item-action">Aller ↵</span>
-          </a>
-
-          <a href="/tms-case-study" class="cmd-item selected">
-            <div class="cmd-item-left">
-              <span class="cmd-item-icon">🚀</span>
-              <div>
-                <span class="cmd-item-title">Case Study : Plateforme TMS &amp; Cockpit Qualité</span>
-                <span class="cmd-item-subtitle">Architecture Playwright-BDD, Visual Testing &amp; 8 Showcases Vidéo</span>
-              </div>
-            </div>
-            <span class="cmd-item-action">Actuel</span>
-          </a>
-
-          <a href="/formations" class="cmd-item">
-            <div class="cmd-item-left">
-              <span class="cmd-item-icon">🎓</span>
-              <div>
-                <span class="cmd-item-title">Espace Formations Vidéo</span>
-                <span class="cmd-item-subtitle">16 vidéos et tutoriels pas-à-pas sur l'automatisation BDD</span>
-              </div>
-            </div>
-            <span class="cmd-item-action">Aller ↵</span>
-          </a>
-        </div>
-
-        <div class="cmd-footer">
-          <span>Navigation : flèches ↑ / ↓</span>
-          <div class="cmd-footer-keys">
-            <span class="cmd-footer-key"><span class="cmd-kbd-badge">↵</span> Sélectionner</span>
-            <span class="cmd-footer-key"><span class="cmd-kbd-badge">ESC</span> Fermer</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive Copy Toast -->
-    <div id="toast" class="toast-notice" role="status" aria-live="polite">
-      <span>✓</span>
-      <span id="toastMsg">Code copié dans le presse-papier !</span>
-    </div>
 
     <!-- Active TOC Spy Script -->
     <script>
@@ -1575,9 +1458,4 @@
         });
       }
     </script>
-
-    <!-- Core Shared Utilities (Command Palette, Spotlight, Toast, Dates) -->
-    <script src="portfolio-data.js"></script>
-    <script src="shared.js"></script>
-  </body>
-</html>
+<div id="cmdPalette" class="cmd-palette-backdrop" role="dialog" aria-modal="true" aria-label="Palette de commande"><div class="cmd-palette-modal"><div class="cmd-search-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="cmdSearchInput" class="cmd-search-input" placeholder="Rechercher une page, un projet ou une action..." autocomplete="off"><span class="cmd-kbd-badge">ESC</span></div><div class="cmd-palette-body" id="cmdResultsList"></div><div class="cmd-footer"><span>Navigation : flèches ↑ / ↓</span><div class="cmd-footer-keys"><span class="cmd-footer-key"><span class="cmd-kbd-badge">↵</span> Sélectionner</span><span class="cmd-footer-key"><span class="cmd-kbd-badge">ESC</span> Fermer</span></div></div></div></div><div id="toast" class="toast-notice" role="status" aria-live="polite"><span>✓</span><span id="toastMsg"></span></div><!-- Data generated from src/data, then the shared behaviour (palette, modals, toast...) --><script src="portfolio-data.js"></script><script src="shared.js"></script></body></html>
