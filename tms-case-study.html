@@ -1,25 +1,17 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Case Study : Conception d&#39;une Plateforme TMS &amp; Cockpit Qualité E2E — Anass Asrir</title><meta name="description" content="Étude de cas détaillée sur la conception et le déploiement d'une plateforme de Test Management System (TMS) moderne : Playwright-BDD, Living Documentation, interconnexion GitLab CI / Jira / SonarQube, régression visuelle A/B, métriques DORA et 8 démonstrations vidéo."><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="apple-touch-icon" href="favicon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case-study.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></head><body><div class="ambient-glow"></div><div class="ambient-grid"></div>    <main class="layout-wrapper layout-wrapper-case-study">
-      <!-- Subpage Top Navigation -->
-      <nav class="subpage-top-nav">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <a href="/" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            <span>Accueil</span>
-          </a>
-          <span style="color: var(--border-medium); font-size: 0.8rem;">/</span>
-          <a href="/projects" class="back-link" style="color: var(--text-secondary);">
-            <span>Projets</span>
-          </a>
-        </div>
-
-        <button class="cmd-trigger-btn" id="openCmdBtn">
-          <span>Recherche</span>
-          <span class="cmd-kbd-badge">⌘ / Ctrl K</span>
-        </button>
-      </nav>
-
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Case Study : Conception d&#39;une Plateforme TMS &amp; Cockpit Qualité E2E — Anass Asrir</title><meta name="description" content="Étude de cas détaillée sur la conception et le déploiement d'une plateforme de Test Management System (TMS) moderne : Playwright-BDD, Living Documentation, interconnexion GitLab CI / Jira / SonarQube, régression visuelle A/B, métriques DORA et 8 démonstrations vidéo."><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="apple-touch-icon" href="favicon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case-study.css"><link rel="stylesheet" href="/_astro/BaseLayout.Dqbma7vi.css"></head><body><div class="ambient-glow"></div><div class="ambient-grid"></div><header class="site-header" data-astro-cid-nen7h5rs><div class="site-header-inner" data-astro-cid-nen7h5rs><a href="/" class="site-brand" aria-label="Anass Asrir, accueil" data-astro-cid-nen7h5rs><img src="/logo.png" width="30" height="30" alt="" data-astro-cid-nen7h5rs></a><nav class="site-nav" aria-label="Navigation principale" data-astro-cid-nen7h5rs><a href="/about" class="site-nav-link" data-astro-cid-nen7h5rs>Parcours</a><a href="/projects" class="site-nav-link" data-astro-cid-nen7h5rs>Projets</a><a href="/formations" class="site-nav-link" data-astro-cid-nen7h5rs>Formations</a><a href="/tms-case-study" class="site-nav-link is-active" aria-current="page" data-astro-cid-nen7h5rs>Case Study</a><a href="/catch-my-stack" class="site-nav-link" data-astro-cid-nen7h5rs>Catch My Stack</a></nav><div class="site-actions" data-astro-cid-nen7h5rs><button type="button" class="site-action site-action-icon" id="openQrBtn" title="QR Code du portfolio" aria-label="QR Code du portfolio" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-nen7h5rs><rect x="3" y="3" width="7" height="7" data-astro-cid-nen7h5rs></rect><rect x="14" y="3" width="7" height="7" data-astro-cid-nen7h5rs></rect><rect x="3" y="14" width="7" height="7" data-astro-cid-nen7h5rs></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h.01" data-astro-cid-nen7h5rs></path></svg></button><button type="button" class="site-action site-action-search" id="openCmdBtn" aria-label="Recherche (Ctrl K)" aria-keyshortcuts="Control+K Meta+K" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="11" cy="11" r="8" data-astro-cid-nen7h5rs></circle><line x1="21" y1="21" x2="16.65" y2="16.65" data-astro-cid-nen7h5rs></line></svg><span class="site-action-label" data-astro-cid-nen7h5rs>Recherche</span><kbd class="site-kbd" data-shortcut data-astro-cid-nen7h5rs>Ctrl K</kbd></button></div></div></header><script>
+  // The shortcut is ⌘K on Apple keyboards, Ctrl K elsewhere (Windows, Linux).
+  // Inline and right after the bar, so the right label is there before the first paint.
+  (function () {
+    const platform =
+      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (!/mac|iphone|ipad|ipod/i.test(platform)) return;
+    document.querySelectorAll('[data-shortcut]').forEach(function (kbd) {
+      kbd.textContent = '⌘K';
+    });
+    const button = document.getElementById('openCmdBtn');
+    if (button) button.setAttribute('aria-label', 'Recherche (⌘K)');
+  })();
+</script><script type="module">document.fonts.ready.then(()=>{let e=document.querySelector(`.site-nav-link.is-active`),t=e?.parentElement;e&&t&&t.scrollWidth>t.clientWidth&&(t.scrollLeft=e.offsetLeft-(t.clientWidth-e.offsetWidth)/2)});</script>    <main class="layout-wrapper layout-wrapper-case-study">
       <!-- =========================================================================
            HERO & EXECUTIVE INTRO
            ========================================================================= -->
@@ -1416,6 +1408,8 @@
       const tocLinks = document.querySelectorAll('.cs-toc-link');
       const sections = document.querySelectorAll('.cs-section');
 
+      let activeSectionId = '';
+
       function updateActiveToc() {
         let currentSectionId = '';
         const scrollY = window.scrollY + 120;
@@ -1428,11 +1422,15 @@
           }
         });
 
-        if (currentSectionId) {
+        if (currentSectionId && currentSectionId !== activeSectionId) {
+          activeSectionId = currentSectionId;
           tocLinks.forEach((link) => {
             if (link.getAttribute('href') === '#' + currentSectionId) {
               link.classList.add('active');
-              link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              // Scroll the table of contents sideways only: scrollIntoView() also moved the page
+              const nav = link.parentElement;
+              const offset = link.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+              nav.scrollTo({ left: nav.scrollLeft + offset - (nav.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
             } else {
               link.classList.remove('active');
             }
