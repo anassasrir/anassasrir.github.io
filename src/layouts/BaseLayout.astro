@@ -26,9 +26,22 @@ interface Props {
   imageAlt?: string;
   /** Open Graph type: an article adds its own article:* tags through the "head" slot */
   type?: 'website' | 'article';
+  /** Kept out of search engines (pages under review) */
+  noindex?: boolean;
+  /** Navigation bar without the links, like the home page hub */
+  compactHeader?: boolean;
 }
 
-const { title, description, bodyClass, image, imageAlt, type = 'website' } = Astro.props;
+const {
+  title,
+  description,
+  bodyClass,
+  image,
+  imageAlt,
+  type = 'website',
+  noindex = false,
+  compactHeader,
+} = Astro.props;
 
 // Canonical address without .html, the form the site links to
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
@@ -43,6 +56,7 @@ const imageUrl = image && new URL(image, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Anass Asrir" />
@@ -69,7 +83,7 @@ const imageUrl = image && new URL(image, Astro.site).href;
     <div class="ambient-glow"></div>
     <div class="ambient-grid"></div>
 
-    <Header />
+    <Header compact={compactHeader} />
 
     <slot />
 

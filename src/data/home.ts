@@ -1,4 +1,5 @@
 import { profile } from './profile';
+import type { ToolId } from './tools';
 
 /** Home page hub: the pitch under the name, then the rows of links */
 
@@ -76,3 +77,65 @@ export const cvVersions = [
     toast: 'English Resume download started!',
   },
 ] as const;
+
+/*
+ * Home page under review (/home-1): a full landing page.
+ * /home-2 is a simplified hub; one of the two will replace the current home page.
+ */
+
+/** Years since the first job, as shared.js shows them ("10+") */
+export function yearsOfExperience(today = new Date()) {
+  const start = new Date(profile.careerStartDate);
+  let years = today.getFullYear() - start.getFullYear();
+  if (today < new Date(today.getFullYear(), start.getMonth(), start.getDate())) years--;
+  return Math.max(1, years);
+}
+
+/** Sectors worked in, as listed on the About page */
+export const sectors = ['FinTech', 'SaaS', 'PropTech', 'E-commerce', 'Assurance'] as const;
+
+/** Tools of everyday work, shown with their logos */
+export const coreStack = [
+  'playwright',
+  'cypress',
+  'selenium',
+  'appium',
+  'typescript',
+  'githubactions',
+  'gitlab',
+  'jira',
+] as const satisfies readonly ToolId[];
+
+export interface Pillar {
+  title: string;
+  text: string;
+  /** A result that backs it */
+  proof: string;
+  /** SVG path in a 24×24 box, drawn as a line */
+  icon: string;
+}
+
+/** "Ce que j'apporte" */
+export const pillars = [
+  {
+    title: 'Une stratégie qualité partagée',
+    text: 'Rattaché au CTO, je définis la stratégie de test, les standards et les processus Shift-Left adoptés par toutes les équipes, de la user story à la mise en production.',
+    proof: '4 squads accompagnées chez Anatec / WeSave',
+    icon: 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zm-3.5 10l2.5 2.5 5-5',
+  },
+  {
+    title: 'Des tests automatisés fiables',
+    text: "Des suites E2E, API et visuelles qui tournent à chaque merge request et bloquent les régressions avant qu'elles n'atteignent les utilisateurs.",
+    proof: 'Une suite de 6 à 8 h ramenée à quelques minutes, 0 % de tests instables',
+    icon: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
+  },
+  {
+    title: 'Une qualité pilotée par les chiffres',
+    text: 'Indicateurs DORA, couverture par epic et tableaux de bord : chacun voit où la qualité progresse et où agir en priorité.',
+    proof: 'Taux de bugs échappés en production passé de 69 % à 8 %',
+    icon: 'M4 20V10m6 10V4m6 16v-7m4 7H2',
+  },
+] as const satisfies readonly Pillar[];
+
+/** Projects shown on the landing page, in order */
+export const featuredProjectIds = ['gemat', 'equier', 'formation-sdet'] as const;
