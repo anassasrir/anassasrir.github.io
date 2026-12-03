@@ -1,9 +1,13 @@
 ---
 // ⌘K palette: full-text search of the site, results rendered from the search index
+import { searchIndexFor } from '../data/search-index';
 import { asLocale } from '../i18n';
 import { ui } from '../i18n/ui';
 
-const text = ui[asLocale(Astro.currentLocale)].palette;
+const lang = asLocale(Astro.currentLocale);
+const text = ui[lang].palette;
+// The index of the page's language, read by the script; "<" escaped so no text can close the tag
+const index = JSON.stringify(searchIndexFor(lang)).replace(/</g, '\\u003c');
 ---
 
 <div
@@ -45,9 +49,11 @@ const text = ui[asLocale(Astro.currentLocale)].palette;
   </div>
 </div>
 
+<script type="application/json" id="searchIndexData" set:html={index} />
 <script>
-  import { searchIndex } from '../data/search-index';
+  import type { SearchEntry } from '../data/types';
   import { initCommandPalette } from '../scripts/site/command-palette';
 
-  initCommandPalette(searchIndex);
+  const data = document.getElementById('searchIndexData')?.textContent;
+  initCommandPalette(data ? (JSON.parse(data) as SearchEntry[]) : []);
 </script>
