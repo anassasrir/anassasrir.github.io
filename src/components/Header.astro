@@ -1,5 +1,6 @@
 ---
 // Global navigation, fixed at the top of every page. Search and QR buttons are wired by shared.js.
+// The home page is the link hub (Linktree style): it keeps the logo and actions, without the links.
 const links = [
   { href: '/about', label: 'Parcours' },
   { href: '/projects', label: 'Projets' },
@@ -14,30 +15,33 @@ const current =
     .replace(/\.html$/, '')
     .replace(/\/index$/, '')
     .replace(/\/$/, '') || '/';
+const isHome = current === '/';
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'site-header-compact': isHome }]}>
   <div class="site-header-inner">
     <a
       href="/"
       class="site-brand"
       aria-label="Anass Asrir, accueil"
-      aria-current={current === '/' ? 'page' : undefined}
+      aria-current={isHome ? 'page' : undefined}
     >
       <img src="/logo.png" width="30" height="30" alt="" />
     </a>
 
-    <nav class="site-nav" aria-label="Navigation principale">
-      {links.map(({ href, label }) => (
-        <a
-          href={href}
-          class:list={['site-nav-link', { 'is-active': href === current }]}
-          aria-current={href === current ? 'page' : undefined}
-        >
-          {label}
-        </a>
-      ))}
-    </nav>
+    {!isHome && (
+      <nav class="site-nav" aria-label="Navigation principale">
+        {links.map(({ href, label }) => (
+          <a
+            href={href}
+            class:list={['site-nav-link', { 'is-active': href === current }]}
+            aria-current={href === current ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    )}
 
     <div class="site-actions">
       <button
@@ -105,11 +109,17 @@ const current =
     }
   }
 
-  /* The header is fixed: the page keeps its own spacing and starts below it, anchors too */
   html {
+    /* The header is fixed: anchors stop below it */
     scroll-padding-top: calc(var(--site-header-h) + 1rem);
   }
 
+  /* Without links (home page) the bar is a single row at every width */
+  html:has(.site-header-compact) {
+    --site-header-h: 56px;
+  }
+
+  /* Each page keeps its own spacing and starts below the bar */
   body > main.layout-wrapper {
     margin-top: var(--site-header-h);
   }
@@ -189,6 +199,11 @@ const current =
     flex-shrink: 0;
     gap: 0.5rem;
     align-items: center;
+    margin-left: auto;
+  }
+
+  .site-nav + .site-actions {
+    margin-left: 0;
   }
 
   .site-action {
@@ -224,21 +239,21 @@ const current =
     outline-offset: 2px;
   }
 
-  /* Two rows: logo and actions, then the links in a row that scrolls sideways */
   @media (width <= 860px) {
     .site-header-inner {
-      flex-wrap: wrap;
-      gap: 0 1rem;
-      align-content: space-between;
-      padding: 0.6rem 1rem 0;
-    }
-
-    .site-actions {
-      margin-left: auto;
+      padding: 0 1rem;
     }
 
     .site-action-label {
       display: none;
+    }
+
+    /* Two rows: logo and actions, then the links in a row that scrolls sideways */
+    .site-header:not(.site-header-compact) .site-header-inner {
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-content: space-between;
+      padding-top: 0.6rem;
     }
 
     .site-nav {
@@ -248,6 +263,10 @@ const current =
       padding: 0.35rem 1rem 0.5rem;
       overflow-x: auto;
       scrollbar-width: none;
+    }
+
+    .site-nav + .site-actions {
+      margin-left: auto;
     }
   }
 </style>

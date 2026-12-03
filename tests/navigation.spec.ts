@@ -21,7 +21,7 @@ for (const { name, path } of PAGES) {
 }
 
 test('the header links lead to every page', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/about');
   for (const { label, path } of NAV) {
     await page.locator('.site-nav').getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}(\\.html)?$`));
@@ -29,6 +29,12 @@ test('the header links lead to every page', async ({ page }) => {
   }
   await page.locator('.site-brand').click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test('the home page is the link hub: its bar has no links', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header .site-brand')).toBeVisible();
+  await expect(page.locator('.site-nav')).toHaveCount(0);
 });
 
 test('the header stays visible while scrolling', async ({ page }) => {
