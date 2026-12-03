@@ -6,7 +6,8 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // One retry absorbs rare rendering noise on very tall pages; a real change fails twice
+  retries: 1,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
@@ -14,8 +15,9 @@ export default defineConfig({
   },
   expect: {
     toHaveScreenshot: {
-      // Small anti-aliasing differences between runs are tolerated, layout shifts are not
-      maxDiffPixelRatio: 0.01,
+      // Any changed pixel fails: a 1% ratio let a hero text change (~1,000 px) pass unnoticed.
+      // Rare anti-aliasing noise on very tall pages is absorbed by the retry above.
+      maxDiffPixels: 0,
       animations: 'disabled',
     },
   },
