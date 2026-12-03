@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lots 4a à 4d terminés : tout le site existe en anglais sous `/en`, encore invisible, en revue dans la PR #21.
+**Dernière mise à jour :** 2026-12-03, lot 4e (mise en ligne de l'anglais) prêt en PR sur `feat/i18n-launch` ; la Phase 4 est terminée.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 4e** : mise en ligne de l'anglais (index de recherche EN, sélecteur de langue, `hreflang`, CV par langue, retrait du `noindex`), après le merge de la PR #21 et la relecture des textes anglais par Anass.
+**Lot 4e** en relecture (PR sur `feat/i18n-launch`) : le site est publié en français et en anglais. Ensuite : Phase 5 (quality gates) ou Phase 6 (performance, SEO), au choix d'Anass.
 
 ---
 
@@ -276,13 +276,13 @@ Principe : les données portent leurs textes en `fr` et `en` à côté des champ
 - [x] Dates (`en-US`), temps de lecture, sommaire, démos, blocs de code, partage et données structurées dans la langue de l'article
 - [x] Article TMS traduit ; un test vérifie que chaque article français a sa version anglaise
 
-### 4e : mise en ligne de l'anglais
+### 4e : mise en ligne de l'anglais ✅
 
-- [ ] Index de recherche par langue
-- [x] Sélecteur de langue dans la barre, à droite de la recherche et du QR : les deux drapeaux, la langue en cours surlignée, l'autre grisée ; même page dans l'autre langue. Affiché seulement en local (`pnpm dev`) tant que l'anglais n'est pas publié (PR #21)
-- [ ] `hreflang`
-- [ ] CV par langue (FR → `CV_ANASS_ASRIR.pdf`, EN → `RESUME_ANASS_ASRIR.pdf`)
-- [ ] Retrait du `noindex`
+- [x] Index de recherche par langue : chaque page embarque l'index de sa langue, résultats et suggestions en anglais sur `/en`, liens vers les pages EN
+- [x] Sélecteur de langue dans la barre, à droite de la recherche et du QR : les deux drapeaux, la langue en cours surlignée, l'autre grisée ; même page dans l'autre langue. Ajouté en local (PR #21), affiché en production avec la publication
+- [x] `hreflang` `fr`, `en` et `x-default` (français) sur chaque page traduite
+- [x] CV par langue : le menu propose d'abord la version de la page (FR → `CV_ANASS_ASRIR.pdf`, EN → `RESUME_ANASS_ASRIR.pdf`)
+- [x] Retrait du `noindex` ; captures de référence des pages EN ajoutées
 
 ## Phase 5 : quality gates
 
@@ -335,3 +335,4 @@ Principe : les données portent leurs textes en `fr` et `en` à côté des champ
 | 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; accueil en hub simplifié (choisi entre deux versions) et nouveau pitch ; puces du parcours homogénéisées ; menu du CV en composant ; 170 tests verts                                                           |
 | 2026-12-03 | Lot 3i : socle partagé                    | #20 | `style.css` découpé et compilé, cascade inchangée (0 pixel) ; `shared.js` et `portfolio-data.js` remplacés par des modules typés ; fenêtre QR en composant ; message de refus du formulaire échappé ; 190 tests verts                                                                                                                                   |
 | 2026-12-03 | Lots 4a à 4d : socle i18n et site en EN   | #21 | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits ; accueil, parcours, jeu, projets, formations, blog et article en anglais sous `/en`, en `noindex` et sans lien ; captures FR inchangées                                                                                       |
+| 2026-12-03 | Lot 4e : mise en ligne de l'anglais       | #22 | Index de recherche par langue, `hreflang`, CV de la langue de la page en premier, sélecteur affiché et `noindex` retiré ; captures EN ajoutées, captures FR mises à jour pour le sélecteur ; 282 tests verts                                                                                                                                            |
