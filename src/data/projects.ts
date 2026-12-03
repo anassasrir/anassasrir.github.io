@@ -57,9 +57,9 @@ export const projects = [
     title: "Tests E2E Cypress d'une application bancaire",
     status: { label: 'Open source' },
     problem:
-      'Montrer une suite de bout en bout maintenable sur une vraie application : la Real World App de Cypress, une application de paiement avec comptes bancaires.',
+      'Montrer une suite de bout en bout maintenable sur une vraie application de paiement : la Real World App de Cypress.',
     solution:
-      "Page Objects pour la connexion, les comptes et la navigation, commandes personnalisées et jeux de données. La CI GitHub Actions démarre l'application et sa base PostgreSQL, puis lance les tests.",
+      "Page Objects, commandes personnalisées et jeux de données ; la CI GitHub Actions démarre l'application et sa base PostgreSQL avant les tests.",
     result: 'Chaque push et chaque pull request sont validés de bout en bout avant la fusion.',
     stack: ['cypress', 'javascript', 'githubactions', 'postgresql'],
     cover: {
