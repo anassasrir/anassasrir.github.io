@@ -11,7 +11,7 @@ export const defaultLocale: Locale = 'fr';
 export const englishPublished = false;
 
 /** Pages that exist in English; links to the others stay on the French page */
-const translatedPaths = new Set(['/', '/about', '/catch-my-stack']);
+const translatedPaths = new Set(['/', '/about', '/catch-my-stack', '/projects']);
 
 /** A text in every language */
 export type Localized<T = string> = Record<Locale, T>;

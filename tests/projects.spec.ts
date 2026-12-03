@@ -17,19 +17,19 @@ test('every project has its card in its section', async ({ page }) => {
 
 test('each card tells the problem, the solution and the result', async ({ page }) => {
   for (const project of projects) {
-    const card = page.locator('.project-card').filter({ hasText: project.title });
+    const card = page.locator('.project-card').filter({ hasText: project.title.fr });
     await expect(card.locator('dt')).toHaveText(['Problème', 'Solution', 'Résultat']);
     await expect(card.locator('dd')).toHaveText([
-      project.problem,
-      project.solution,
-      project.result,
+      project.problem.fr,
+      project.solution.fr,
+      project.result.fr,
     ]);
   }
 });
 
 test('the stack is shown with official logos, not emojis', async ({ page }) => {
   for (const project of projects) {
-    const card = page.locator('.project-card').filter({ hasText: project.title });
+    const card = page.locator('.project-card').filter({ hasText: project.title.fr });
     const alts = await card
       .locator('.tool-logos img')
       .evaluateAll((images) => images.map((img) => img.getAttribute('alt')));
@@ -39,7 +39,7 @@ test('the stack is shown with official logos, not emojis', async ({ page }) => {
 
 test('every cover is a screenshot or the logos of the main tools, and loads', async ({ page }) => {
   for (const project of projects) {
-    const card = page.locator('.project-card').filter({ hasText: project.title });
+    const card = page.locator('.project-card').filter({ hasText: project.title.fr });
     const images = card.locator(
       project.cover.kind === 'image' ? '.project-shot' : '.project-logos img',
     );

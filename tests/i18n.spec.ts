@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { keyFigures, skillFamilies } from '../src/data/about';
 import { experiences } from '../src/data/experiences';
 import { pitch, sectionLinks } from '../src/data/home';
+import { projectCategories, projects } from '../src/data/projects';
 import { stacks } from '../src/data/stacks';
 import { localizePath } from '../src/i18n';
 import { ui } from '../src/i18n/ui';
@@ -99,4 +100,20 @@ test('the English game describes the stacks in English', async ({ page }) => {
   await expect(popover.locator('#shPopoverLink')).toHaveAttribute('href', `/en${first.link}`);
   await page.locator('#shResetBtn').click();
   await expect(page.locator('#toastMsg')).toHaveText(/Arena reset/);
+});
+
+test('the English projects page tells each story in English', async ({ page }) => {
+  await page.goto('/en/projects');
+  for (const project of projects) {
+    const card = page.locator('.project-card').filter({ hasText: project.title.en });
+    await expect(card.locator('dt')).toHaveText(['Problem', 'Solution', 'Result']);
+    await expect(card.locator('dd').first()).toHaveText(project.problem.en);
+  }
+  for (const category of projectCategories) {
+    await expect(page.locator(`#title-${category.kind}`)).toContainText(category.title.en);
+  }
+  await expect(page.locator('.project-logos').first()).toHaveAttribute(
+    'aria-label',
+    'Cypress and JavaScript',
+  );
 });

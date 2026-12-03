@@ -1,0 +1,162 @@
+---
+// Projects page (/projects and /en/projects)
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projectCategories, projects, type Project } from '../data/projects';
+import { asLocale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const lang = asLocale(Astro.currentLocale);
+const fr = {
+  title: 'Projets Personnels & Dev — Anass Asrir',
+  description:
+    "Frameworks d'automatisation des tests, applications web en production et formation vidéo gratuite, conçus par Anass Asrir.",
+  badge: '● Réalisations & Open Source',
+  heading: 'Projets Personnels & Dev',
+  intro:
+    'Ce que je construis en dehors des missions : des frameworks de tests, des applications en production et une formation pour transmettre la méthode.',
+};
+const en: typeof fr = {
+  title: 'Side Projects & Dev — Anass Asrir',
+  description:
+    'Test automation frameworks, web applications in production and a free video course, built by Anass Asrir.',
+  badge: '● Work & Open Source',
+  heading: 'Side Projects & Dev',
+  intro:
+    'What I build outside client work: test frameworks, applications in production and a course to pass on the method.',
+};
+const text = { fr, en }[lang];
+
+// Each section with its projects, and the position of each card on the page for the entrance
+let position = 0;
+const categories = projectCategories.map((category) => ({
+  ...category,
+  projects: (projects as readonly Project[])
+    .filter(({ kind }) => kind === category.kind)
+    .map((project) => ({ project, index: position++ })),
+}));
+---
+
+<BaseLayout title={text.title} description={text.description}>
+  <main class="layout-wrapper">
+    <header class="page-title-section projects-intro">
+      <div class="page-badge">{text.badge}</div>
+      <h1 class="page-main-title">{text.heading}</h1>
+      <p class="page-subtitle">{text.intro}</p>
+    </header>
+
+    <div class="project-sections">
+      {categories.map(({ kind, title, intro, projects }) => (
+        <section class="project-section" id={`section-${kind}`} aria-labelledby={`title-${kind}`}>
+          <div class="project-section-head">
+            <h2 class="project-section-title" id={`title-${kind}`}>
+              {title[lang]}
+              <span class="project-section-count">{projects.length}</span>
+            </h2>
+            <p class="project-section-intro">{intro[lang]}</p>
+          </div>
+
+          <div
+            class="project-grid"
+            style={`--cols-md: ${Math.min(projects.length, 2)}; --cols-lg: ${Math.min(projects.length, 4)}`}
+          >
+            {projects.map(({ project, index }) => (
+              <ProjectCard project={project} index={index} wide={projects.length === 1} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<style>
+  .projects-intro > * {
+    animation: projects-intro-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .projects-intro > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .projects-intro > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  @keyframes projects-intro-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  .project-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .project-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .project-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .project-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .project-section-count {
+    padding: 0.05rem 0.5rem;
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 6%);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .project-section-intro {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Each section on one row on wide screens (up to 4 cards), two per row on tablets */
+  @media (width >= 700px) {
+    .project-grid {
+      grid-template-columns: repeat(var(--cols-md), minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 1100px) {
+    .project-grid {
+      grid-template-columns: repeat(var(--cols-lg), minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .projects-intro > * {
+      animation: none;
+    }
+  }
+</style>
