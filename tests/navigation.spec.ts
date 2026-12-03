@@ -48,3 +48,26 @@ test('the QR button opens the QR code from any page', async ({ page }) => {
   await page.locator('#openQrBtn').click();
   await expect(page.locator('#qrModal')).toHaveClass(/active/);
 });
+
+test.describe('search shortcut', () => {
+  test.skip(({ isMobile }) => isMobile, 'no keyboard on touch screens: the badge is hidden');
+
+  test('shows Ctrl K on Windows and Linux, and Ctrl+K opens the palette', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'userAgentData', { get: () => ({ platform: 'Windows' }) });
+    });
+    await page.goto('/about');
+    await expect(page.locator('#openCmdBtn kbd')).toHaveText('Ctrl K');
+    await page.keyboard.press('Control+K');
+    await expect(page.locator('#cmdPalette')).toHaveClass(/active/);
+  });
+
+  test('shows ⌘K on a Mac', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'userAgentData', { get: () => ({ platform: 'macOS' }) });
+    });
+    await page.goto('/about');
+    await expect(page.locator('#openCmdBtn kbd')).toHaveText('⌘K');
+    await expect(page.locator('#openCmdBtn')).toHaveAttribute('aria-label', 'Recherche (⌘K)');
+  });
+});
