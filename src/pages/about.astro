@@ -1,6 +1,12 @@
 ---
-// Transitional route: serves the original page unchanged until it is ported (Phase 3)
-import html from '../legacy/about.html?raw';
+// Transitional route: the page body is still the original HTML until it is ported
+import BaseLayout from '../layouts/BaseLayout.astro';
+import body from '../legacy/about.html?raw';
 ---
 
-<Fragment set:html={html} />
+<BaseLayout
+  title="Parcours & Impact — Anass Asrir"
+  description="Parcours professionnel, réalisations et métriques clés d'Anass Asrir, Head of QA & SDET Architect."
+>
+  <Fragment set:html={body} />
+</BaseLayout>
