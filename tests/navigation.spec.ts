@@ -56,6 +56,20 @@ test('the QR button opens the QR code from any page', async ({ page }) => {
   await expect(page.locator('#qrModal')).toHaveClass(/active/);
 });
 
+test('the QR window copies the address of the site', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Clipboard permissions are Chromium only');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/blog');
+  await page.locator('#openQrBtn').click();
+  await page.locator('#copyQrUrlBtn').click();
+  await expect(page.locator('#toast')).toHaveClass(/show/);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'https://anassasrir.github.io/',
+  );
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#qrModal')).not.toHaveClass(/active/);
+});
+
 test.describe('search shortcut', () => {
   test.skip(({ isMobile }) => isMobile, 'no keyboard on touch screens: the badge is hidden');
 
