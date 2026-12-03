@@ -4,8 +4,10 @@ import { expect, test } from '@playwright/test';
 const REDIRECTS = {
   '/parcours': '/about',
   '/projets': '/projects',
-  '/tms': '/tms-case-study',
-  '/case-study': '/tms-case-study',
+  '/tms': '/blog/cockpit-qualite-e2e-plateforme-tms',
+  '/case-study': '/blog/cockpit-qualite-e2e-plateforme-tms',
+  // The TMS case study became the first blog article
+  '/tms-case-study': '/blog/cockpit-qualite-e2e-plateforme-tms',
 } as const;
 
 for (const [from, to] of Object.entries(REDIRECTS)) {

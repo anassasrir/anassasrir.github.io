@@ -314,7 +314,7 @@ export const courses = [
     status: { tone: 'upcoming', icon: '⏳', label: 'En production • Q1 2027' },
     preview: {
       kind: 'logo',
-      image: 'icons/cypress.svg',
+      image: '/icons/cypress.svg',
       alt: 'Cypress Logo',
       duration: '5 Modules • ~1h 30m',
       tone: 'slate',
@@ -334,7 +334,7 @@ export const courses = [
     status: { tone: 'upcoming', icon: '💡', label: 'Prochainement • 2027' },
     preview: {
       kind: 'logo',
-      image: 'icons/playwright.svg',
+      image: '/icons/playwright.svg',
       alt: 'Playwright Logo',
       duration: '4 Modules • ~1h 15m',
       tone: 'indigo',

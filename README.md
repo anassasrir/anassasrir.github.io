@@ -49,17 +49,24 @@ pnpm test:report   # open the last HTML report
 
 Baselines live in `tests/visual.spec.ts-snapshots/` and are OS-specific (`-win32` today).
 
+## Writing a blog article
+
+Add `src/content/blog/<url-slug>.mdx` with its front matter (title of 70 characters at most, subtitle, description of 160 characters at most, dates, tags, cover and its link preview). The index, the RSS feed (`/blog/rss.xml`), the reading time, the table of contents (from the `##` headings) and the structured data follow on their own. Set `draft: true` to keep an article out of the build.
+
 ## Structure
 
-| Path               | Purpose                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------- |
-| `src/pages/`       | Routes, rendered from the data with their own styles                                                      |
-| `src/components/`  | Shared parts (header, footer, contact form, search palette...) and page parts (case study chapters...)    |
-| `src/data/`        | Content: profile, jobs, projects, courses, case study...; `snippets/` holds hand-highlighted code samples |
-| `src/scripts/`     | Typed page scripts (timeline, courses, game, CV menu, table of contents)                                  |
-| `public/`          | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait              |
-| `astro.config.mjs` | Site URL, output format and redirects of old short URLs (`/parcours`, `/projets`, `/tms`, `/case-study`)  |
-| `tests/`           | Playwright specs and visual baselines                                                                     |
-| `data/activity/`   | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed  |
-| `tools/qr/`        | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs`      |
-| `docs/`            | Roadmap and site study                                                                                    |
+| Path                   | Purpose                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/pages/`           | Routes, rendered from the data with their own styles                                                                                             |
+| `src/components/`      | Shared parts (header, footer, contact form, search palette...); `blog/` holds the parts of the articles (demo video, code sample, tool logos...) |
+| `src/content/blog/`    | Blog articles, one MDX file each; the file name is the URL (`/blog/<file name>`) and the front matter is checked by `src/content.config.ts`      |
+| `src/data/`            | Content: profile, jobs, projects, courses, tool logos...                                                                                         |
+| `src/lib/`             | Build-time helpers (blog: published articles, reading time, dates)                                                                               |
+| `src/scripts/`         | Typed page scripts (timeline, courses, game, CV menu, reading progress)                                                                          |
+| `public/`              | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait                                                     |
+| `astro.config.mjs`     | Site URL, output format, MDX and code highlighting, redirects of old URLs (`/parcours`, `/projets`, `/tms`, `/case-study`, `/tms-case-study`)    |
+| `tests/`               | Playwright specs and visual baselines                                                                                                            |
+| `data/activity/`       | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed                                         |
+| `tools/qr/`            | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs`                                             |
+| `tools/video-posters/` | Poster frames of the demo videos and their 1200×630 link previews: `node tools/video-posters/generate.mjs`                                       |
+| `docs/`                | Roadmap and site study                                                                                                                           |

@@ -27,7 +27,7 @@ export const experiences = [
     company: 'Anatec / WeSave',
     start: '2026-01',
     role: 'Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
-    logo: 'icons/anatec.jpg',
+    logo: '/icons/anatec.jpg',
     bullets: [
       "**Gouvernance & Stratégie QA (Rattaché au CTO) :** Unique référent qualité logicielle de l'entreprise rattaché directement au CTO, définition et pilotage transverse de la stratégie de test, des processus et des standards d'automatisation pour les 4 squads d'ingénierie produit et technique.",
       "**Rupture avec l'Ancien Socle & 0% Flakiness :** Remplacement d'une suite historique fragile dont les runs duraient **6 à 8 heures par jour** pour une couverture parcellaire, retardant les mises en production et générant une maintenance critique. Déploiement d'un nouveau socle Playwright parallélisé ultra-rapide (exécuté en quelques minutes) avec **zéro test instable (0% flakiness)** grâce aux locators polymorphes `.or()` et à la neutralisation déterministe des micro-animations.",
@@ -38,8 +38,8 @@ export const experiences = [
       '**Sécurité CI/CD, Cloudflare Zero Trust & Infisical :** Déploiement continu sous GitLab CI avec injection de Service Tokens **Cloudflare Access Zero Trust** pour les runners headless et gestion centralisée, chiffrée et dynamique des secrets machine-to-machine via **Infisical**.',
     ],
     caseStudy: {
-      url: '/tms-case-study',
-      label: "🚀 Découvrir l'Étude de Cas Dédiée & les 8 Vidéos Showcases ➔",
+      url: '/blog/cockpit-qualite-e2e-plateforme-tms',
+      label: "🚀 Lire l'article dédié & voir les 8 vidéos ➔",
     },
     search: {
       title: 'Anatec / WeSave — Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
@@ -119,7 +119,7 @@ export const experiences = [
     start: '2023-07',
     end: '2026-01',
     role: 'Quality Assurance Manager / SDET Architect (Rattaché CTO)',
-    logo: 'icons/kodehyve.png',
+    logo: '/icons/kodehyve.png',
     bullets: [
       "**Gouvernance & Socle Qualité (Rattaché au CTO) :** Rattaché directement au CTO, définition et déploiement du processus global de qualité logicielle (Shift-Left) et pilotage des standards d'automatisation garantissant la robustesse des livrables de la plateforme.",
       "**Architecture d'Automatisation :** Conception d'un framework Cypress / TypeScript intégré au processus de Pull Request pour une validation immédiate.",
@@ -190,7 +190,7 @@ export const experiences = [
     start: '2021-05',
     end: '2023-07',
     role: 'Quality Assurance Lead (CI/CD Industrialization)',
-    logo: 'icons/raja.png',
+    logo: '/icons/raja.png',
     bullets: [
       "**Domaines Critiques :** Référent automatisation garantissant la couverture QA des parcours d'achat et tunnels de paiement à haute disponibilité.",
       '**Azure DevOps & Cypress :** Intégration avancée dans Azure DevOps Services garantissant 100% de validation automatisée avant mise en production.',
@@ -249,7 +249,7 @@ export const experiences = [
     start: '2018-04',
     end: '2021-05',
     role: 'Quality Assurance Engineer (Strategy & Frameworks)',
-    logo: 'icons/enablon.png',
+    logo: '/icons/enablon.png',
     bullets: [
       "**Harmonisation Multi-Squads :** Pilotage de la stratégie QA transverse et harmonisation des outils d'automatisation (Selenium C#, Ranorex, Appium).",
       "**Q-KPIs & Décision :** Mise en place de tableaux de bord Power BI basés sur les données d'exécution de tests pour guider le management produit.",
@@ -308,7 +308,7 @@ export const experiences = [
     start: '2016-08',
     end: '2018-03',
     role: 'Test Analyst',
-    logo: 'icons/capgemini.svg',
+    logo: '/icons/capgemini.svg',
     bullets: [
       "**Migration Open-Source :** Transition réussie d'outils propriétaires payants (HP UFT) vers une suite open-source basée sur Selenium WebDriver.",
       "**Framework BDD :** Développement d'un framework Java + Cucumber / Gherkin permettant aux testeurs fonctionnels d'automatiser leurs scénarios.",

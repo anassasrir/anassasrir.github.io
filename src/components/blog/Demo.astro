@@ -1,0 +1,51 @@
+---
+// One recorded demo: a video that only loads when played, with its poster frame and caption
+interface Props {
+  /** File name in public/showcase_videos, without extension */
+  video: string;
+  number: number;
+  module: string;
+  caption: string;
+}
+
+const { video, number, module, caption } = Astro.props;
+---
+
+<figure class="demo wide" id={`demo-${number}`}>
+  <video
+    controls
+    muted
+    loop
+    playsinline
+    preload="none"
+    width="1920"
+    height="1080"
+    poster={`/showcase_videos/posters/${video}.webp`}
+  >
+    <source src={`/showcase_videos/${video}.webm`} type="video/webm" />
+    Votre navigateur ne lit pas les vidéos WebM.
+  </video>
+  <figcaption>
+    <span class="demo-number">
+      Démo {number} · {module}
+    </span>
+    {caption}
+  </figcaption>
+</figure>
+
+<style>
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: #000;
+  }
+
+  .demo-number {
+    display: block;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+</style>

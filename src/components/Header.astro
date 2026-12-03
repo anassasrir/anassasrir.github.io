@@ -5,7 +5,7 @@ const links = [
   { href: '/about', label: 'Parcours' },
   { href: '/projects', label: 'Projets' },
   { href: '/formations', label: 'Formations' },
-  { href: '/tms-case-study', label: 'Case Study' },
+  { href: '/blog', label: 'Blog' },
   { href: '/catch-my-stack', label: 'Catch My Stack' },
 ];
 
@@ -16,6 +16,8 @@ const current =
     .replace(/\/index$/, '')
     .replace(/\/$/, '') || '/';
 const isHome = current === '/';
+// A section stays highlighted on its sub-pages (/blog on an article)
+const isIn = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
 <header class:list={['site-header', { 'site-header-compact': isHome }]}>
@@ -34,8 +36,8 @@ const isHome = current === '/';
         {links.map(({ href, label }) => (
           <a
             href={href}
-            class:list={['site-nav-link', { 'is-active': href === current }]}
-            aria-current={href === current ? 'page' : undefined}
+            class:list={['site-nav-link', { 'is-active': isIn(href) }]}
+            aria-current={href === current ? 'page' : isIn(href) ? 'true' : undefined}
           >
             {label}
           </a>

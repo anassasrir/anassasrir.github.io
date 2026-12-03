@@ -21,7 +21,8 @@ export function initCvMenu() {
     }
     e.stopPropagation();
     const link = document.createElement('a');
-    link.href = link.download = badge.dataset.file ?? '';
+    link.download = badge.dataset.file ?? '';
+    link.href = `/${link.download}`;
     document.body.append(link);
     link.click();
     link.remove();

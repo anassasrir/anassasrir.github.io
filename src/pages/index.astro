@@ -29,7 +29,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
         <div class="hero-photo-wrap">
           <div class="hero-photo-frame">
             <img
-              src="anass-bw-transparent.png"
+              src="/anass-bw-transparent.png"
               alt={`${profile.name} - Portrait Noir et Blanc`}
               class="hero-photo-img"
             />
@@ -66,11 +66,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 
           {showcaseLinks.map((link) => (
             <div class="hero-btn-row">
-              <a
-                href={link.href}
-                class:list={['social-button highlight', { 'is-featured': 'featured' in link }]}
-                title={link.title}
-              >
+              <a href={link.href} class="social-button highlight" title={link.title}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d={link.icon} />
                 </svg>
@@ -123,7 +119,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
                   <span>Sélectionner la version (PDF)</span>
                 </div>
                 {cvVersions.map((cv) => (
-                  <a href={cv.file} download={cv.file} class="cv-menu-item" role="menuitem">
+                  <a href={`/${cv.file}`} download={cv.file} class="cv-menu-item" role="menuitem">
                     <img
                       src={cv.flag.src}
                       alt={cv.flag.alt}
@@ -383,12 +379,13 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
       width: auto;
     }
 
+    /* The four sections do not fit on one row: two rows of two */
     .hero-nav-dual-row {
-      flex-wrap: nowrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.4rem;
-      width: auto;
-      max-width: 100%;
+      width: 100%;
+      max-width: 320px;
     }
 
     .hero-nav-dual-row .social-button {
@@ -658,23 +655,5 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
     margin-left: 0.5rem;
     display: inline-flex;
     align-items: center;
-  }
-
-  /* Flagship case study: a brighter accent than the other sections, hovered or not */
-  .social-button.highlight.is-featured {
-    background: linear-gradient(
-      135deg,
-      rgb(94 106 210 / 22%) 0%,
-      rgb(130 87 229 / 12%) 50%,
-      rgb(78 168 222 / 20%) 100%
-    );
-    border-color: rgb(94 106 210 / 45%);
-    box-shadow: 0 0 20px rgb(94 106 210 / 18%);
-  }
-
-  .is-featured .btn-badge-live {
-    background: rgb(52 211 153 / 20%);
-    color: #34d399;
-    border-color: rgb(52 211 153 / 40%);
   }
 </style>
