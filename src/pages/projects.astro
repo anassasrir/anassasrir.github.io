@@ -1,12 +1,200 @@
 ---
-// Transitional route: the page body is still the original HTML until it is ported
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projectCategories, projects, type Project } from '../data/projects';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import body from '../legacy/projects.html?raw';
+
+const categories = projectCategories.map((category) => ({
+  ...category,
+  projects: (projects as readonly Project[]).filter(({ kind }) => kind === category.kind),
+}));
 ---
 
 <BaseLayout
   title="Projets Personnels & Dev — Anass Asrir"
   description="Frameworks d'automatisation QA, outils d'ingénierie et applications web conçues par Anass Asrir."
 >
-  <Fragment set:html={body} />
+  <main class="layout-wrapper">
+    <header class="page-title-section">
+      <div class="page-badge">● Réalisations & Open Source</div>
+      <h1 class="page-main-title">Projets Personnels & Dev</h1>
+      <p class="page-subtitle">
+        Frameworks de test automatisés, outils d'ingénierie logicielle et applications web
+        développées de bout en bout.
+      </p>
+    </header>
+
+    <nav class="category-filter-nav" aria-label="Filtrer les catégories">
+      <button class="filter-btn active" data-filter="all">
+        <span>Tous</span>
+        <span class="filter-count">{projects.length}</span>
+      </button>
+      {categories.map(({ kind, icon, filter, projects }) => (
+        <button class="filter-btn" data-filter={kind}>
+          <span>
+            {icon} {filter}
+          </span>
+          <span class="filter-count">{projects.length}</span>
+        </button>
+      ))}
+    </nav>
+
+    <div class="categories-container">
+      {categories.map(({ kind, icon, title, projects }) => (
+        <section class="category-group" data-category={kind} id={`section-${kind}`}>
+          <div class="category-header">
+            <span class="category-header-icon">{icon}</span>
+            <h2 class="category-title">{title}</h2>
+            <div class="category-divider" />
+          </div>
+
+          <div class="links-list">
+            {projects.map((project) => (
+              <ProjectCard project={project} wide={project.featured || projects.length === 1} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <Footer />
+  </main>
 </BaseLayout>
+
+<script>
+  // Category filter: shows every section, or only the chosen one
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const groups = document.querySelectorAll<HTMLElement>('.category-group');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((b) => b.classList.toggle('active', b === button));
+      groups.forEach((group) => {
+        group.classList.toggle('hidden', filter !== 'all' && filter !== group.dataset.category);
+      });
+    });
+  });
+</script>
+
+<style>
+  /* Category Filter Tabs (Linear Style) */
+  .category-filter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: rgb(255 255 255 / 2%);
+    padding: 0.35rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(12px);
+    position: sticky;
+
+    /* Stops below the fixed navigation bar */
+    top: calc(var(--site-header-h, 0px) + 0.75rem);
+    z-index: 40;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px rgb(0 0 0 / 40%);
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-full);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+    background: rgb(255 255 255 / 4%);
+  }
+
+  .filter-btn.active {
+    background: rgb(255 255 255 / 9%);
+    color: #fff;
+    box-shadow:
+      0 1px 3px rgb(0 0 0 / 40%),
+      inset 0 1px 0 rgb(255 255 255 / 10%);
+  }
+
+  .filter-count {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    padding: 0.1rem 0.45rem;
+    background: rgb(255 255 255 / 6%);
+    border-radius: var(--radius-full);
+    color: var(--text-muted);
+  }
+
+  .filter-btn.active .filter-count {
+    color: var(--text-secondary);
+    background: rgb(255 255 255 / 12%);
+  }
+
+  /* Category Sections */
+  .categories-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .category-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .category-group.hidden {
+    display: none;
+  }
+
+  /* Link Cards List (Linear & Linktree Hybrid) */
+  .links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (width <= 640px) {
+    .category-filter-nav {
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding: 0.25rem;
+      width: 100%;
+      scrollbar-width: none;
+    }
+
+    .category-filter-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  /* Wide screens: two cards per row; the case study and lone cards span the row (ProjectCard) */
+  @media (width >= 900px) {
+    .links-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

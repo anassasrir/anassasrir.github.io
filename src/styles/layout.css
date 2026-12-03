@@ -27,20 +27,4 @@ body:not(.home-page) > main.layout-wrapper {
   .layout-wrapper-about .bento-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
-  /* Projects: two cards per row, the flagship case study and lone cards across the row */
-  .category-group .links-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Badges stay on one line in the narrower cards */
-  .category-group .link-badge {
-    white-space: nowrap;
-  }
-
-  .category-group .links-list > a[href='/tms-case-study'],
-  .category-group .links-list > .link-card:only-child {
-    grid-column: 1 / -1;
-  }
 }
