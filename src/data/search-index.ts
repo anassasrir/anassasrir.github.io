@@ -319,7 +319,7 @@ const actions: SearchEntry[] = [
   },
   {
     id: 'action-download-cv-fr',
-    url: profile.cv.fr,
+    url: `/${profile.cv.fr}`,
     category: 'Contact & Actions',
     action: 'Télécharger ↵',
     ...{
@@ -345,7 +345,7 @@ const actions: SearchEntry[] = [
   },
   {
     id: 'action-download-cv-en',
-    url: profile.cv.en,
+    url: `/${profile.cv.en}`,
     category: 'Contact & Actions',
     action: 'Download ↵',
     ...{

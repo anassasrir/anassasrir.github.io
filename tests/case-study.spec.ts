@@ -36,7 +36,7 @@ test('every showcase plays its own video', async ({ page }) => {
     await expect(item).toHaveAttribute('id', `video-${twoDigits(index)}`);
     await expect(item.locator('source')).toHaveAttribute(
       'src',
-      `showcase_videos/${showcase.video}`,
+      `/showcase_videos/${showcase.video}`,
     );
     await expect(item.locator('.cs-showcase-heading')).toHaveText(showcase.title);
   }

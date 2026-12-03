@@ -85,7 +85,7 @@ export const cvVersions = [
     file: profile.cv.fr,
     badgeTitle: 'Télécharger le CV en Français',
     label: 'Version Française',
-    flag: { src: 'icons/flag-fr.svg', alt: 'Drapeau France' },
+    flag: { src: '/icons/flag-fr.svg', alt: 'Drapeau France' },
     toast: 'Téléchargement du CV en Français lancé !',
   },
   {
@@ -93,7 +93,7 @@ export const cvVersions = [
     file: profile.cv.en,
     badgeTitle: 'Download Resume in English',
     label: 'English Version',
-    flag: { src: 'icons/flag-gb.svg', alt: 'Drapeau Royaume-Uni' },
+    flag: { src: '/icons/flag-gb.svg', alt: 'Drapeau Royaume-Uni' },
     toast: 'English Resume download started!',
   },
 ] as const;

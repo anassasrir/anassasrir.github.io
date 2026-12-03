@@ -28,8 +28,8 @@ export const showcases = [
     },
     tools: {
       logos: [
-        { src: 'icons/playwright.svg', alt: 'Playwright' },
-        { src: 'icons/gitlab.svg', alt: 'GitLab' },
+        { src: '/icons/playwright.svg', alt: 'Playwright' },
+        { src: '/icons/gitlab.svg', alt: 'GitLab' },
       ],
       title: 'Playwright & GitLab',
       text: 'Agrège les événements envoyés par le **Custom Reporter Playwright** et les webhooks de fin de pipeline de **GitLab CI** dans un datastore de séries temporelles.',
@@ -51,8 +51,8 @@ export const showcases = [
     },
     tools: {
       logos: [
-        { src: 'icons/playwright.svg', alt: 'Playwright' },
-        { src: 'icons/gitlab.svg', alt: 'GitLab' },
+        { src: '/icons/playwright.svg', alt: 'Playwright' },
+        { src: '/icons/gitlab.svg', alt: 'GitLab' },
       ],
       title: 'Playwright & Artefacts CI',
       text: 'Connecté directement aux **artefacts de build GitLab CI** et aux traces Playwright, avec anonymisation dynamique des données à la volée.',
@@ -73,7 +73,7 @@ export const showcases = [
         "Surveillance de la stabilité au fil des exécutions successives : détection précoce des tests instables (flaky) qui oscillent entre pass et fail d'un run à l'autre sans modification de code.",
     },
     tools: {
-      logos: [{ src: 'icons/gitlab.svg', alt: 'GitLab' }],
+      logos: [{ src: '/icons/gitlab.svg', alt: 'GitLab' }],
       title: 'GitLab CI Pipelines API',
       text: 'Synchronisé en continu avec les métadonnées de pipelines de **GitLab CI** via API REST et événements webhooks sécurisés.',
     },
@@ -93,7 +93,7 @@ export const showcases = [
         "Matrice différentielle de durée : met en évidence les scénarios dont le temps d'exécution a augmenté significativement (+15s) suite à l'introduction d'un nouveau composant ou d'une requête non optimisée.",
     },
     tools: {
-      logos: [{ src: 'icons/playwright.svg', alt: 'Playwright' }],
+      logos: [{ src: '/icons/playwright.svg', alt: 'Playwright' }],
       title: 'Moteur Différentiel TMS',
       text: 'Moteur de calcul interne au TMS réalisant la jointure par empreinte unique de scénario (`ScenarioSignature`) en mémoire O(N).',
     },
@@ -114,8 +114,8 @@ export const showcases = [
     },
     tools: {
       logos: [
-        { src: 'icons/cucumber.svg', alt: 'Cucumber' },
-        { src: 'icons/playwright.svg', alt: 'Playwright' },
+        { src: '/icons/cucumber.svg', alt: 'Cucumber' },
+        { src: '/icons/playwright.svg', alt: 'Playwright' },
       ],
       title: 'Gherkin & Playwright-BDD',
       text: "Parser AST Gherkin natif interconnecté avec le référentiel de code Git et corrélé aux résultats d'exécution Playwright.",
@@ -137,8 +137,8 @@ export const showcases = [
     },
     tools: {
       logos: [
-        { src: 'icons/sonarqube.svg', alt: 'SonarQube' },
-        { src: 'icons/vitest.svg', alt: 'Vitest' },
+        { src: '/icons/sonarqube.svg', alt: 'SonarQube' },
+        { src: '/icons/vitest.svg', alt: 'Vitest' },
       ],
       title: 'SonarQube & LCOV',
       text: "Connecteur d'ingestion des rapports **LCOV / Cobertura** et synchronisation avec les Quality Gates **SonarQube**.",
@@ -160,8 +160,8 @@ export const showcases = [
     },
     tools: {
       logos: [
-        { src: 'icons/gitlab.svg', alt: 'GitLab' },
-        { src: 'icons/jira.svg', alt: 'Jira' },
+        { src: '/icons/gitlab.svg', alt: 'GitLab' },
+        { src: '/icons/jira.svg', alt: 'Jira' },
       ],
       title: 'GitLab & Jira API',
       text: "Croisement automatisé des webhooks de déploiement **GitLab CI** et des tickets d'anomalies de l'API REST **Jira**.",
@@ -183,8 +183,8 @@ export const showcases = [
     },
     tools: {
       logos: [
-        { src: 'icons/playwright.svg', alt: 'Playwright' },
-        { src: 'icons/jira.svg', alt: 'Jira' },
+        { src: '/icons/playwright.svg', alt: 'Playwright' },
+        { src: '/icons/jira.svg', alt: 'Jira' },
       ],
       title: 'Flux Événements TMS',
       text: "Générateur d'entités temps réel branché sur le flux des derniers runs Playwright et les anomalies extraites de Jira.",
@@ -212,15 +212,15 @@ export const heroBadges = [
 
 /** Tools and practices listed under the author */
 export const stack = [
-  { label: 'Playwright-BDD', icon: { src: 'icons/playwright.svg', alt: 'Playwright' } },
-  { label: 'Gherkin (#fr)', icon: { src: 'icons/cucumber.svg', alt: 'Cucumber Gherkin' } },
-  { label: 'GitLab CI/CD', icon: { src: 'icons/gitlab.svg', alt: 'GitLab CI/CD' } },
-  { label: 'Jira API', icon: { src: 'icons/jira.svg', alt: 'Jira Software' } },
-  { label: 'SonarQube', icon: { src: 'icons/sonarqube.svg', alt: 'SonarQube' } },
-  { label: 'TypeScript', icon: { src: 'icons/typescript.svg', alt: 'TypeScript' } },
-  { label: 'Vue 3 / Tailwind 4', icon: { src: 'icons/vuejs.svg', alt: 'Vue.js' } },
-  { label: 'Cloudflare Zero Trust', icon: { src: 'icons/cloudflare.svg', alt: 'Cloudflare' } },
-  { label: 'Infisical', icon: { src: 'icons/infisical.svg', alt: 'Infisical' } },
+  { label: 'Playwright-BDD', icon: { src: '/icons/playwright.svg', alt: 'Playwright' } },
+  { label: 'Gherkin (#fr)', icon: { src: '/icons/cucumber.svg', alt: 'Cucumber Gherkin' } },
+  { label: 'GitLab CI/CD', icon: { src: '/icons/gitlab.svg', alt: 'GitLab CI/CD' } },
+  { label: 'Jira API', icon: { src: '/icons/jira.svg', alt: 'Jira Software' } },
+  { label: 'SonarQube', icon: { src: '/icons/sonarqube.svg', alt: 'SonarQube' } },
+  { label: 'TypeScript', icon: { src: '/icons/typescript.svg', alt: 'TypeScript' } },
+  { label: 'Vue 3 / Tailwind 4', icon: { src: '/icons/vuejs.svg', alt: 'Vue.js' } },
+  { label: 'Cloudflare Zero Trust', icon: { src: '/icons/cloudflare.svg', alt: 'Cloudflare' } },
+  { label: 'Infisical', icon: { src: '/icons/infisical.svg', alt: 'Infisical' } },
   { label: 'Multi-Project Design' },
   { label: 'DORA Metrics' },
 ] as const satisfies readonly { label: string; icon?: Logo }[];
@@ -321,7 +321,7 @@ export const keyFigures = [
 /** How each tool feeds the cockpit */
 export const integrations = [
   {
-    icon: { src: 'icons/playwright.svg', alt: 'Playwright' },
+    icon: { src: '/icons/playwright.svg', alt: 'Playwright' },
     title: 'Playwright & BDD',
     kind: "Framework d'Automatisation E2E",
     badge: 'Custom Reporter',
@@ -332,7 +332,7 @@ export const integrations = [
       "Visualisation instantanée de l'étape métier défaillante, replay vidéo in-browser et arborescence du Plan de Test toujours synchronisée avec Git.",
   },
   {
-    icon: { src: 'icons/gitlab.svg', alt: 'GitLab CI' },
+    icon: { src: '/icons/gitlab.svg', alt: 'GitLab CI' },
     title: 'GitLab CI/CD',
     kind: 'Orchestrateur de Pipeline & Runners',
     badge: 'Pipeline Webhook',
@@ -343,7 +343,7 @@ export const integrations = [
       "Corrélation immédiate entre un échec de test et le commit exact qui l'a introduit, sans nécessiter d'ouvrir la console GitLab.",
   },
   {
-    icon: { src: 'icons/jira.svg', alt: 'Jira' },
+    icon: { src: '/icons/jira.svg', alt: 'Jira' },
     title: 'Jira Software',
     kind: 'Gestion de Projet & Bug Tracking',
     badge: 'REST API & Tags',
@@ -355,7 +355,7 @@ export const integrations = [
       "Calcul automatique de la couverture fonctionnelle par Epic (graphique donut), suivi du MTTR (chute spectaculaire de 59 jours à 9,5 jours) et du taux d'échappement des anomalies (Bug Escape Rate réduit de 69% à 8%).",
   },
   {
-    icon: { src: 'icons/sonarqube.svg', alt: 'SonarQube' },
+    icon: { src: '/icons/sonarqube.svg', alt: 'SonarQube' },
     title: 'SonarQube & Audits Prod',
     kind: 'Qualité de Code & Conformité',
     badge: 'Sonar API & LCOV',

@@ -31,7 +31,7 @@ test('the CV menu opens on click and closes with Escape or a click outside', asy
   await expect(menu).toHaveClass(/is-open/);
   await expect(button).toHaveAttribute('aria-expanded', 'true');
   for (const cv of cvVersions) {
-    await expect(menu.locator(`a[download="${cv.file}"]`)).toHaveAttribute('href', cv.file);
+    await expect(menu.locator(`a[download="${cv.file}"]`)).toHaveAttribute('href', `/${cv.file}`);
   }
 
   await page.keyboard.press('Escape');
