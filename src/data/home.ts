@@ -1,4 +1,3 @@
-import { showcases } from './case-study';
 import { profile } from './profile';
 
 /** Home page hub: the pitch under the name, then the rows of links */
@@ -16,8 +15,6 @@ export interface HubLink {
   /** Drawn as a line instead of filled */
   outline?: boolean;
   badge?: string;
-  /** Stronger accent for the flagship case study */
-  featured?: boolean;
 }
 
 export const socialLinks = [
@@ -55,19 +52,16 @@ export const sectionLinks = [
     title: 'Espace Formations et cours vidéo',
     icon: 'M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-9 11V9l5 3-5 3z',
   },
+  {
+    href: '/blog',
+    label: 'Blog',
+    title: "Blog : retours d'expérience en ingénierie qualité",
+    icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+  },
 ] as const satisfies readonly HubLink[];
 
 /** One row each */
 export const showcaseLinks = [
-  {
-    href: '/tms-case-study',
-    label: 'Plateforme TMS & Cockpit Qualité',
-    title: "Case Study : Conception d'une plateforme TMS & Cockpit d'ingénierie qualité E2E",
-    icon: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z',
-    outline: true,
-    badge: `● ${showcases.length} Vidéos`,
-    featured: true,
-  },
   {
     href: '/catch-my-stack',
     label: 'Catch My Stack',
