@@ -137,7 +137,8 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] `tests/navigation.spec.ts` : page active sur les 6 pages, liens vers chaque page, barre visible au défilement, QR depuis une sous-page
 - [x] Retours d'Anass sur la PR : **logo réel** (`public/logo.png`, monogramme du favicon détouré en blanc) ; **accueil en hub de liens** sans les liens dans la barre (pas de doublon avec ses boutons) ; **barre immobile entre les pages** : place de la barre de défilement réservée (`scrollbar-gutter: stable`, la largeur variait entre pages courtes et longues) et transition entre pages (`@view-transition`, la barre reste en place pendant le changement de contenu ; désactivée si l'utilisateur réduit les animations)
 - [x] Géométrie de la barre mesurée identique sur les 6 pages (logo, liens, recherche au pixel près)
-- [x] Captures régénérées et relues (12) ; 78 tests verts, stables sur 3 passages
+- [x] Captures régénérées et relues (12) ; 80 tests verts, stables sur 3 passages
+- [x] Raccourci de recherche adapté au système : « Ctrl K » sous Windows et Linux, « ⌘K » sur Mac (le ⌘ manquait à la police mono et paraissait étiré sous Windows) ; icône seule sur mobile
 
 ### 3c et suivants : une page par PR
 
