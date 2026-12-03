@@ -112,6 +112,9 @@ const isHome = current === '/';
   html {
     /* The header is fixed: anchors stop below it */
     scroll-padding-top: calc(var(--site-header-h) + 1rem);
+
+    /* Same width with or without a scrollbar, so the bar does not shift between pages */
+    scrollbar-gutter: stable;
   }
 
   /* Without links (home page) the bar is a single row at every width */
@@ -122,6 +125,17 @@ const isHome = current === '/';
   /* Each page keeps its own spacing and starts below the bar */
   body > main.layout-wrapper {
     margin-top: var(--site-header-h);
+  }
+
+  /* Page changes: the bar stays in place while the content fades (browsers that support it) */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  .site-header {
+    view-transition-name: site-header;
   }
 </style>
 
