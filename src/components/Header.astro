@@ -1,5 +1,6 @@
 ---
-// Global navigation, fixed at the top of every page. Search and QR buttons are wired by shared.js.
+// Global navigation, fixed at the top of every page. Its search and QR buttons open the palette
+// (CommandPalette.astro) and the QR window (QrModal.astro).
 // The home page is the link hub (Linktree style): it keeps the logo and actions, without the links.
 const links = [
   { href: '/about', label: 'Parcours' },
@@ -49,6 +50,7 @@ const isIn = (href: string) => current === href || current.startsWith(`${href}/`
         type="button"
         class="site-action site-action-icon"
         id="openQrBtn"
+        data-open-qr
         title="QR Code du portfolio"
         aria-label="QR Code du portfolio"
       >

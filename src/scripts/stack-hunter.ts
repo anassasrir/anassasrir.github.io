@@ -1,4 +1,5 @@
 import { stacks, type Stack } from '../data/stacks';
+import { showToast } from './site/toast';
 
 interface Item {
   data: Stack;
@@ -214,9 +215,7 @@ export function initStackHunter() {
     playPopSound();
 
     if (items.every((i) => i.isCaptured)) {
-      window.showToast?.(
-        "🏆 Impressionnant ! Vous avez exploré toutes les stacks techniques d'Anass !",
-      );
+      showToast("🏆 Impressionnant ! Vous avez exploré toutes les stacks techniques d'Anass !");
     }
   }
 
@@ -231,7 +230,7 @@ export function initStackHunter() {
       Object.assign(item, randomVelocity());
       place(item);
     });
-    window.showToast?.('Arène réinitialisée. Prêt pour la chasse aux stacks !');
+    showToast('Arène réinitialisée. Prêt pour la chasse aux stacks !');
   });
 
   // Animation loop: logos bounce off the edges; a hovered or captured logo stays still

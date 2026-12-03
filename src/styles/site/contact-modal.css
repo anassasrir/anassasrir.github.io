@@ -302,3 +302,17 @@
   margin: 0 0 1rem;
   max-width: 380px;
 }
+
+/* Parts shown one at a time by the script (hidden attribute) */
+.contact-form[hidden],
+.contact-form-alert[hidden],
+.contact-success-state[hidden],
+.btn-spinner[hidden] {
+  display: none;
+}
+
+.contact-form-alert-link {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+}

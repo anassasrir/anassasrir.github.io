@@ -16,6 +16,7 @@ import '../styles/layout.css';
 import CommandPalette from '../components/CommandPalette.astro';
 import ContactModal from '../components/ContactModal.astro';
 import Header from '../components/Header.astro';
+import QrModal from '../components/QrModal.astro';
 import Toast from '../components/Toast.astro';
 
 interface Props {
@@ -79,9 +80,13 @@ const imageUrl = image && new URL(image, Astro.site).href;
 
     <CommandPalette />
     <Toast />
+    <QrModal />
 
-    <!-- Data generated from src/data, then the shared behaviour (palette, modals, toast...) -->
-    <script is:inline src="/portfolio-data.js"></script>
-    <script is:inline src="/shared.js"></script>
+    <script>
+      import { profile } from '../data/profile';
+      import { updateDynamicFigures } from '../scripts/site/years';
+
+      updateDynamicFigures(profile.careerStartDate);
+    </script>
   </body>
 </html>

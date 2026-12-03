@@ -171,3 +171,27 @@
   align-items: center;
   gap: 0.25rem;
 }
+
+/* No result: the query and a few searches to try */
+.cmd-empty {
+  padding: 2.25rem 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.cmd-empty-query {
+  color: var(--text-primary);
+}
+
+.cmd-empty-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.cmd-empty-suggestion {
+  cursor: pointer;
+}

@@ -4,7 +4,7 @@ import { playlist, playlistTotal } from '../src/data/formations';
 import { searchIndex } from '../src/data/search-index';
 import { stacks } from '../src/data/stacks';
 
-// The legacy pages read their data from /portfolio-data.js, generated from src/data
+// The palette searches the index built from src/data
 
 test.describe('command palette', () => {
   test.beforeEach(async ({ page }) => {

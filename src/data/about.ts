@@ -1,7 +1,7 @@
 /** Content of the About page (/about) besides the jobs, which are in experiences.ts */
 
 export interface KeyFigure {
-  /** Shown value; `years` shows the years of experience, kept current by shared.js */
+  /** Shown value; `years` shows the years of experience, kept current by BaseLayout */
   value: string;
   label: string;
   description: string;

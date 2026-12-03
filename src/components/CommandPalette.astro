@@ -1,5 +1,5 @@
 ---
-// ⌘K palette. Results are rendered by shared.js from the search index when it opens.
+// ⌘K palette: full-text search of the site, results rendered from the search index
 ---
 
 <div
@@ -40,3 +40,10 @@
     </div>
   </div>
 </div>
+
+<script>
+  import { searchIndex } from '../data/search-index';
+  import { initCommandPalette } from '../scripts/site/command-palette';
+
+  initCommandPalette(searchIndex);
+</script>

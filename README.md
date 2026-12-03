@@ -7,7 +7,7 @@ Personal portfolio of Anass Asrir: Senior SDET / QA Architect. Live at https://a
 ## Stack
 
 - [Astro](https://astro.build) 7, static output (`build.format: 'file'`, so `/about` → `about.html`)
-- Global stylesheet ([public/style.css](public/style.css)) and script ([public/shared.js](public/shared.js)), plus the scoped styles and typed scripts of each page and component
+- Shared styles in [src/styles/site/](src/styles/site/) (tokens, base, dialogs) and typed scripts in [src/scripts/site/](src/scripts/site/) (search palette, contact form, QR window, toast), plus the scoped styles and scripts of each page and component
 - Contact form via [Web3Forms](https://web3forms.com)
 - Tests: Playwright (smoke, redirects, visual regression); quality: Prettier, ESLint, Stylelint, lefthook
 - Deployed to GitHub Pages by [.github/workflows/deploy.yml](.github/workflows/deploy.yml) on push to `main`: only the built `dist/` is published
@@ -62,8 +62,9 @@ Add `src/content/blog/<url-slug>.mdx` with its front matter (title of 70 charact
 | `src/content/blog/`    | Blog articles, one MDX file each; the file name is the URL (`/blog/<file name>`) and the front matter is checked by `src/content.config.ts`      |
 | `src/data/`            | Content: profile, jobs, projects, courses, tool logos...                                                                                         |
 | `src/lib/`             | Build-time helpers (blog: published articles, reading time, dates)                                                                               |
-| `src/scripts/`         | Typed page scripts (timeline, courses, game, CV menu, reading progress)                                                                          |
-| `public/`              | Static files served as-is: CSS, `shared.js`, icons, videos, CVs, QR image, favicon, portrait                                                     |
+| `src/scripts/`         | Typed scripts: `site/` for every page (search, contact form, QR window, toast, years), the rest for one page (timeline, courses, game, CV menu)  |
+| `src/styles/`          | `site.css` (tokens, base and dialogs, linked before the other styles), blog article styles, page widths                                          |
+| `public/`              | Static files served as-is: icons, videos, CVs, QR image, favicon, portrait                                                                       |
 | `astro.config.mjs`     | Site URL, output format, MDX and code highlighting, redirects of old URLs (`/parcours`, `/projets`, `/tms`, `/case-study`, `/tms-case-study`)    |
 | `tests/`               | Playwright specs and visual baselines                                                                                                            |
 | `data/activity/`       | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed                                         |
