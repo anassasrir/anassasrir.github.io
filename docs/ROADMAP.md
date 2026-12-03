@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 1b terminée (PR #4) ; intitulé unique tranché.
+**Dernière mise à jour :** 2026-12-03, lot 2b terminé (PR #5).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 2b : appliquer l'intitulé unique** sur `main` **après le merge de la PR #4**, puis **Phase 2 : modèle de contenu**.
+**Phase 2 : modèle de contenu**, à démarrer sur `main` **après le merge de la PR #5**.
 
 ---
 
@@ -47,13 +47,14 @@
 - [x] Données d'activité GitLab Anatec (`data/activity/anatec.json`)
 - [x] **Merge de la PR #1** et vérification du déploiement (logos et QR servis en production)
 
-## Lot 2b : appliquer l'intitulé unique (petite PR, avant la Phase 2)
+## Lot 2b : appliquer l'intitulé unique ✅ (PR #5)
 
-- [ ] Accueil : onglet, meta description et accroche (`.hero-profession`)
-- [ ] Meta descriptions de `about` et `catch-my-stack`
-- [ ] `shared.js` : entrées de l'index de recherche et sous-titre de la fenêtre QR
-- [ ] Régénérer les captures visuelles concernées (changement voulu) et les relire
-- [ ] Optionnel, à confirmer par Anass : supports perso de `tools/qr` (carte digitale, signature mail, pass wallet), à re-rendre en PNG
+- [x] Accueil : onglet, meta description et accroche (`.hero-profession`)
+- [x] Meta descriptions de `about` et `catch-my-stack`
+- [x] `shared.js` : entrées de l'index de recherche et sous-titre de la fenêtre QR
+- [x] Régénérer les captures visuelles concernées (changement voulu) et les relire
+- [x] Faille du filet corrigée : la tolérance de 1 % laissait passer ce changement de texte (~1 000 px) ; tolérance passée à 0 pixel + 1 relance automatique pour le bruit de rendu rare des pages très hautes (vérifié : un vrai changement échoue deux fois)
+- [ ] **En attente de réponse d'Anass** (optionnel) : supports perso de `tools/qr` (carte digitale, signature mail, pass wallet), à re-rendre en PNG
 
 ## Lot 2 : baselines visuelles (filet de sécurité) ✅ (PR #2)
 
@@ -159,3 +160,4 @@ Les fichiers hérités (`src/legacy/`, `public/shared.js`, `public/*.css`) et `t
 | 2026-12-03 | Lot 2 : baselines visuelles               | #2  | 12 smoke + 12 visuels ; `pnpm test` / `pnpm test:update`                                                                            |
 | 2026-12-03 | Phase 1a : Astro + déploiement de `dist/` | #3  | Node 26 sur le poste ; pages identiques octet pour octet ; 32 tests verts sans régénérer les captures                               |
 | 2026-12-03 | Phase 1b : outillage qualité              | #4  | Prettier, ESLint, Stylelint, lefthook ; CI lint + format + check + build sur chaque PR ; fichiers hérités exclus jusqu'à la Phase 3 |
+| 2026-12-03 | Lot 2b : intitulé unique                  | #5  | « Head of QA & SDET Architect » partout ; tests visuels durcis (0 pixel + 1 relance)                                                |
