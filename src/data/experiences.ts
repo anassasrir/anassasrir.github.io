@@ -15,8 +15,11 @@ export interface Experience {
   bullets: Localized<readonly string[]>;
   /** Link to the case study of this job (French address, localized when rendered) */
   caseStudy?: { url: string; label: Localized };
-  /** ⌘K palette; the searched text is built from the French bullets */
-  search: Omit<SearchText, 'content'>;
+  /** ⌘K palette; the searched text is built from the bullets */
+  search: Omit<SearchText, 'content' | 'title' | 'subtitle'> & {
+    title: Localized;
+    subtitle: Localized;
+  };
 }
 
 /** "07/2023" from "2023-07" */
@@ -54,8 +57,14 @@ export const experiences = [
       label: { fr: "Lire l'article : 8 démos en vidéo →", en: 'Read the article: 8 video demos →' },
     },
     search: {
-      title: 'Anatec / WeSave — Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
-      subtitle: 'Unique référent QA rattaché CTO, 4 squads, Playwright-BDD, DORA (Depuis 01/2026)',
+      title: {
+        fr: 'Anatec / WeSave — Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
+        en: 'Anatec / WeSave — Head of QA / Lead SDET Architect (Reporting to the CTO — 4 Squads)',
+      },
+      subtitle: {
+        fr: 'Unique référent QA rattaché CTO, 4 squads, Playwright-BDD, DORA (Depuis 01/2026)',
+        en: 'Sole QA lead reporting to the CTO, 4 squads, Playwright-BDD, DORA (Since 01/2026)',
+      },
       icon: '🚀',
       keywords: [
         'anatec',
@@ -154,8 +163,14 @@ export const experiences = [
       ],
     },
     search: {
-      title: 'kodehyve — QA Manager / SDET Architect (Rattaché CTO)',
-      subtitle: 'Shift-Left, Cypress TypeScript, GitHub Actions & Postgres (07/2023 – 01/2026)',
+      title: {
+        fr: 'kodehyve — QA Manager / SDET Architect (Rattaché CTO)',
+        en: 'kodehyve — QA Manager / SDET Architect (Reporting to the CTO)',
+      },
+      subtitle: {
+        fr: 'Shift-Left, Cypress TypeScript, GitHub Actions & Postgres (07/2023 – 01/2026)',
+        en: 'Shift-Left, Cypress TypeScript, GitHub Actions & Postgres (07/2023 – 01/2026)',
+      },
       icon: '🏢',
       keywords: [
         'kodehyve',
@@ -232,8 +247,14 @@ export const experiences = [
       ],
     },
     search: {
-      title: 'Raja — QA Lead (CI/CD Industrialization)',
-      subtitle: 'E-commerce critique, Azure DevOps, Cypress & Percy (05/2021 – 07/2023)',
+      title: {
+        fr: 'Raja — QA Lead (CI/CD Industrialization)',
+        en: 'Raja — QA Lead (CI/CD Industrialization)',
+      },
+      subtitle: {
+        fr: 'E-commerce critique, Azure DevOps, Cypress & Percy (05/2021 – 07/2023)',
+        en: 'Critical e-commerce, Azure DevOps, Cypress & Percy (05/2021 – 07/2023)',
+      },
       icon: '📦',
       keywords: [
         'raja',
@@ -299,8 +320,14 @@ export const experiences = [
       ],
     },
     search: {
-      title: 'Enablon — QA Engineer (Strategy & Frameworks)',
-      subtitle: 'Harmonisation multi-squads, Power BI, Q-KPIs & Selenium C# (04/2018 – 05/2021)',
+      title: {
+        fr: 'Enablon — QA Engineer (Strategy & Frameworks)',
+        en: 'Enablon — QA Engineer (Strategy & Frameworks)',
+      },
+      subtitle: {
+        fr: 'Harmonisation multi-squads, Power BI, Q-KPIs & Selenium C# (04/2018 – 05/2021)',
+        en: 'Multi-squad harmonization, Power BI, Q-KPIs & Selenium C# (04/2018 – 05/2021)',
+      },
       icon: '📊',
       keywords: [
         'enablon',
@@ -363,8 +390,11 @@ export const experiences = [
       ],
     },
     search: {
-      title: 'Capgemini — Test Analyst',
-      subtitle: 'Migration open-source, Selenium WebDriver, BDD Java & Jenkins (08/2016 – 03/2018)',
+      title: { fr: 'Capgemini — Test Analyst', en: 'Capgemini — Test Analyst' },
+      subtitle: {
+        fr: 'Migration open-source, Selenium WebDriver, BDD Java & Jenkins (08/2016 – 03/2018)',
+        en: 'Open-source migration, Selenium WebDriver, Java BDD & Jenkins (08/2016 – 03/2018)',
+      },
       icon: '🏢',
       keywords: [
         'capgemini',

@@ -1,3 +1,5 @@
+import type { Localized } from '../i18n';
+
 /** Text of an item as the ⌘K palette shows and searches it */
 export interface SearchText {
   title: string;
@@ -19,4 +21,22 @@ export interface SearchEntry extends SearchText {
   category: string;
   /** Hint shown on the selected result */
   action: string;
+}
+
+/** Search text written in both languages; the keywords serve both */
+export interface LocalizedSearchText {
+  title: Localized;
+  subtitle: Localized;
+  icon: string;
+  content: Localized;
+  keywords: readonly string[];
+}
+
+/** An entry of the search index before it is rendered in one language */
+export interface LocalizedSearchEntry extends LocalizedSearchText {
+  id: string;
+  /** French address of a page of the site (localized when rendered), a link, a file or an action */
+  url: string;
+  category: Localized;
+  action: Localized;
 }

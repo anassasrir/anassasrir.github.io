@@ -4,9 +4,6 @@ import { openContactForm } from './contact-form';
 import { openQrModal } from './qr-modal';
 import { searchEntries, type SearchResult } from './search';
 
-/** Offered when nothing matches */
-const SUGGESTIONS = ['critiques', 'youtube', 'capgemini', 'cypress', 'experience'];
-
 const element = <K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className: string,
@@ -74,10 +71,12 @@ export function initCommandPalette(index: readonly SearchEntry[]) {
   };
 
   const renderEmpty = (query: string) => {
-    const empty = element('div', 'cmd-empty', pageMessages().palette.noResult);
+    const { noResult, suggestions: words } = pageMessages().palette;
+    const empty = element('div', 'cmd-empty', noResult);
     empty.append(element('strong', 'cmd-empty-query', `"${query}"`), '.');
     const suggestions = element('div', 'cmd-empty-suggestions');
-    for (const word of SUGGESTIONS) {
+    // Offered when nothing matches
+    for (const word of words) {
       const button = element('button', 'cmd-kbd-badge cmd-empty-suggestion', word);
       button.type = 'button';
       button.addEventListener('click', () => {

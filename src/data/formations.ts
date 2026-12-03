@@ -1,5 +1,5 @@
 import type { Localized } from '../i18n';
-import type { SearchText } from './types';
+import type { LocalizedSearchText } from './types';
 
 export interface Video {
   /** YouTube video id */
@@ -245,12 +245,23 @@ export const playlist = [
 
 export const formationsSearch = {
   playlist: {
-    title: 'Playlist YouTube — Formation SDET & BDD',
-    subtitle: 'Série complète de vidéos gratuites : Cucumber, Gherkin & Selenium',
+    title: {
+      fr: 'Playlist YouTube — Formation SDET & BDD',
+      en: 'YouTube playlist — SDET & BDD course',
+    },
+    subtitle: {
+      fr: 'Série complète de vidéos gratuites : Cucumber, Gherkin & Selenium',
+      en: 'A complete series of free videos (in French): Cucumber, Gherkin & Selenium',
+    },
     icon: '▶️',
-    content:
-      "Cours vidéo complet et gratuit pas-à-pas pour maîtriser l'architecture de tests automatisés basée sur le comportement (BDD) avec Cucumber, Gherkin et Selenium. Mentoring, formation publique gratuite, playlist YouTube.",
+    content: {
+      fr: "Cours vidéo complet et gratuit pas-à-pas pour maîtriser l'architecture de tests automatisés basée sur le comportement (BDD) avec Cucumber, Gherkin et Selenium. Mentoring, formation publique gratuite, playlist YouTube.",
+      en: 'A complete, free, step-by-step video course to master behavior-driven (BDD) test automation architecture with Cucumber, Gherkin and Selenium. Mentoring, free public course, YouTube playlist.',
+    },
     keywords: [
+      'course',
+      'tutorial',
+      'learn',
       'youtube',
       'chaine youtube',
       'video youtube',
@@ -279,12 +290,22 @@ export const formationsSearch = {
     ],
   },
   modules: {
-    title: 'Programme Détaillé du Cours BDD & Selenium',
-    subtitle: '5 modules pas-à-pas : Philosophie, Gherkin, POM, Glue Code & Reporting',
+    title: {
+      fr: 'Programme Détaillé du Cours BDD & Selenium',
+      en: 'Detailed BDD & Selenium course syllabus',
+    },
+    subtitle: {
+      fr: '5 modules pas-à-pas : Philosophie, Gherkin, POM, Glue Code & Reporting',
+      en: '5 step-by-step modules: Philosophy, Gherkin, POM, Glue Code & Reporting',
+    },
     icon: '📚',
-    content:
-      "Module 01 : Principes du Behavior-Driven Development (BDD), rituel des 3 Amigos. Module 02 : Syntaxe Gherkin & Rédaction de Scénarios Given When Then, Scenario Outline, Examples. Module 03 : Architecture Page Object Model (POM), découplage strict. Module 04 : Step Definitions & Liaisons Selenium, Explicit Waits, synchronisation dynamique. Module 05 : Rapports d'Exécution & Bonnes Pratiques, Cucumber HTML Reports, captures d'écrans.",
+    content: {
+      fr: "Module 01 : Principes du Behavior-Driven Development (BDD), rituel des 3 Amigos. Module 02 : Syntaxe Gherkin & Rédaction de Scénarios Given When Then, Scenario Outline, Examples. Module 03 : Architecture Page Object Model (POM), découplage strict. Module 04 : Step Definitions & Liaisons Selenium, Explicit Waits, synchronisation dynamique. Module 05 : Rapports d'Exécution & Bonnes Pratiques, Cucumber HTML Reports, captures d'écrans.",
+      en: 'Module 01: Behavior-Driven Development (BDD) principles, the 3 Amigos ritual. Module 02: Gherkin syntax & writing Given When Then scenarios, Scenario Outline, Examples. Module 03: Page Object Model (POM) architecture, strict decoupling. Module 04: Step Definitions & Selenium bindings, Explicit Waits, dynamic synchronization. Module 05: Run reports & best practices, Cucumber HTML Reports, screenshots.',
+    },
     keywords: [
+      'program',
+      'curriculum',
       'programme',
       'syllabus',
       'modules',
@@ -304,7 +325,7 @@ export const formationsSearch = {
       'cucumber html reports',
     ],
   },
-} as const satisfies Record<string, SearchText>;
+} as const satisfies Record<string, LocalizedSearchText>;
 
 /**
  * Total length of the playlist, rounded down to the minute:

@@ -17,6 +17,7 @@ const fr = {
   },
   palette: {
     noResult: 'Aucun résultat pour ',
+    suggestions: ['critiques', 'youtube', 'capgemini', 'cypress', 'experience'],
   },
   qr: {
     copied: 'Lien du portfolio copié dans le presse-papier !',
@@ -55,6 +56,7 @@ const en: Messages = {
   },
   palette: {
     noResult: 'No results for ',
+    suggestions: ['flaky', 'youtube', 'capgemini', 'cypress', 'dora'],
   },
   qr: {
     copied: 'Portfolio link copied to the clipboard!',
