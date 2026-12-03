@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { cvVersions, pitch, sectionLinks, showcaseLinks, socialLinks } from '../src/data/home';
+import { cvVersions, pitch, sectionLinks, socialLinks } from '../src/data/home';
 import { profile } from '../src/data/profile';
 
 test.beforeEach(async ({ page }) => {
@@ -14,7 +14,7 @@ test('name, title and pitch come from the data', async ({ page }) => {
 
 test('every hub link leads to its page', async ({ page }) => {
   const bar = page.locator('.hero-actions-bar');
-  for (const link of [...socialLinks, ...sectionLinks, ...showcaseLinks]) {
+  for (const link of [...socialLinks, ...sectionLinks]) {
     const button = bar.locator(`a[href="${link.href}"]`);
     await expect(button).toHaveText(new RegExp(`^${link.label}`));
     await expect(button).toHaveAttribute('title', link.title);
@@ -22,6 +22,8 @@ test('every hub link leads to its page', async ({ page }) => {
   await expect(bar.locator('a[target="_blank"]')).toHaveCount(socialLinks.length);
   // The blog is a section like the others: no article is pushed on the home page
   await expect(bar.locator('a[href^="/blog/"]')).toHaveCount(0);
+  // The game stays online but is only found through the search
+  await expect(page.locator('a[href="/catch-my-stack"]')).toHaveCount(0);
 });
 
 test('the CV menu opens on click and closes with Escape or a click outside', async ({ page }) => {

@@ -1,6 +1,6 @@
 ---
 import Footer from '../components/Footer.astro';
-import { cvVersions, pitch, sectionLinks, showcaseLinks, socialLinks } from '../data/home';
+import { cvVersions, pitch, sectionLinks, socialLinks } from '../data/home';
 import { profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -63,18 +63,6 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
               </a>
             ))}
           </div>
-
-          {showcaseLinks.map((link) => (
-            <div class="hero-btn-row">
-              <a href={link.href} class="social-button highlight" title={link.title}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d={link.icon} />
-                </svg>
-                <span>{link.label}</span>
-                <span class="btn-badge-live">{link.badge}</span>
-              </a>
-            </div>
-          ))}
 
           <div class="hero-btn-row hero-actions-dual-row">
             <div class="cv-dropdown-wrapper" id="cvDropdownWrapper">
@@ -640,20 +628,5 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
       justify-content: center;
       text-align: center;
     }
-  }
-
-  .btn-badge-live {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: #34d399;
-    background: rgb(52 211 153 / 12%);
-    border: 1px solid rgb(52 211 153 / 25%);
-    padding: 0.15rem 0.45rem;
-    border-radius: 999px;
-    letter-spacing: 0.03em;
-    margin-left: 0.5rem;
-    display: inline-flex;
-    align-items: center;
   }
 </style>
