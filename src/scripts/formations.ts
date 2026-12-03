@@ -61,7 +61,6 @@ export function initFormationsPage() {
     navTrail.hidden = true;
     player.removeAttribute('src'); // stops the video
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.pushState(null, '', window.location.pathname);
   }
 
   function showCourse(index = 0, autoPlay = false) {
@@ -72,12 +71,24 @@ export function initFormationsPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // Opening the course or going back to the catalogue adds a history entry,
+  // so the browser Back button moves between the two views
+  function openCatalog() {
+    history.pushState(null, '', window.location.pathname);
+    showCatalog();
+  }
+
+  function openCourse() {
+    history.pushState(null, '', `#${courseId}&v=1`);
+    showCourse(0, false);
+  }
+
   prevBtn.addEventListener('click', () => selectVideo(current - 1, true));
   nextBtn.addEventListener('click', () => selectVideo(current + 1, true));
-  byId('btnBackToCatalog').addEventListener('click', showCatalog);
-  byId('btnCourseBackTop').addEventListener('click', showCatalog);
+  byId('btnBackToCatalog').addEventListener('click', openCatalog);
+  byId('btnCourseBackTop').addEventListener('click', openCatalog);
   document.querySelectorAll('[data-open-course]').forEach((button) => {
-    button.addEventListener('click', () => showCourse(0, false));
+    button.addEventListener('click', openCourse);
   });
 
   queueItems.forEach((item, index) => {
@@ -90,13 +101,18 @@ export function initFormationsPage() {
     });
   });
 
-  // Course link: #framework-tests-automatises&v=3 or ?course=framework-tests-automatises
-  const { hash, search } = window.location;
-  if (hash.includes(courseId) || new URLSearchParams(search).get('course') === courseId) {
-    const match = hash.match(/v=(\d+)/);
-    const index = match ? Number(match[1]) - 1 : 0;
-    showCourse(Math.max(0, Math.min(playlist.length - 1, index)), false);
-  } else {
-    showCatalog();
+  // View from the URL: #framework-tests-automatises&v=3 or ?course=framework-tests-automatises
+  function showFromUrl() {
+    const { hash, search } = window.location;
+    if (hash.includes(courseId) || new URLSearchParams(search).get('course') === courseId) {
+      const match = hash.match(/v=(\d+)/);
+      const index = match ? Number(match[1]) - 1 : 0;
+      showCourse(Math.max(0, Math.min(playlist.length - 1, index)), false);
+    } else {
+      showCatalog();
+    }
   }
+
+  showFromUrl();
+  window.addEventListener('popstate', showFromUrl);
 }
