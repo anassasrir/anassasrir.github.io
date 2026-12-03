@@ -1,12 +1,5 @@
 import { stacks, type Stack } from '../data/stacks';
 
-declare global {
-  interface Window {
-    // Defined by shared.js
-    showToast?: (message: string) => void;
-  }
-}
-
 interface Item {
   data: Stack;
   el: HTMLElement;

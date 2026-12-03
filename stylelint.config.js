@@ -2,11 +2,10 @@
 export default {
   extends: ['stylelint-config-standard'],
   rules: {
-    // Safari before 18 only knows these prefixed: keep them next to the standard property
-    'property-no-vendor-prefix': [
-      true,
-      { ignoreProperties: ['-webkit-backdrop-filter', '-webkit-background-clip'] },
-    ],
+    // The build adds the prefixes its target browsers need (a hand-written -webkit-backdrop-filter
+    // even made it drop the standard property). Gradient text is the exception: it is written
+    // prefixed only, the form every browser knows.
+    'property-no-vendor-prefix': [true, { ignoreProperties: ['-webkit-background-clip'] }],
   },
   overrides: [
     // Lint the <style> blocks of Astro components
