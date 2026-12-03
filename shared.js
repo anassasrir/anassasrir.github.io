@@ -172,8 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialisation du menu de téléchargement du CV (FR / EN)
   initCvDropdown();
 
-  // Initialisation du parcours temporel interactif (Time Travel Timeline)
-  initInteractiveTimeline();
 
   // Initialisation du Command Palette avec moteur plein texte
   initCommandPalette();
@@ -1218,102 +1216,4 @@ function initCvDropdown() {
   });
 }
 
-/**
- * =========================================================================
- * Parcours Temporel Interactif (Time Travel Timeline)
- * Permet de voyager à travers les années du parcours avec une ligne laser
- * réactive au scroll, des puces interactives et des animations de focus.
- * =========================================================================
- */
-function initInteractiveTimeline() {
-  const wrap = document.getElementById("timelineWrap");
-  if (!wrap) return;
 
-  const items = Array.from(wrap.querySelectorAll(".timeline-item"));
-  const interactiveTriggers = wrap.querySelectorAll(".timeline-year-chip, .stepper-node");
-
-  if (!items.length) return;
-
-  // 1. Navigation directe par clic sur les puces d'années ou nœuds stepper
-  interactiveTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = trigger.getAttribute("data-target");
-      if (!targetId) return;
-
-      const targetCard = document.getElementById(targetId);
-      if (targetCard) {
-        // Défilement fluide centré
-        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-
-        // Animation de mise en avant (spotlight)
-        items.forEach((item) => item.classList.remove("is-spotlighted"));
-        const parentItem = targetCard.closest(".timeline-item");
-        if (parentItem) {
-          parentItem.classList.add("is-spotlighted");
-          setTimeout(() => {
-            parentItem.classList.remove("is-spotlighted");
-          }, 2200);
-        }
-      }
-    });
-  });
-
-  // 2. Synchronisation de la carte active selon la lecture au scroll
-  let ticking = false;
-
-  function updateTimelineProgress() {
-    const windowH = window.innerHeight;
-    const focalY = windowH * 0.42;
-
-    // Détermination de la carte en cours de lecture
-    let activeItem = items[0]; // Par défaut, 2026 (Anatec / WeSave)
-
-    items.forEach((item) => {
-      const card = item.querySelector(".timeline-card");
-      if (!card) return;
-
-      const cardRect = card.getBoundingClientRect();
-      // Si la ligne focale se situe sur cette carte
-      if (cardRect.top <= focalY && cardRect.bottom >= focalY - 40) {
-        activeItem = item;
-      }
-    });
-
-    // Harmonisation : seule la carte active (en cours de lecture) a le halo
-    items.forEach((item) => {
-      if (item === activeItem) {
-        item.classList.add("is-active");
-      } else {
-        item.classList.remove("is-active");
-      }
-    });
-
-    ticking = false;
-  }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        requestAnimationFrame(updateTimelineProgress);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "resize",
-    () => {
-      if (!ticking) {
-        requestAnimationFrame(updateTimelineProgress);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-
-  // Exécution initiale au chargement
-  updateTimelineProgress();
-}
