@@ -14,3 +14,6 @@ public/
 tools/
 scratch/
 /data/
+
+# Hand-highlighted code samples of the case study: their whitespace is shown as is
+src/data/snippets/
