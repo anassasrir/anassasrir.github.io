@@ -1,0 +1,56 @@
+---
+// "Branché sur…" note under a demo: the tools it is plugged into and how
+import { tools as allTools, type ToolId } from '../../data/tools';
+import ToolLogos from './ToolLogos.astro';
+
+interface Props {
+  tools: ToolId[];
+}
+
+const { tools } = Astro.props;
+const names = new Intl.ListFormat('fr', { type: 'conjunction' }).format(
+  tools.map((id) => allTools[id].name),
+);
+---
+
+<aside class="tool-note" aria-label={`Intégration : ${names}`}>
+  <ToolLogos tools={tools} />
+  <div class="tool-note-text">
+    <span class="tool-note-label">Branché sur {names}</span>
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .tool-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .tool-note-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .tool-note-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tool-note :global(strong) {
+    color: var(--text-primary);
+  }
+</style>

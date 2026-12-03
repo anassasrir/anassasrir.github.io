@@ -1,0 +1,99 @@
+---
+// Share buttons of an article: LinkedIn, X and copying its address
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const encoded = encodeURIComponent(url);
+const links = [
+  {
+    label: 'Partager sur LinkedIn',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`,
+    icon: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
+  },
+  {
+    label: 'Partager sur X',
+    href: `https://x.com/intent/post?url=${encoded}&text=${encodeURIComponent(title)}`,
+    icon: 'M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z',
+  },
+];
+---
+
+<div class="share-links">
+  {links.map(({ label, href, icon }) => (
+    <a
+      class="share-link"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path fill="currentColor" d={icon} />
+      </svg>
+    </a>
+  ))}
+  <button
+    type="button"
+    class="share-link share-copy"
+    data-url={url}
+    aria-label="Copier le lien de l'article"
+    title="Copier le lien"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.share-copy').forEach((button) => {
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.url ?? location.href);
+      window.showToast?.('Lien de l’article copié');
+    });
+  });
+</script>
+
+<style>
+  .share-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .share-link {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .share-link:hover,
+  .share-link:focus-visible {
+    color: var(--text-primary);
+    background: var(--bg-card-hover);
+  }
+</style>

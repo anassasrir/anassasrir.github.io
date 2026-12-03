@@ -1,0 +1,76 @@
+---
+// Key figures of an article, as a definition list
+interface Props {
+  items: { value: string; label: string; detail: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="key-figures wide" aria-label="En chiffres">
+  {items.map(({ value, label, detail }) => (
+    <div class="key-figure">
+      <dt>
+        <span class="key-figure-value">{value}</span>
+        <span class="key-figure-label">{label}</span>
+      </dt>
+      <dd>{detail}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .key-figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--border-subtle);
+    font-family: var(--font-sans);
+  }
+
+  .key-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--bg-primary);
+  }
+
+  dt {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .key-figure-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .key-figure-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #a5b4fc;
+  }
+
+  dd {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  @media (width <= 720px) {
+    .key-figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .key-figure-value {
+      font-size: 1.4rem;
+    }
+  }
+</style>

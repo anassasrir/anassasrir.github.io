@@ -1,0 +1,58 @@
+---
+// Wide table of an article: full width on large screens, scrolled sideways on small ones
+---
+
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="Tableau">
+  <slot />
+</div>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .table-scroll :global(table) {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .table-scroll :global(th),
+  .table-scroll :global(td) {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .table-scroll :global(th) {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg-card);
+  }
+
+  .table-scroll :global(td) {
+    color: var(--text-secondary);
+  }
+
+  .table-scroll :global(td:first-child) {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .table-scroll :global(tr:last-child td) {
+    border-bottom: none;
+  }
+
+  .table-scroll :global(td strong) {
+    color: #34d399;
+  }
+</style>
