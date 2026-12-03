@@ -1,109 +1,89 @@
+import { playlist } from './formations';
+import type { ToolId } from './tools';
 import type { SearchText } from './types';
 
 export type ProjectKind = 'qa' | 'dev' | 'video';
 
-/** Card shown on /projects */
-export interface ProjectCard {
-  title: string;
-  /** Emoji shown in the icon box */
-  icon: string;
-  badge: {
-    label: string;
-    /** Colour of the badge; the default is the accent colour */
-    tone?: 'live' | 'video' | 'case-study';
-  };
-  description: string;
-  tags: readonly string[];
-}
+/** Picture at the top of a card: a screenshot, or an excerpt of the project's own code */
+export type ProjectCover =
+  | { kind: 'image'; src: string; alt: string }
+  | { kind: 'code'; file: string; lang: 'js' | 'ts' | 'gherkin' | 'csharp'; code: string };
 
 export interface Project {
   id: string;
   kind: ProjectKind;
   /** External link, or a page of the site */
   url: string;
-  /** Highlighted card, across the whole row */
-  featured?: boolean;
-  card: ProjectCard;
-  /** Call to action shown in search results */
-  action?: string;
-  /** Entry of the ⌘K palette; pages of the site have their own entry */
-  search?: SearchText;
+  /** Text of the link at the bottom of the card */
+  linkLabel: string;
+  title: string;
+  status: { label: string; tone?: 'live' };
+  /** The need, what was built, and what it brings */
+  problem: string;
+  solution: string;
+  result: string;
+  /** Shown with their official logos */
+  stack: readonly ToolId[];
+  cover: ProjectCover;
+  /** ⌘K palette: emoji of the result and extra search terms */
+  search: Pick<SearchText, 'icon' | 'keywords'>;
 }
 
 /** Sections of /projects, in display order */
 export const projectCategories = [
-  { kind: 'qa', icon: '🧪', title: 'Architecture QA & Frameworks', filter: 'QA & Outils' },
-  { kind: 'dev', icon: '💻', title: 'Développement & Applications Web', filter: 'Dev & Apps' },
-  { kind: 'video', icon: '🎥', title: 'Vidéos & Formations', filter: 'Vidéo & Tuto' },
-] as const satisfies readonly { kind: ProjectKind; icon: string; title: string; filter: string }[];
+  {
+    kind: 'qa',
+    title: 'Automatisation des tests',
+    intro: 'Des frameworks complets, du web au mobile, prêts à tourner en intégration continue.',
+  },
+  {
+    kind: 'dev',
+    title: 'Applications web',
+    intro: 'Des sites en production, conçus et développés de bout en bout.',
+  },
+  {
+    kind: 'video',
+    title: 'Formation',
+    intro: 'Transmettre la méthode : une formation vidéo gratuite, en français.',
+  },
+] as const satisfies readonly { kind: ProjectKind; title: string; intro: string }[];
 
 export const projects = [
-  {
-    id: 'tms',
-    kind: 'qa',
-    url: '/blog/cockpit-qualite-e2e-plateforme-tms',
-    featured: true,
-    card: {
-      title: 'Plateforme TMS & Cockpit Qualité E2E',
-      icon: '🚀',
-      badge: {
-        label: 'Article & 8 Vidéos',
-        tone: 'case-study',
-      },
-      description:
-        "Conception et déploiement d'une plateforme de Test Management System unifiée : Playwright-BDD, Living Documentation en français, régression visuelle A/B (Vue 2 vers Vue 3 Tailwind 4) et pilotage DORA.",
-      tags: [
-        'Playwright-BDD',
-        'Gherkin (#fr)',
-        'Visual Testing A/B',
-        'DORA Metrics',
-        '8 Showcases Vidéo',
-      ],
-    },
-  },
   {
     id: 'cypress',
     kind: 'qa',
     url: 'https://github.com/anassasrir/cypress-tests',
-    action: 'GitHub ↗',
-    card: {
-      title: 'Enterprise Cypress E2E & API',
-      icon: '⚡',
-      badge: {
-        label: 'Open Source',
-      },
-      description:
-        "Framework d'automatisation UI & API complet, pensé pour les pipelines CI/CD haute vélocité avec exécution en pull request.",
-      tags: ['Cypress', 'JavaScript / TS', 'API Testing', 'CI/CD Validation'],
+    linkLabel: 'Voir le code',
+    title: "Tests E2E Cypress d'une application bancaire",
+    status: { label: 'Open source' },
+    problem:
+      'Montrer une suite de bout en bout maintenable sur une vraie application : la Real World App de Cypress, une application de paiement avec comptes bancaires.',
+    solution:
+      "Page Objects pour la connexion, les comptes et la navigation, commandes personnalisées et jeux de données. La CI GitHub Actions démarre l'application et sa base PostgreSQL, puis lance les tests.",
+    result: 'Chaque push et chaque pull request sont validés de bout en bout avant la fusion.',
+    stack: ['cypress', 'javascript', 'githubactions', 'postgresql'],
+    cover: {
+      kind: 'code',
+      file: 'cypress/tests/ui/auth.spec.js',
+      lang: 'js',
+      code: `it("should display error on invalid login", () => {
+  LoginPage.login("invalidUser", "wrongPassword");
+  cy.get(LoginPage.errorMessageContainer)
+    .should("be.visible")
+    .and("contain", "Username or password is invalid");
+});`,
     },
     search: {
-      title: 'Enterprise Cypress E2E & API Framework',
-      subtitle: "Solution complète d'automatisation UI/API en pipeline CI/CD",
       icon: '⚡',
-      content:
-        "Framework d'automatisation UI & API complet, pensé pour les pipelines CI/CD haute vélocité avec exécution en pull request. Cypress, JavaScript, TypeScript, API Testing, CI/CD Validation, Behavior Testing, open-source.",
       keywords: [
         'cypress',
-        'cypress framework',
-        'cypress tests',
-        'tests e2e',
+        'e2e',
         'end-to-end',
-        'api testing',
-        'tests api',
-        'javascript',
-        'typescript',
-        'ts',
-        'js',
-        'ci/cd',
-        'continuous integration',
+        'page object',
         'github actions',
-        'pr validation',
-        'validation continue',
-        'open source',
-        'open-source',
-        'automatisation web',
-        'ui testing',
-        'rest api',
+        'ci/cd',
+        'realworld',
+        'banque',
       ],
     },
   },
@@ -111,44 +91,42 @@ export const projects = [
     id: 'selenium',
     kind: 'qa',
     url: 'https://github.com/anassasrir/selenium-framework',
-    action: 'GitHub ↗',
-    card: {
-      title: 'Selenium WebDriver & C# Architecture',
-      icon: '🎯',
-      badge: {
-        label: 'Framework',
-      },
-      description:
-        "Architecture Page Object Model (POM) hautement structurée sous l'écosystème .NET pour des tests d'entreprise fiables et maintenables.",
-      tags: ['C# / .NET', 'Selenium WebDriver', 'xUnit / MSTest', 'POM Pattern'],
+    linkLabel: 'Voir le code',
+    title: 'Framework BDD Selenium, Cucumber et Java',
+    status: { label: 'Open source' },
+    problem:
+      'Apprendre à construire un framework de tests complet, au-delà des exemples isolés des tutoriels.',
+    solution:
+      "Scénarios Gherkin avec Cucumber, Page Objects Selenium WebDriver, tests d'API avec RestAssured, données Excel et exécution ciblée par tags avec Maven.",
+    result: `Le code source complet de ma formation vidéo gratuite (${playlist.length} vidéos), réutilisable comme base de projet.`,
+    stack: ['java', 'selenium', 'cucumber'],
+    cover: {
+      kind: 'code',
+      file: 'features/the-internet/AddRemoveElements.feature',
+      lang: 'gherkin',
+      code: `Feature: Add/Remove Elements
+
+  Background:
+    Given user lands on the The Internet Herokuapp application
+    And user opens the "Add/Remove Elements" page
+
+  Scenario: Add one element
+    When user clicks once the button Add Element
+    Then one new element is added on the page`,
     },
     search: {
-      title: 'Selenium WebDriver & C# Architecture',
-      subtitle: 'Architecture Page Object Model (POM) enterprise sous .NET',
       icon: '🎯',
-      content:
-        "Architecture Page Object Model (POM) hautement structurée sous l'écosystème .NET pour des tests d'entreprise fiables et maintenables. C# .NET, Selenium WebDriver, xUnit, MSTest, POM Pattern, Open-Source.",
       keywords: [
         'selenium',
-        'selenium webdriver',
-        'c#',
-        '.net',
-        'dotnet',
-        'csharp',
-        'pom',
-        'page object model',
-        'xunit',
-        'mstest',
-        'nunit',
-        'architecture de test',
-        'enterprise testing',
-        'scalable',
-        'open source',
         'webdriver',
-        'framework c#',
-        'framework dotnet',
-        'automatisation e2e',
-        'pattern pom',
+        'cucumber',
+        'gherkin',
+        'bdd',
+        'java',
+        'maven',
+        'restassured',
+        'api',
+        'page object',
       ],
     },
   },
@@ -156,46 +134,44 @@ export const projects = [
     id: 'gemat',
     kind: 'qa',
     url: 'https://github.com/anassasrir/GEMAT',
-    action: 'GitHub ↗',
-    card: {
-      title: 'GEMAT — Generic QA Automation Engine',
-      icon: '🔧',
-      badge: {
-        label: 'Tool',
-      },
-      description:
-        "Outil et utilitaire dédié à l'automatisation des tâches répétitives : génération de données de test, health checks d'environnements et nettoyage BDD/API.",
-      tags: ['Data Management', 'API & DB Integration', 'Shell / PowerShell'],
+    linkLabel: 'Voir le code',
+    title: 'GEMAT : tests mobiles de jeux Unity',
+    status: { label: 'Open source' },
+    problem:
+      "Un jeu Unity n'expose pas d'éléments d'interface : les sélecteurs Appium classiques n'y trouvent rien à cibler.",
+    solution:
+      "Un moteur C#/.NET au-dessus d'Appium, avec des stratégies d'interaction interchangeables : par coordonnées sur des zones d'écran cartographiées, par reconnaissance d'image ou de couleur, ou native pour les écrans classiques.",
+    result: 'Un socle réutilisable pour automatiser des parcours de jeu sur Android et iOS.',
+    stack: ['csharp', 'dotnet', 'appium'],
+    cover: {
+      kind: 'code',
+      file: 'GEMAT.Core/Interactions/CoordinateInteraction.cs',
+      lang: 'csharp',
+      code: `public void Tap(Coordinate coordinate, int waitAfterMs = 500)
+{
+    var actions = new Actions(_driver);
+    actions.MoveToLocation(coordinate.X, coordinate.Y)
+           .Click()
+           .Perform();
+    Thread.Sleep(waitAfterMs);
+}`,
     },
     search: {
-      title: 'GEMAT — Generic QA Automation Engine',
-      subtitle: "Outil QA : données de test, health checks d'environnements et API/BDD",
-      icon: '🔧',
-      content:
-        "Outil et utilitaire dédié à l'automatisation des tâches répétitives : génération de données de test, health checks d'environnements et nettoyage BDD/API. Test Data Management, API & DB Integration, Shell, PowerShell, Bash, Efficiency.",
+      icon: '🎮',
       keywords: [
         'gemat',
-        'generic engine',
-        'mobile engine',
-        'test data',
-        'donnees de test',
-        'jeux de donnees',
-        'data management',
-        'health checks',
-        'sante environnement',
-        'nettoyage base de donnees',
-        'database cleanup',
-        'api cleanup',
-        'shell',
-        'bash',
-        'powershell',
-        'utilitaire qa',
-        'outil qa',
-        'tool',
-        'automatisation repetitives',
-        'db',
-        'sql',
-        'gain de temps',
+        'unity',
+        'jeu',
+        'jeux',
+        'game',
+        'mobile',
+        'appium',
+        'c#',
+        '.net',
+        'dotnet',
+        'android',
+        'ios',
+        'reconnaissance d image',
       ],
     },
   },
@@ -203,43 +179,40 @@ export const projects = [
     id: 'appium',
     kind: 'qa',
     url: 'https://github.com/anassasrir/Appium',
-    action: 'GitHub ↗',
-    card: {
-      title: 'Cross-Platform Mobile Testing (Appium)',
-      icon: '📱',
-      badge: {
-        label: 'Mobile QA',
-      },
-      description:
-        'Framework modulaire pour applications mobiles natives, hybrides et web pour iOS et Android basé sur le protocole unifié WebDriver.',
-      tags: ['Appium', 'iOS & Android', 'WebDriver Protocol'],
+    linkLabel: 'Voir le code',
+    title: 'Tests mobiles Appium et WebdriverIO',
+    status: { label: 'Open source' },
+    problem:
+      'Automatiser une application mobile sur Android et iOS sans écrire les tests deux fois.',
+    solution:
+      "Une configuration WebdriverIO commune, déclinée pour un appareil Android, un iPhone et le simulateur iOS ; Page Objects en TypeScript et nettoyage de l'application après chaque test.",
+    result:
+      'Chaque exécution produit des rapports Allure, JUnit et vidéo, et une notification Slack.',
+    stack: ['appium', 'webdriverio', 'typescript'],
+    cover: {
+      kind: 'code',
+      file: 'test/smoke.test.ts',
+      lang: 'ts',
+      code: `describe("A. Detailed Privacy Consent Verification and Acceptance", () => {
+  it('should launch the app, verify all consent content, and then click "Accept"', async () => {
+    await PrivacyPage.verifyPrivacyPopupContent();
+    await PrivacyPage.clickAccept();
+  });
+});`,
     },
     search: {
-      title: 'Cross-Platform Mobile Testing (Appium)',
-      subtitle: 'Framework de test mobile unifié pour applications iOS et Android',
       icon: '📱',
-      content:
-        'Framework modulaire pour applications mobiles natives, hybrides et web pour iOS et Android basé sur le protocole unifié WebDriver. Appium, Mobile Testing, iOS, Android, Cross-Platform, WebDriver Protocol.',
       keywords: [
         'appium',
+        'webdriverio',
+        'wdio',
         'mobile',
-        'tests mobiles',
-        'mobile testing',
-        'ios',
         'android',
+        'ios',
         'iphone',
-        'smartphone',
-        'tablette',
-        'cross-platform',
-        'multiplateforme',
-        'native app',
-        'hybrid app',
-        'webdriver protocol',
-        'w3c',
-        'mobile qa',
-        'automatisation mobile',
-        'apk',
-        'ipa',
+        'typescript',
+        'allure',
+        'slack',
       ],
     },
   },
@@ -247,55 +220,33 @@ export const projects = [
     id: 'jolipas',
     kind: 'dev',
     url: 'https://jolipas-app.pages.dev/',
-    action: 'Live App ↗',
-    card: {
-      title: 'Jolipas — Jeu Éducatif Interactif',
-      icon: '🎨',
-      badge: {
-        label: '● En ligne',
-        tone: 'live',
-      },
-      description:
-        "Application web progressive (PWA) conçue pour l'éveil et l'apprentissage ludique des enfants : univers visuel captivant, animations fluides et réactivité tactile.",
-      tags: ['PWA / Web App', 'EdTech', 'Interactive', 'Cloudflare Pages'],
+    linkLabel: 'Ouvrir le jeu',
+    title: 'Jolipas : jeu éducatif pour les tout-petits',
+    status: { label: 'En ligne', tone: 'live' },
+    problem:
+      'Proposer aux jeunes enfants un jeu simple et sans publicité, à utiliser sur tablette.',
+    solution:
+      'Une application web progressive en Vue et Vite : grandes cartes tactiles, un univers d’animaux et un espace parent protégé.',
+    result:
+      "En ligne sur Cloudflare Pages, installable sur l'écran d'accueil comme une application.",
+    stack: ['vuejs', 'vite', 'pwa', 'cloudflare'],
+    cover: {
+      kind: 'image',
+      src: '/projects/jolipas.webp',
+      alt: "Écran d'accueil de Jolipas : « Choisis ton animal ! » et six cartes d'animaux.",
     },
     search: {
-      title: 'Jolipas — Jeu Éducatif Interactif',
-      subtitle: "PWA moderne pour l'éveil et l'apprentissage ludique des enfants",
       icon: '🎨',
-      content:
-        "Application web progressive (PWA) conçue pour l'éveil et l'apprentissage ludique des enfants : univers visuel captivant, animations fluides et réactivité tactile. PWA, Web App, EdTech, Interactive, Cloudflare Pages, apprentissage des couleurs, formes, motricité.",
       keywords: [
         'jolipas',
-        'jolipas-app',
-        'jolipas app',
         'jeu',
-        'jeux',
-        'game',
-        'jeu educatif',
-        'jeu enfant',
         'enfants',
-        'kids',
-        'tout-petits',
-        'apprentissage',
-        'eveil',
-        'pedagogie',
+        'educatif',
         'pwa',
-        'progressive web app',
-        'web app',
-        'application web',
-        'edtech',
         'vue',
         'vite',
         'cloudflare',
-        'cloudflare pages',
-        'tactile',
-        'mobile',
-        'couleurs',
-        'formes',
-        'ludique',
-        'developpement frontend',
-        'en ligne',
+        'tablette',
       ],
     },
   },
@@ -303,60 +254,34 @@ export const projects = [
     id: 'equier',
     kind: 'dev',
     url: 'https://equier-momes.fr',
-    action: 'Site Web ↗',
-    card: {
-      title: "Les Équier'Mômes — Plateforme Associative",
-      icon: '🏫',
-      badge: {
-        label: '● En ligne',
-        tone: 'live',
-      },
-      description:
-        "Portail complet pour l'association de parents d'élèves : inscriptions en temps réel aux événements, planification des créneaux bénévoles et espace élus sécurisé.",
-      tags: ['Next.js', 'TypeScript', 'PostgreSQL Neon', 'Resend API'],
+    linkLabel: 'Voir le site',
+    title: "Les Équier'Mômes : site d'une association de parents d'élèves",
+    status: { label: 'En ligne', tone: 'live' },
+    problem:
+      "Une association a besoin d'un seul endroit pour présenter ses actions, recruter des bénévoles et gérer les inscriptions.",
+    solution:
+      'Un site Next.js et TypeScript : agenda des événements, inscription aux créneaux de bénévoles par stand, espace des élus protégé avec export Excel, e-mails de confirmation et base PostgreSQL.',
+    result: "En ligne pour l'école Equiernolles de Bétheny.",
+    stack: ['nextjs', 'typescript', 'postgresql', 'resend', 'vercel'],
+    cover: {
+      kind: 'image',
+      src: '/projects/equier.webp',
+      alt: "Page d'accueil des Équier'Mômes : « L'APE, c'est avant tout une équipe de bénévoles ».",
     },
     search: {
-      title: "Les Équier'Mômes — Portail Associatif Scolaire",
-      subtitle: 'Next.js, TypeScript, PostgreSQL Neon, Vercel & Resend',
       icon: '🏫',
-      content:
-        "Portail complet pour l'association de parents d'élèves de Bétheny : inscriptions en temps réel aux événements scolaires, kermesse, fête de l'école, planification des créneaux bénévoles par stand (buvette, pêche aux canards, chamboule-tout), espace élus sécurisé par code d'accès, export Excel .xlsx, confirmation e-mail via Resend, base de données serverless Neon PostgreSQL.",
       keywords: [
         'equier momes',
-        'equiermomes',
-        "les equier'momes",
-        'les equiermomes',
-        'equier',
-        'momes',
         'association',
         "parents d'eleves",
-        'fcpe',
         'betheny',
-        'ecole',
-        'groupe scolaire',
         'benevoles',
-        'evenements',
-        'kermesse',
-        'stands',
-        'buvette',
-        'planning',
-        'inscriptions',
-        'espace elus',
-        'tableau de bord',
         'nextjs',
-        'next.js',
         'react',
-        'typescript',
-        'tailwind',
-        'postgres',
         'postgresql',
         'neon',
         'resend',
-        'ovh',
         'vercel',
-        'developpement fullstack',
-        'en ligne',
-        'excel',
       ],
     },
   },
@@ -364,16 +289,31 @@ export const projects = [
     id: 'formation-sdet',
     kind: 'video',
     url: '/formations',
-    card: {
-      title: 'Formation SDET & BDD (Cucumber / Selenium)',
+    linkLabel: 'Suivre la formation',
+    title: 'Formation gratuite : construire un framework de tests',
+    status: { label: `${playlist.length} vidéos` },
+    problem:
+      "Les ressources en français pour bâtir un framework de tests complet, de l'environnement à l'API, sont rares.",
+    solution: `${playlist.length} vidéos pas à pas : environnement, Selenium WebDriver, Cucumber, Page Objects et tests d'API, avec un lecteur intégré au site.`,
+    result: 'Gratuite sur YouTube, avec le code source complet sur GitHub.',
+    stack: ['java', 'selenium', 'cucumber'],
+    cover: {
+      kind: 'image',
+      src: '/projects/formation-sdet.webp',
+      alt: 'Vignette de la première vidéo : « Framework de tests automatisés 1, préparer son environnement ».',
+    },
+    search: {
       icon: '🎬',
-      badge: {
-        label: '● Espace Dédié & Vidéos',
-        tone: 'video',
-      },
-      description:
-        'Espace de formation complet avec lecteur vidéo YouTube intégré, programme modulaire étape par étape et bonnes pratiques BDD.',
-      tags: ['Lecteur Vidéo Intégré', 'BDD / Gherkin', 'Selenium WebDriver', '100% Gratuit'],
+      keywords: [
+        'formation',
+        'video',
+        'youtube',
+        'cours',
+        'gratuit',
+        'selenium',
+        'cucumber',
+        'bdd',
+      ],
     },
   },
 ] as const satisfies readonly Project[];

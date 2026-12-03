@@ -2,6 +2,7 @@ import { experiences } from './experiences';
 import { formationsSearch, playlistUrl } from './formations';
 import { profile } from './profile';
 import { projects } from './projects';
+import { tools } from './tools';
 import type { SearchEntry } from './types';
 
 // Entries that only exist for the search: pages and actions
@@ -483,18 +484,28 @@ export const searchIndex: SearchEntry[] = [
     ...search,
   })),
   certifications,
+  // External projects; the course has its own page entry
   ...projects.flatMap((project) =>
-    'search' in project
-      ? [
+    project.kind === 'video'
+      ? []
+      : [
           {
             id: `proj-${project.id}`,
             url: project.url,
             category: PROJECT_CATEGORY[project.kind],
-            action: project.action,
-            ...project.search,
+            action: `${project.linkLabel} ↗`,
+            title: project.title,
+            subtitle: project.problem,
+            icon: project.search.icon,
+            content: [
+              project.problem,
+              project.solution,
+              project.result,
+              ...project.stack.map((id) => tools[id].name),
+            ].join(' '),
+            keywords: project.search.keywords,
           },
-        ]
-      : [],
+        ],
   ),
   {
     id: 'video-youtube-playlist',
