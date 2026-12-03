@@ -7,7 +7,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<dl class="key-figures wide" aria-label="En chiffres">
+<dl class="key-figures" aria-label="En chiffres">
   {items.map(({ value, label, detail }) => (
     <div class="key-figure">
       <dt>

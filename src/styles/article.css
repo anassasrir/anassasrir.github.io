@@ -1,6 +1,6 @@
 /*
- * Blog article: a single reading column (about 70 characters per line) in the site's typeface,
- * with figures, tables and code allowed to widen beyond it.
+ * Blog article: a single reading column (about 70 characters per line) in the site's typeface;
+ * only the videos, the cover and the wide table widen beyond it, so screenshots stay readable.
  */
 :root {
   --article-measure: 680px;
