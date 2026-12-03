@@ -1,7 +1,6 @@
 import { profile } from './profile';
-import type { ToolId } from './tools';
 
-/** Home page hub: the pitch under the name, then the rows of links */
+/** Home page hub: the pitch under the name, the two actions, then the links */
 
 export const pitch =
   "J'aide les équipes produit et tech à accélérer leurs cycles de livraison sans compromis sur la qualité, grâce à une ingénierie QA moderne, des tests automatisés robustes et une culture Shift-Left orientée impact.";
@@ -30,33 +29,29 @@ export const socialLinks = [
   },
 ] as const satisfies readonly HubLink[];
 
-/** The site's sections, side by side on one row */
+/** The site's sections, a discreet row of links */
 export const sectionLinks = [
   {
     href: '/about',
     label: 'Parcours',
     title: 'Parcours et chiffres clés',
-    icon: 'M4 19h16v2H4v-2zm2-8h3v6H6v-6zm5-6h3v12h-3V5zm5 4h3v8h-3V9z',
   },
   {
     href: '/projects',
     label: 'Projets Perso',
     title: 'Projets personnels et dev',
-    icon: 'M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
   },
   {
     href: '/formations',
     label: 'Formations',
     title: 'Espace Formations et cours vidéo',
-    icon: 'M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-9 11V9l5 3-5 3z',
   },
   {
     href: '/blog',
     label: 'Blog',
     title: "Blog : retours d'expérience en ingénierie qualité",
-    icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
   },
-] as const satisfies readonly HubLink[];
+] as const satisfies readonly Omit<HubLink, 'icon'>[];
 
 /** CV versions offered by the download menu */
 export const cvVersions = [
@@ -77,65 +72,3 @@ export const cvVersions = [
     toast: 'English Resume download started!',
   },
 ] as const;
-
-/*
- * Home page under review (/home-1): a full landing page.
- * /home-2 is a simplified hub; one of the two will replace the current home page.
- */
-
-/** Years since the first job, as shared.js shows them ("10+") */
-export function yearsOfExperience(today = new Date()) {
-  const start = new Date(profile.careerStartDate);
-  let years = today.getFullYear() - start.getFullYear();
-  if (today < new Date(today.getFullYear(), start.getMonth(), start.getDate())) years--;
-  return Math.max(1, years);
-}
-
-/** Sectors worked in, as listed on the About page */
-export const sectors = ['FinTech', 'SaaS', 'PropTech', 'E-commerce', 'Assurance'] as const;
-
-/** Tools of everyday work, shown with their logos */
-export const coreStack = [
-  'playwright',
-  'cypress',
-  'selenium',
-  'appium',
-  'typescript',
-  'githubactions',
-  'gitlab',
-  'jira',
-] as const satisfies readonly ToolId[];
-
-export interface Pillar {
-  title: string;
-  text: string;
-  /** A result that backs it */
-  proof: string;
-  /** SVG path in a 24×24 box, drawn as a line */
-  icon: string;
-}
-
-/** "Ce que j'apporte" */
-export const pillars = [
-  {
-    title: 'Une stratégie qualité partagée',
-    text: 'Rattaché au CTO, je définis la stratégie de test, les standards et les processus Shift-Left adoptés par toutes les équipes, de la user story à la mise en production.',
-    proof: '4 squads accompagnées chez Anatec / WeSave',
-    icon: 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zm-3.5 10l2.5 2.5 5-5',
-  },
-  {
-    title: 'Des tests automatisés fiables',
-    text: "Des suites E2E, API et visuelles qui tournent à chaque merge request et bloquent les régressions avant qu'elles n'atteignent les utilisateurs.",
-    proof: 'Une suite de 6 à 8 h ramenée à quelques minutes, 0 % de tests instables',
-    icon: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
-  },
-  {
-    title: 'Une qualité pilotée par les chiffres',
-    text: 'Indicateurs DORA, couverture par epic et tableaux de bord : chacun voit où la qualité progresse et où agir en priorité.',
-    proof: 'Taux de bugs échappés en production passé de 69 % à 8 %',
-    icon: 'M4 20V10m6 10V4m6 16v-7m4 7H2',
-  },
-] as const satisfies readonly Pillar[];
-
-/** Projects shown on the landing page, in order */
-export const featuredProjectIds = ['gemat', 'equier', 'formation-sdet'] as const;

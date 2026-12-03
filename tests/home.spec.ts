@@ -7,23 +7,34 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('name, title and pitch come from the data', async ({ page }) => {
-  await expect(page.locator('h1 span')).toHaveText(profile.name.split(' '));
-  await expect(page.locator('.hero-profession')).toHaveText(profile.title);
-  await expect(page.locator('.hero-desc')).toHaveText(pitch);
+  await expect(page.locator('h1')).toHaveText(profile.name);
+  await expect(page.locator('.hub-title')).toHaveText(profile.title);
+  await expect(page.locator('.hub-pitch')).toHaveText(pitch);
 });
 
-test('every hub link leads to its page', async ({ page }) => {
-  const bar = page.locator('.hero-actions-bar');
-  for (const link of [...socialLinks, ...sectionLinks]) {
-    const button = bar.locator(`a[href="${link.href}"]`);
-    await expect(button).toHaveText(new RegExp(`^${link.label}`));
-    await expect(button).toHaveAttribute('title', link.title);
+test('contact and CV come first, then the sections and the networks', async ({ page }) => {
+  await page.locator('.hub-ctas [data-open-contact]').click();
+  await expect(page.locator('#contactModal')).toHaveClass(/show/);
+
+  for (const { href, label, title } of sectionLinks) {
+    const link = page.locator(`.hub-nav a[href="${href}"]`);
+    await expect(link).toHaveText(label);
+    await expect(link).toHaveAttribute('title', title);
   }
-  await expect(bar.locator('a[target="_blank"]')).toHaveCount(socialLinks.length);
+  for (const { href, label } of socialLinks) {
+    const link = page.locator(`.hub-socials a[href="${href}"]`);
+    await expect(link).toHaveAttribute('aria-label', label);
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
   // The blog is a section like the others: no article is pushed on the home page
-  await expect(bar.locator('a[href^="/blog/"]')).toHaveCount(0);
+  await expect(page.locator('main a[href^="/blog/"]')).toHaveCount(0);
   // The game stays online but is only found through the search
   await expect(page.locator('a[href="/catch-my-stack"]')).toHaveCount(0);
+});
+
+test('the hub fits on one screen', async ({ page }) => {
+  const card = await page.locator('.hub-card').boundingBox();
+  expect(card!.y + card!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 });
 
 test('the CV menu opens on click and closes with Escape or a click outside', async ({ page }) => {

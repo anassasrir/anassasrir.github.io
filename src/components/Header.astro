@@ -8,11 +8,6 @@ const links = [
   { href: '/blog', label: 'Blog' },
 ];
 
-interface Props {
-  /** Without the links; by default only on the home page */
-  compact?: boolean;
-}
-
 // With build.format 'file' the home page is built as /index
 const current =
   Astro.url.pathname
@@ -20,12 +15,11 @@ const current =
     .replace(/\/index$/, '')
     .replace(/\/$/, '') || '/';
 const isHome = current === '/';
-const { compact = isHome } = Astro.props;
 // A section stays highlighted on its sub-pages (/blog on an article)
 const isIn = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
-<header class:list={['site-header', { 'site-header-compact': compact }]}>
+<header class:list={['site-header', { 'site-header-compact': isHome }]}>
   <div class="site-header-inner">
     <a
       href="/"
@@ -36,7 +30,7 @@ const isIn = (href: string) => current === href || current.startsWith(`${href}/`
       <img src="/logo.png" width="30" height="30" alt="" />
     </a>
 
-    {!compact && (
+    {!isHome && (
       <nav class="site-nav" aria-label="Navigation principale">
         {links.map(({ href, label }) => (
           <a
