@@ -3,7 +3,7 @@ import { profile } from './profile';
 /** Home page hub: the pitch under the name, the two actions, then the links */
 
 export const pitch =
-  "J'aide les équipes produit et tech à accélérer leurs cycles de livraison sans compromis sur la qualité, grâce à une ingénierie QA moderne, des tests automatisés robustes et une culture Shift-Left orientée impact.";
+  "Depuis 2016, j'aide les équipes produit (FinTech, SaaS, e-commerce) à livrer plus vite sans régressions : stratégie QA, tests automatisés fiables en CI et pilotage par les métriques.";
 
 export interface HubLink {
   href: string;
