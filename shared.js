@@ -38,7 +38,7 @@ const SEARCH_INDEX = [
     category: "Navigation",
     icon: "🏠",
     action: "Aller ↵",
-    content: "Anass Asrir Senior SDET Architect & Builder. Stratégie Shift-Left, Industrialisation CI/CD & Création d'applications web modernes et performantes. Disponible pour échanger et projets.",
+    content: "Anass Asrir, Head of QA & SDET Architect. Test Automation, Shift-Left, CI/CD. Stratégie Shift-Left, Industrialisation CI/CD & Création d'applications web modernes et performantes. Disponible pour échanger et projets.",
     keywords: [
       "accueil", "home", "landing", "linktree", "hub", "sommaire", "start", "racine",
       "anass", "asrir", "anass asrir", "sdet", "architecte", "presentation", "bio",
@@ -447,7 +447,7 @@ const SEARCH_INDEX = [
     category: "Contact & Actions",
     icon: "💼",
     action: "Ouvrir ↗",
-    content: "Profil LinkedIn officiel d'Anass Asrir, Senior SDET Architect & Builder. Réseau professionnel, recommandations, articles et parcours.",
+    content: "Profil LinkedIn officiel d'Anass Asrir, Head of QA & SDET Architect. Réseau professionnel, recommandations, articles et parcours.",
     keywords: [
       "linkedin", "reseau social", "reseau professionnel", "profil linkedin", "connexion",
       "inmail", "recommandations", "reseaux", "social"
@@ -1097,7 +1097,7 @@ function ensureQrModalHtml() {
             </div>
             <div class="qr-modal-profile-text">
               <h3 class="qr-modal-name">Anass Asrir</h3>
-              <p class="qr-modal-role">Senior QA Engineer | Test Automation</p>
+              <p class="qr-modal-role">Head of QA &amp; SDET Architect</p>
             </div>
           </div>
 
