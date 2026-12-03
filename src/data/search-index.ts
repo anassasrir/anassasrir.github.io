@@ -455,13 +455,19 @@ export const searchIndex: SearchEntry[] = [
     ...search,
   })),
   certifications,
-  ...projects.map(({ id, kind, url, action, search }) => ({
-    id: `proj-${id}`,
-    url,
-    category: PROJECT_CATEGORY[kind],
-    action,
-    ...search,
-  })),
+  ...projects.flatMap((project) =>
+    'search' in project
+      ? [
+          {
+            id: `proj-${project.id}`,
+            url: project.url,
+            category: PROJECT_CATEGORY[project.kind],
+            action: project.action,
+            ...project.search,
+          },
+        ]
+      : [],
+  ),
   {
     id: 'video-youtube-playlist',
     url: playlistUrl,

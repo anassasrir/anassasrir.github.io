@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3c terminé (PR #11).
+**Dernière mise à jour :** 2026-12-03, lot 3d terminé (PR #12).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 3d : porter Projets en vrai Astro**, à démarrer sur `main` **après le merge de la PR #11**. Modéliser l'affichage des projets dans `src/data/projects.ts` (catégories, badges, tags), sortir le filtre par catégorie (script inline) et le CSS propre à la page, utiliser `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart.
+**Lot 3e : porter Formations en vrai Astro**, à démarrer sur `main` **après le merge de la PR #12**. Catalogue et playlist rendus depuis `src/data/formations.ts` (les 3 mentions « 3h55 » calculées par `playlistTotal()`), lecteur et file de lecture sortis de `shared.js` (`initFormationsPage`) en module de la page, CSS propre à la page, `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart.
 
 ---
 
@@ -153,9 +153,18 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Vérifié : captures identiques (0 pixel) ; DOM comparé avant/après (26 logos identiques) ; aucune erreur console sur les 6 pages
 - [x] `tests/catch-my-stack.spec.ts` : popover au survol, capture, réinitialisation et son message, félicitations quand tout est capturé ; 90 tests verts
 
-### 3d et suivants : une page par PR
+### 3d : Projets ✅ (PR #12)
 
-- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), projets, formations, parcours, accueil, case study TMS
+- [x] `src/data/projects.ts` : chaque projet porte sa carte (titre, icône, badge, description, tags) ; sections listées dans l'ordre d'affichage. Le case study et la formation deviennent des cartes, sans doublon dans la palette ⌘K (inchangée)
+- [x] `ProjectCard.astro` : carte, styles et effet de lumière au survol ; la carte du case study a un style « mis en avant » au lieu de 4 attributs `style` inline, et occupe toute la ligne comme une carte seule dans sa section
+- [x] Page : sections, filtre et **compteurs calculés** depuis les données (ils étaient écrits à la main) ; script du filtre et CSS de la page sortis des fichiers partagés (−271 lignes de `style.css`) ; `src/legacy/projects.html` supprimé
+- [x] **Bug corrigé** : le filtre collant passait sous la barre de navigation et disparaissait au défilement ; il s'arrête désormais sous la barre
+- [x] Vérifié : captures identiques (0 pixel) ; cartes survolées identiques au site en ligne (0 pixel) ; DOM identique au site en ligne (hors classes remplaçant les styles inline) ; aucune erreur console
+- [x] `tests/projects.spec.ts` : une carte par projet et compteurs, nouvel onglet seulement pour les liens externes, filtre, filtre visible sous la barre ; 98 tests verts
+
+### 3e et suivants : une page par PR
+
+- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), ~~projets~~ (#12), formations, parcours, accueil, case study TMS
 - [ ] À chaque portage : sortir de `shared.js` et `style.css` ce qui ne sert qu'à cette page (module et CSS de la page), supprimer les `style=""` inline (38 dans la case study), modéliser le contenu affiché dans `src/data` (puces, métriques, logos, `cover`, `activity`)
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
 - [ ] Fin de phase : `tokens.css` + base + CSS par composant ; `case-study.css` intégré à sa page ; `src/legacy/` supprimé
@@ -210,3 +219,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Lot 3a : layout commun                    | #9  | `BaseLayout` + palette et toast uniques ; ⌘K réparé sur Catch My Stack ; captures et DOM identiques                                                                                                                              |
 | 2026-12-03 | Lot 3b : navigation + polices             | #10 | Barre de navigation globale (maquette validée), logo réel, accueil en hub de liens, barre immobile entre les pages, largeurs harmonisées, défilement du case study corrigé ; polices servies par le site ; 84 tests verts        |
 | 2026-12-03 | Lot 3c : Catch My Stack                   | #11 | Première page en vrai Astro : composant `StackHunter`, module typé, styles limités au composant, `Footer` commun ; −883 lignes dans `shared.js` et `style.css` ; réinitialisation réparée ; captures identiques ; 90 tests verts |
+| 2026-12-03 | Lot 3d : Projets                          | #12 | Cartes et sections dans `src/data/projects.ts`, composant `ProjectCard`, compteurs calculés ; filtre collant réparé ; captures, survols et DOM identiques ; 98 tests verts                                                       |
