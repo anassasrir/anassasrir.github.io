@@ -1,6 +1,11 @@
 ---
 // CV download menu: the button opens the versions; its FR / EN badges download one straight away
 import { cvVersions } from '../data/home';
+import { asLocale } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const lang = asLocale(Astro.currentLocale);
+const text = ui[lang].cv;
 ---
 
 <div class="cv-dropdown-wrapper" id="cvDropdownWrapper">
@@ -8,7 +13,7 @@ import { cvVersions } from '../data/home';
     type="button"
     class="social-button cv-main-btn"
     id="cvDropdownBtn"
-    title="Télécharger mon CV (Français & Anglais)"
+    title={text.title}
     aria-expanded="false"
     aria-haspopup="true"
   >
@@ -17,16 +22,16 @@ import { cvVersions } from '../data/home';
       <polyline points="7 10 12 15 17 10"></polyline>
       <line x1="12" y1="15" x2="12" y2="3"></line>
     </svg>
-    <span class="cv-btn-label-desktop">Télécharger mon CV</span>
-    <span class="cv-btn-label-mobile">Mon CV</span>
+    <span class="cv-btn-label-desktop">{text.label}</span>
+    <span class="cv-btn-label-mobile">{text.shortLabel}</span>
     <span class="cv-badge-group">
       {cvVersions.map((cv) => (
         <span
           class="cv-badge-lang"
           data-dl-lang={cv.lang}
           data-file={cv.file}
-          data-toast={cv.toast}
-          title={cv.badgeTitle}
+          data-toast={cv.toast[lang]}
+          title={cv.badgeTitle[lang]}
         >
           {cv.lang.toUpperCase()}
         </span>
@@ -34,14 +39,20 @@ import { cvVersions } from '../data/home';
     </span>
   </button>
 
-  <div class="cv-menu-popover" id="cvMenuPopover" role="menu" aria-label="Choisir la langue du CV">
+  <div class="cv-menu-popover" id="cvMenuPopover" role="menu" aria-label={text.menu}>
     <div class="cv-menu-header">
       <span class="cv-menu-header-dot">●</span>
-      <span>Sélectionner la version (PDF)</span>
+      <span>{text.menuTitle}</span>
     </div>
     {cvVersions.map((cv) => (
       <a href={`/${cv.file}`} download={cv.file} class="cv-menu-item" role="menuitem">
-        <img src={cv.flag.src} alt={cv.flag.alt} class="cv-menu-flag-img" width="22" height="15" />
+        <img
+          src={cv.flag.src}
+          alt={cv.flag.alt[lang]}
+          class="cv-menu-flag-img"
+          width="22"
+          height="15"
+        />
         <span class="cv-menu-title">{cv.label}</span>
         <span class="cv-menu-action">PDF ↵</span>
       </a>
