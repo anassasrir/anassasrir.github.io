@@ -516,7 +516,7 @@ function ensureQrModalHtml() {
         <div class="qr-modal-body">
           <div class="qr-modal-profile">
             <div class="qr-modal-avatar-frame">
-              <img src="anass-bw-transparent.png" alt="Anass Asrir" class="qr-modal-avatar">
+              <img src="/anass-bw-transparent.png" alt="Anass Asrir" class="qr-modal-avatar">
             </div>
             <div class="qr-modal-profile-text">
               <h3 class="qr-modal-name">Anass Asrir</h3>
@@ -525,7 +525,7 @@ function ensureQrModalHtml() {
           </div>
 
           <div class="qr-modal-box">
-            <img src="qr/qrcode-light.png" alt="QR Code Portfolio" class="qr-modal-img" width="210" height="210">
+            <img src="/qr/qrcode-light.png" alt="QR Code Portfolio" class="qr-modal-img" width="210" height="210">
           </div>
 
           <div class="qr-modal-url-pill">
@@ -543,7 +543,7 @@ function ensureQrModalHtml() {
               </svg>
               <span>Copier le lien</span>
             </button>
-            <a href="qr/qrcode-light.png" download="QR-Code-Anass-Asrir.png" class="social-button">
+            <a href="/qr/qrcode-light.png" download="QR-Code-Anass-Asrir.png" class="social-button">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>

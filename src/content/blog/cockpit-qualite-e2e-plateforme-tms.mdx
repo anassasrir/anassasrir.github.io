@@ -1,0 +1,396 @@
+---
+title: Concevoir une plateforme TMS et un cockpit qualité E2E
+subtitle: "Architecture, interconnexion d'outils et métriques DORA : comment j'ai industrialisé un Test Management System relié à Playwright, GitLab CI, Jira et SonarQube."
+description: "Retour d'expérience : un TMS sur mesure relié à Playwright, GitLab CI, Jira et SonarQube, avec Living Documentation, régression visuelle et métriques DORA."
+pubDate: 2026-11-27
+updatedDate: 2026-12-03
+tags: [Architecture QA, Playwright-BDD, DORA, CI/CD, FinTech]
+cover:
+  src: /showcase_videos/posters/01_dashboard_showcase.webp
+  social: /showcase_videos/posters/social/01_dashboard_showcase.jpg
+  alt: 'Tableau de bord du cockpit qualité : un anneau de réussite des tests par projet.'
+  caption: "Le tableau de bord du cockpit : le taux de réussite de chaque projet, d'un coup d'œil."
+---
+
+import CodeBlock from '../../components/blog/CodeBlock.astro';
+import Demo from '../../components/blog/Demo.astro';
+import KeyFigures from '../../components/blog/KeyFigures.astro';
+import TableScroll from '../../components/blog/TableScroll.astro';
+import ToolHeading from '../../components/blog/ToolHeading.astro';
+import ToolNote from '../../components/blog/ToolNote.astro';
+
+Comment j'ai conçu, orchestré et industrialisé un **Test Management System (TMS)** de nouvelle génération : interconnecté nativement à l'écosystème d'ingénierie (**Playwright**, **GitLab CI**, **Jira**, **SonarQube**), propulsé par une Living Documentation Gherkin en français, une stratégie de régression visuelle A/B multi-frameworks (Vue 2 vers Vue 3 Tailwind 4) et un pilotage scientifique des performances de livraison DORA.
+
+<KeyFigures
+  items={[
+    {
+      value: '151+',
+      label: 'scénarios BDD E2E',
+      detail: 'Desktop Chromium et mobile iPhone 14, 100 % passants en CI',
+    },
+    {
+      value: '194',
+      label: 'snapshots visuels A/B',
+      detail: 'Chaînage screens1 (Vue 2) vers screens2 (Vue 3 Tailwind 4)',
+    },
+    {
+      value: '100 %',
+      label: 'Living Documentation',
+      detail: 'Spécifications en Gherkin français (# language: fr) lisibles par le Métier',
+    },
+    {
+      value: '0 %',
+      label: 'flakiness résiduelle',
+      detail: 'Locators polymorphes .or() et neutralisation des micro-animations CSS',
+    },
+    {
+      value: '>99 %',
+      label: "gain d'effort d'ingénierie",
+      detail: 'Orchestration assistée par IA avec protocole de rebase sans conflit',
+    },
+    {
+      value: '8',
+      label: 'démonstrations vidéo',
+      detail: 'Les modules de la plateforme enregistrés en conditions réelles',
+    },
+  ]}
+/>
+
+## Contexte et genèse du projet
+
+Dans le cadre d'un **écosystème FinTech et bancaire d'entreprise** hautement transactionnel, la fiabilité des parcours utilisateurs conditionne directement la conformité réglementaire (MIFID II, DDA, RGPD) et l'expérience client. Ces applications gèrent des flux critiques : formulaires d'adhésion multi-étapes avec contrôles KYC stricts, simulateurs financiers avec projections d'objectifs et grilles de profils d'investissement, moteurs de calculs fiscaux et synthèses budgétaires complexes.
+
+Historiquement, l'automatisation E2E reposait sur une suite monolithique fragile et fragmentée. Cette situation se heurtait à **quatre limites opérationnelles majeures** :
+
+- **Un socle historique lourd et instable, avec des runs de 6 à 8 heures par jour.** L'ancienne suite de tests souffrait d'une couverture très parcellaire tout en nécessitant **6 à 8 heures d'exécution quotidienne**. Cette lenteur extrême, combinée à une instabilité chronique (flakiness élevé), créait un goulet d'étranglement qui bloquait les mises en production, rendait les cycles de livraison trop dépendants d'interventions manuelles et imposait un coût de maintenance astronomique.
+- **Un angle mort pour le Produit, avec des silos PO, Métier et QA.** Le code impératif TypeScript était inaccessible aux Product Owners et Business Analysts. Les exigences écrites dans Jira divergeaient rapidement de ce que les tests vérifiaient réellement, rendant la documentation obsolète dès le sprint suivant.
+- **Le défi d'une refonte front-end d'envergure.** La réécriture progressive des interfaces (passage d'une stack Vue 2 historique vers un Design System propriétaire, puis vers Vue 3 propulsé par Tailwind CSS 4) menaçait de briser en chaîne les sélecteurs de tests à chaque livraison.
+- **L'inadéquation des outils TMS SaaS traditionnels.** Les solutions du marché (Xray, TestRail, Zephyr) imposent une saisie manuelle redondante, ne savent pas manipuler les baselines visuelles A/B, ne fournissent aucune analyse différentielle (Run N-1 vs Run N) et sont incapables de corréler en temps réel l'exécution des tests avec les métriques de livraison **DORA**.
+
+> L'objectif : développer une plateforme sur mesure qui agit comme le **centre nerveux de la qualité logicielle**. Un tableau de bord capable de streamer les exécutions Playwright, d'isoler les régressions en un clic, de matérialiser la Living Documentation Gherkin, de piloter la couverture des Epics Jira et d'offrir une gouvernance scientifique de la stabilité des releases.
+
+## Architecture de la plateforme
+
+Pour garantir une réactivité instantanée et une scalabilité face à des matrices d'exécutions massives, le QA Dashboard repose sur une **architecture modulaire en 4 couches fonctionnelles** :
+
+1. **Moteur d'ingestion et webhooks** (`POST /api/v1/runs/ingest`). Point de collecte unifié recevant en temps réel les flux d'événements de tests (Playwright Reporter), les notifications GitLab CI, les webhooks Jira et les rapports SonarQube.
+2. **Datastore de séries et d'événements** (Time-Series & Run Repository). Modèle de données optimisé pour les séries temporelles : empreintes de scénarios, métriques de durée, statuts pass/fail, stacktraces et liens d'artefacts (vidéos, traces).
+3. **Moteur de corrélation et de diffs** (Delta Engine & DORA Aggregator). Algorithme d'analyse différentielle O(N) comparant automatiquement les runs (N-1 vs N), détectant les régressions et le flakiness, et calculant les indicateurs DORA consolidés.
+4. **Interface réactive et cockpit** (Interactive Single-Page App). Application web moderne avec filtres multi-projets, graphiques de tendance interactifs, inspection multimédia des artefacts et mini-jeu d'éradication de bugs.
+
+### Modélisation des données et signature unique des scénarios
+
+L'un des défis majeurs dans un écosystème de tests dynamiques est de suivre un même scénario au fil des renommages et des évolutions de code. Chaque cas de test est identifié par une **signature d'empreinte immuable** composée de :
+
+```text
+ScenarioSignature = Hash(Domain + FeatureFile + ScenarioTitle + GherkinTags)
+```
+
+### Architecture multi-projets et cloisonnement des domaines
+
+Pour répondre aux besoins d'une organisation gérant plusieurs produits indépendants, la plateforme repose sur un **Multi-Project Design** natif : elle centralise au sein d'une même instance les dépôts du portail client, des espaces conseillers B2B, des moteurs de simulations et des briques transactionnelles. Chaque projet conserve son référentiel de tests, ses branches Git et ses variables d'exécution dédiées, tout en partageant le socle d'ingestion, le comparateur de runs et la gouvernance globale des métriques DORA.
+
+## Interconnexion des outils
+
+La véritable force de la plateforme réside dans son **interconnexion native avec l'outillage DevOps existant**. Aucune double saisie manuelle n'est requise : les flux de données sont capturés automatiquement à chaque étape du cycle de vie du code.
+
+<ToolHeading tools={['playwright', 'cucumber']}>Playwright et BDD</ToolHeading>
+
+Framework d'automatisation E2E, branché sur un **Custom Reporter**.
+
+- **Flux de données :** résultats d'étapes Gherkin, durée sub-seconde par step, stacktraces d'erreur, captures d'écran, vidéos WebM, traces Playwright (.zip).
+- **Déclencheur :** événements `onTestEnd` et `onEnd` du Reporter Playwright exécuté en fin de suite.
+- **Valeur pour le cockpit :** visualisation instantanée de l'étape métier défaillante, replay vidéo dans le navigateur et arborescence du Plan de Test toujours synchronisée avec Git.
+
+<ToolHeading tools={['gitlab']}>GitLab CI/CD</ToolHeading>
+
+Orchestrateur de pipeline et runners, branché sur les **webhooks de pipeline**.
+
+- **Flux de données :** Pipeline ID, Commit SHA, branche source et cible, numéro de Merge Request, auteur, runner ID et environnement cible (DEV, DEV-VUE3, STAGING).
+- **Déclencheur :** GitLab Pipeline Events Webhook déclenché lors du statut `success` ou `failed`.
+- **Valeur pour le cockpit :** corrélation immédiate entre un échec de test et le commit exact qui l'a introduit, sans ouvrir la console GitLab.
+
+<ToolHeading tools={['jira']}>Jira Software</ToolHeading>
+
+Gestion de projet et suivi des anomalies, via l'**API REST et les tags Gherkin**.
+
+- **Flux de données :** identifiants d'User Stories (`@jira:US-123`), Epics métier (`@epic:onboarding`), statuts des anomalies et dates de résolution.
+- **Déclencheur :** extraction des tags Gherkin par le parser AST et synchronisation planifiée avec l'API REST Jira.
+- **Valeur pour le cockpit :** calcul automatique de la couverture fonctionnelle par Epic (graphique donut), suivi du MTTR (chute de 59 jours à 9,5 jours) et du taux d'échappement des anomalies (Bug Escape Rate réduit de 69 % à 8 %).
+
+<ToolHeading tools={['sonarqube']}>SonarQube et audits de production</ToolHeading>
+
+Qualité de code et conformité, via l'**API Sonar et les rapports LCOV**.
+
+- **Flux de données :** rapports de couverture unitaire et composants (LCOV, Cobertura), scores de Quality Gate, indicateurs de vulnérabilité et audits de performance web.
+- **Déclencheur :** webhook de fin d'analyse SonarQube et jobs d'audits planifiés en staging et en production.
+- **Valeur pour le cockpit :** une vision panoramique combinant la santé statique du code (dette, sécurité) et la validation dynamique E2E sur une seule et même page.
+
+<ToolHeading tools={['cloudflare']}>Sécurisation Zero Trust avec Cloudflare Access</ToolHeading>
+
+Les environnements internes étant verrouillés derrière des passerelles **Cloudflare Access (Zero Trust)**, les runners headless de GitLab CI ne pouvaient accéder aux pages protégées sans authentification. J'ai implémenté un middleware d'injection dynamique de _Service Tokens machine-to-machine_ directement au niveau des requêtes réseau de Playwright :
+
+<CodeBlock title="playwright/configurePage.ts" caption="Injection des Service Tokens Zero Trust dans les requêtes de Playwright">
+
+```ts
+import { Page } from '@playwright/test';
+
+export const configurePage = async (page: Page) => {
+  const cfId = process.env.CF_ACCESS_ID || '';
+  const cfSecret = process.env.CF_ACCESS_SECRET || '';
+
+  // Interception des requêtes vers les domaines applicatifs protégés par Zero Trust
+  await page.route('**/*', async (route) => {
+    const url = route.request().url();
+    if (url.includes('enterprise-domain.internal') || url.includes('app.internal')) {
+      await route.continue({
+        headers: {
+          ...route.request().headers(),
+          ...(cfId ? { 'CF-Access-Client-Id': cfId } : {}),
+          ...(cfSecret ? { 'CF-Access-Client-Secret': cfSecret } : {}),
+          'Cache-Control': 'no-cache',
+        },
+      });
+    } else {
+      await route.continue();
+    }
+  });
+};
+```
+
+</CodeBlock>
+
+<ToolHeading tools={['infisical']}>Gestion chiffrée des secrets CI/CD avec Infisical</ToolHeading>
+
+Pour éliminer la dispersion des jetons sensibles dans les variables de dépôts Git, l'ensemble des secrets d'authentification (tokens Cloudflare Access, clés d'API Jira, tokens d'ingestion TMS) est centralisé et synchronisé en temps réel via **Infisical**. Les runners GitLab CI injectent les secrets chiffrés dynamiquement en mémoire lors du cycle d'exécution, garantissant une étanchéité absolue et une conformité rigoureuse aux standards de sécurité bancaire et FinTech.
+
+## Le socle d'automatisation Playwright-BDD
+
+Pour garantir que les tests ne subissent pas la refonte graphique tout en restant lisibles par les équipes Produit, l'automatisation repose sur le principe de **Living Documentation** propulsé par `playwright-bdd`, avec des scénarios rédigés en français (`# language: fr`).
+
+<ToolHeading tools={['vuejs', 'tailwindcss']}>
+  Des locators polymorphes multi-frameworks avec .or()
+</ToolHeading>
+
+Au cours de la migration, les composants coexistent sous trois versions dans les différents environnements de test : composants historiques Vuetify 2, composants intermédiaires du Design System, et composants modernisés sous Vue 3 avec Tailwind CSS 4. Pour éviter d'avoir à maintenir des tests distincts, j'ai introduit des **locators polymorphes résilients** :
+
+<CodeBlock title="pages/portal/ProfileFormPage.ts" caption="Un seul locator pour les trois générations de composants">
+
+```ts
+// Locator polymorphe résistant aux refontes : Vue 3 Tailwind 4, Design System et Vuetify 2
+public getProfileSelectField() {
+  return this.page
+    .locator('[data-test="profile-select-vue3"]')   // 1. Cible moderne Vue 3 / Tailwind 4
+    .or(this.page.locator('.ds-select-profile'))     // 2. Composant Design System intermédiaire
+    .or(this.page.locator('.v-select[name="status"]')); // 3. Sélecteur historique Vuetify 2
+}
+
+// Méthode métier unifiée appelée par les Step Definitions Gherkin
+public async selectProfileStatus(status: string) {
+  await this.waitForNoLoadersAndNoBlur();
+  const select = this.getProfileSelectField();
+  await select.scrollIntoViewIfNeeded();
+  await select.click();
+  await this.page.locator(`[role="option"]:has-text("${status}")`).click();
+}
+```
+
+</CodeBlock>
+
+### Neutraliser les micro-animations pour des tests déterministes
+
+Pour éradiquer la flakiness liée aux transitions graphiques et aux filtres de flou CSS, la fonction `waitForNoLoadersAndNoBlur` attend de façon déterministe que le DOM soit stable avant toute assertion ou capture d'écran :
+
+- disparition de tous les indicateurs de chargement : `[aria-busy="true"]`, `.skeleton-loader`, `.loading-spinner` ;
+- rétablissement nominal de l'opacité et retrait des filtres `backdrop-filter: blur(...)` ;
+- stabilisation du trafic réseau via `waitForLoadState('networkidle')`, combinée à une temporisation de sécurité.
+
+## Les 8 démonstrations en vidéo
+
+Chaque module de la plateforme a été enregistré en conditions réelles. Pour chacun : ce qu'il montre, ce qu'il fait gagner en temps, en analyse et en performance, et les outils auxquels il est branché.
+
+### Tableau de bord global et courbes temporelles multi-périodes
+
+<Demo
+  video="01_dashboard_showcase"
+  number={1}
+  module="Cockpit exécutif"
+  caption="Vue d'ensemble et tendance temporelle des KPI"
+/>
+
+Vue d'ensemble de la santé des tests : taux de réussite consolidé, volume de scénarios exécutés, durée moyenne des runs et courbes d'évolution temporelle dynamique.
+
+- **Temps :** élimine le besoin de compiler manuellement des rapports de tests épars. La vision d'ensemble du statut de la release est accessible en **1 seconde** au lieu de 20 minutes d'inspection manuelle.
+- **Analyse :** bascule instantanée de la perspective temporelle (**7 jours**, **30 jours**, **3 mois**, **tout l'historique**) pour identifier immédiatement si une dégradation de qualité est ponctuelle ou structurelle.
+- **Performance :** détection immédiate des dérives de durée d'exécution globale du pipeline CI, permettant d'intervenir avant que le temps de build ne pénalise la vélocité de l'équipe dev.
+
+<ToolNote tools={['playwright', 'gitlab']}>
+  Agrège les événements envoyés par le **Custom Reporter Playwright** et les webhooks de fin de
+  pipeline de **GitLab CI** dans un datastore de séries temporelles.
+</ToolNote>
+
+### Diagnostic chirurgical d'un échec : Gherkin, stacktrace et artefacts
+
+<Demo
+  video="02_details_failed_test_showcase"
+  number={2}
+  module="Diagnostic d'incident"
+  caption="Diagnostic d'échec, stacktrace et artefacts"
+/>
+
+Lorsqu'un test échoue en CI, la vue détail isole l'étape Gherkin exacte en faute, affiche la stacktrace technique complète, la vidéo de la session et la capture d'écran horodatée.
+
+- **Temps :** fin du téléchargement de lourdes archives de traces ou de la reproduction manuelle en local. Le développeur visualise le moment précis de l'échec directement dans son navigateur en **10 secondes**.
+- **Analyse :** l'erreur est contextualisée en langage naturel (l'étape fonctionnelle Gherkin en rouge) plutôt que par un sélecteur CSS brut. Développeurs et PO savent immédiatement s'il s'agit d'un bug métier ou technique.
+- **Performance :** le profiling pas-à-pas affiche le temps consommé par chaque step Gherkin (en millisecondes), permettant d'isoler les requêtes API ou animations lentes qui ralentissent la suite de tests.
+
+<ToolNote tools={['playwright', 'gitlab']}>
+  Connecté directement aux **artefacts de build GitLab CI** et aux traces Playwright, avec
+  anonymisation dynamique des données à la volée.
+</ToolNote>
+
+### Historique chronologique multi-runs et déclencheur comparatif
+
+<Demo
+  video="03_history_showcase"
+  number={3}
+  module="Traçabilité CI/CD"
+  caption="Historique multi-runs et déclencheur comparatif"
+/>
+
+Journal consolidé de toutes les exécutions de pipeline avec filtrage par branche, environnement et statut, doté d'une sélection multi-runs intuitive et d'une barre d'action flottante.
+
+- **Temps :** permet de sélectionner deux passages de pipeline quelconques (par exemple le run d'hier et celui d'aujourd'hui) et de déclencher leur comparaison différentielle sans aucune manipulation de fichiers.
+- **Analyse :** affiche la corrélation entre les runs et les événements Git (commit, auteur, branche de refonte Vue 3 ou branche master), offrant une traçabilité totale sur l'origine des régressions.
+- **Performance :** surveillance de la stabilité au fil des exécutions successives et détection précoce des tests instables (flaky) qui oscillent entre pass et fail d'un run à l'autre sans modification de code.
+
+<ToolNote tools={['gitlab']}>
+  Synchronisé en continu avec les métadonnées de pipelines de **GitLab CI** via API REST et
+  événements webhooks sécurisés.
+</ToolNote>
+
+### Comparateur de runs : détecter les régressions et les deltas
+
+<Demo
+  video="04_compare_showcase"
+  number={4}
+  module="Analyse différentielle"
+  caption="Comparateur de runs (diff N-1 vs N)"
+/>
+
+Le moteur différentiel confronte deux exécutions distinctes (Run N-1 vs Run N) et isole automatiquement les régressions pures, les corrections effectives et les écarts de durée.
+
+- **Temps :** évite de relire la totalité d'un rapport de 150 tests. Le comparateur n'affiche que les **deltas réels**, réduisant le temps d'analyse de release de 45 minutes à **3 minutes**.
+- **Analyse :** distinction nette entre les vraies régressions (tests passants devenus KO), les tests réparés (tests KO redevenus passants) et les tests stables. La causalité de la Merge Request est indiscutable.
+- **Performance :** matrice différentielle de durée qui met en évidence les scénarios dont le temps d'exécution a augmenté significativement (+15 s) suite à l'introduction d'un nouveau composant ou d'une requête non optimisée.
+
+<ToolNote tools={['playwright']}>
+  Moteur de calcul interne au TMS réalisant la jointure par empreinte unique de scénario
+  (`ScenarioSignature`) en mémoire, en O(N).
+</ToolNote>
+
+### Arborescence du plan de test et rendu Gherkin en direct
+
+<Demo
+  video="05_testplan_showcase"
+  number={5}
+  module="Référentiel métier vivant"
+  caption="Plan de test et Living Documentation Gherkin"
+/>
+
+Synchronisation bidirectionnelle avec le dépôt Git : navigation fluide dans l'arborescence des dossiers de tests, visualisation des fichiers `.feature` avec coloration syntaxique et statut de passage associé.
+
+- **Temps :** supprime toute double maintenance de documentation de test. Les fichiers `.feature` constituent simultanément la spécification et le code exécutable, garantissant **zéro désynchronisation**.
+- **Analyse :** permet aux Product Owners et Business Analysts de relire directement les règles de gestion et d'auditer la couverture fonctionnelle sans installer Node.js ni ouvrir un IDE.
+- **Performance :** permet de cibler l'exécution de sous-ensembles précis grâce aux tags Gherkin (`@smoke`, `@critical`, `@visual`) directement visibles dans l'arborescence.
+
+<ToolNote tools={['cucumber', 'playwright']}>
+  Parser AST Gherkin natif interconnecté avec le référentiel de code Git et corrélé aux résultats
+  d'exécution Playwright.
+</ToolNote>
+
+### Qualité de code, couverture et audits de production
+
+<Demo
+  video="06_quality_code_showcase"
+  number={6}
+  module="Ingénierie logicielle"
+  caption="Qualité de code, couverture et audits de production"
+/>
+
+Suivi continu de la santé du code source : courbes d'évolution de la couverture de tests (Jest, Vitest, Playwright), fenêtre d'audits de production (sécurité, conformité, performance) et filtrage par typologie de dépôt.
+
+- **Temps :** unifie sur un écran unique les métriques de qualité statique et dynamique, évitant de naviguer entre SonarQube, les rapports de couverture et les dashboards Lighthouse.
+- **Analyse :** met en perspective la couverture unitaire par rapport aux tests E2E pour repérer les zones de code insuffisamment protégées (pyramide de tests équilibrée).
+- **Performance :** surveillance des scores de performance en production (Core Web Vitals, temps de réponse serveur) permettant de détecter les régressions de chargement avant le déploiement général.
+
+<ToolNote tools={['sonarqube', 'vitest']}>
+  Connecteur d'ingestion des rapports **LCOV / Cobertura** et synchronisation avec les Quality Gates
+  **SonarQube**.
+</ToolNote>
+
+### Piloter les DORA metrics, l'escape rate et la couverture par Epic
+
+<Demo
+  video="07_dora_bugs_and_coverage_showcase"
+  number={7}
+  module="Métriques DORA et delivery"
+  caption="DORA metrics, MTTR et couverture par Epic"
+/>
+
+Mesure scientifique de la performance de livraison logicielle : Mean Time to Restore (MTTR de 59 jours à 9,5 jours), taux d'échappement des anomalies (Bug Escape Rate réduit de 69 % à 8 %) et donut de couverture par Epic Jira.
+
+- **Temps :** génération instantanée des KPI de gouvernance pour les revues de sprint et comités de direction, remplaçant des heures d'extraction manuelle de tickets Jira et de logs CI.
+- **Analyse :** démontre l'effondrement du Bug Escape Rate (chute de **69 % à 8 %**, qui continue de s'améliorer au fil des sprints) et identifie immédiatement les Epics métier les moins couvertes.
+- **Performance :** sur les périmètres les plus critiques, le temps moyen de résolution des anomalies est passé de **59 jours à 9,5 jours**. Les équipes détectent et corrigent les anomalies dès le pipeline CI au lieu de subir de longs cycles de débogage tardifs.
+
+<ToolNote tools={['gitlab', 'jira']}>
+  Croisement automatisé des webhooks de déploiement **GitLab CI** et des tickets d'anomalies de
+  l'API REST **Jira**.
+</ToolNote>
+
+### « Pause QAfé » : chasser les vrais bugs en jouant
+
+<Demo
+  video="08_pause_qafe_showcase"
+  number={8}
+  module="Culture qualité et gamification"
+  caption="Pause QAfé et chasse aux bugs gamifiée"
+/>
+
+Une approche ludique : pendant les pauses café, développeurs et testeurs peuvent écraser les bugs qui apparaissent à l'écran. Au clic et au survol, chaque bug révèle sa véritable carte d'identité, issue d'un test défaillant ou flaky dans le run en cours.
+
+- **Temps :** transforme la corvée d'analyse des tests instables en une activité collective rapide et engageante durant les temps informels de l'équipe.
+- **Analyse :** désamorce la frustration liée aux tests défaillants en exposant visuellement leurs métadonnées réelles (stacktrace, composant, date d'apparition) de façon pédagogique.
+- **Performance :** stimule une dynamique collective d'éradication de la flakiness. L'équipe vise un score de « zéro bug à l'écran », contribuant activement à la propreté du pipeline CI.
+
+<ToolNote tools={['playwright', 'jira']}>
+  Générateur d'entités en temps réel branché sur le flux des derniers runs Playwright et les
+  anomalies extraites de Jira.
+</ToolNote>
+
+## Synthèse des gains
+
+Mesure concrète de l'impact de la plateforme sur la vélocité de l'équipe et la qualité du produit livré.
+
+<TableScroll>
+
+| Axe de valeur              | Avant : monolithe Playwright isolé                                                                              | Après : plateforme TMS et cockpit qualité                                                                           | Gain mesuré                                             |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Temps de diagnostic        | Téléchargement manuel des logs CI de 2 000 lignes et reproduction en local (~30 min par incident).              | Étape Gherkin surlignée en rouge, vidéo rejouable et capture en un clic sur le dashboard.                           | **Temps divisé par 6 (moins de 5 min)**                 |
+| Analyse de régression      | Comparaison mentale entre deux exécutions sans historique consolidé.                                            | Comparateur de runs N-1 vs N affichant instantanément la matrice des deltas.                                        | **Isolation immédiate de la MR en faute**               |
+| Collaboration PO et Métier | Code TypeScript impératif illisible pour le Produit ; documentation Jira obsolète.                              | Living Documentation en français (# language: fr) synchronisée en direct avec Git.                                  | **100 % de compréhension partagée**                     |
+| Résilience aux refontes    | Casse systématique des sélecteurs lors des migrations graphiques (Vue 2 vers Vue 3).                            | Locators polymorphes `.or()` absorbant les 3 états graphiques sans duplication de test.                             | **Zéro refactor de test lors de la bascule Tailwind 4** |
+| Stabilité et durée de run  | Ancienne suite fragile nécessitant 6 à 8 heures d'exécution quotidienne, flakiness élevé, livraisons bloquées.  | Suite Playwright parallélisée en quelques minutes, synchronisation déterministe `waitForNoLoadersAndNoBlur`.        | **0 % de flakiness, runs divisés par 30**               |
+| Détection de bugs et ROI   | Bugs fonctionnels découverts tardivement en staging ou par les utilisateurs en production ; ROI de test faible. | Interception précoce de dizaines d'anomalies critiques dès les Merge Requests (adhésions, KYC, fiscalité, rachats). | **Bugs bloquants stoppés avant la prod**                |
+| Pilotage DORA et delivery  | Statistiques globales de build CI sans corrélation métier ni suivi d'incidents.                                 | Cockpit DORA complet (MTTR réduit de 59 j à 9,5 j, Escape Rate passé de 69 % à 8 %, couverture d'Epics Jira).       | **Gouvernance data-driven pour le Management**          |
+
+</TableScroll>
+
+## Bilan et enseignements
+
+Ce projet illustre une mutation profonde de l'ingénierie qualité logicielle. Le rôle d'un Lead SDET ne se limite plus à automatiser des scénarios en bout de chaîne : il consiste à **concevoir des écosystèmes d'ingénierie résilients et collaboratifs**.
+
+- **Rapprocher la Tech et le Produit.** En faisant des fichiers Gherkin la source unique de vérité, la spécification devient le test et le test devient la documentation vivante.
+- **Sécuriser les transitions technologiques.** Les locators polymorphes et le chaînage de baselines A/B ont permis à l'équipe de développement de migrer son front-end vers Vue 3 et Tailwind 4 en toute sérénité, sans régression en production.
+- **Fournir une visibilité de niveau entreprise.** En connectant Playwright, GitLab CI, Jira et SonarQube au sein d'un cockpit centralisé, chaque acteur (développeur, QA Lead, PO, Engineering Manager) dispose en permanence des indicateurs pertinents pour décider et livrer en confiance.

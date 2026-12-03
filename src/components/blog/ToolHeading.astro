@@ -1,0 +1,33 @@
+---
+// Subheading of an article that names tools: their official logos, then the title
+import type { ToolId } from '../../data/tools';
+import ToolLogos from './ToolLogos.astro';
+
+interface Props {
+  tools: ToolId[];
+}
+
+const { tools } = Astro.props;
+const text = (await Astro.slots.render('default')).replace(/<[^>]+>/g, '').trim();
+const id = text
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+---
+
+<h3 class="tool-heading" id={id}>
+  <ToolLogos tools={tools} size={26} />
+  <span>
+    <slot />
+  </span>
+</h3>
+
+<style>
+  .tool-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+</style>

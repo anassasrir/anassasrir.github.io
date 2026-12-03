@@ -5,18 +5,21 @@ const NAV = [
   { label: 'Parcours', path: '/about' },
   { label: 'Projets', path: '/projects' },
   { label: 'Formations', path: '/formations' },
-  { label: 'Case Study', path: '/tms-case-study' },
+  { label: 'Blog', path: '/blog' },
   { label: 'Catch My Stack', path: '/catch-my-stack' },
 ];
 
-for (const { name, path } of PAGES) {
-  test(`${name}: the header marks the current page only`, async ({ page }) => {
-    await page.goto(path);
+for (const entry of PAGES) {
+  test(`${entry.name}: the header marks the current page only`, async ({ page }) => {
+    await page.goto(entry.path);
     const header = page.locator('.site-header');
     await expect(header).toBeVisible();
-    const current = header.locator('[aria-current="page"]');
+    // A sub-page (an article) marks its section instead of a page
+    const section = 'section' in entry ? entry.section : undefined;
+    const current = header.locator(section ? '[aria-current="true"]' : '[aria-current="page"]');
     await expect(current).toHaveCount(1);
-    await expect(current).toHaveAttribute('href', path);
+    await expect(current).toHaveAttribute('href', section ?? entry.path);
+    if (section) await expect(header.locator('[aria-current="page"]')).toHaveCount(0);
   });
 }
 

@@ -24,7 +24,7 @@ test('bullets keep their bold and code parts', async ({ page }) => {
   await expect(anatec.locator('strong', { hasText: '6 à 8 heures par jour' })).toBeVisible();
   await expect(anatec.locator('code', { hasText: '.or()' })).toBeVisible();
   await expect(anatec.locator('.timeline-bullets')).not.toContainText('**');
-  await expect(anatec.locator('a[href="/tms-case-study"]')).toBeVisible();
+  await expect(anatec.locator('a[href="/blog/cockpit-qualite-e2e-plateforme-tms"]')).toBeVisible();
 });
 
 test('key figures, certifications and skills come from the data', async ({ page }) => {

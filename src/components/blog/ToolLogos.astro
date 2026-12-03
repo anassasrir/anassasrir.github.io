@@ -1,0 +1,39 @@
+---
+// Official logos of the tools, side by side (src/data/tools.ts)
+import { tools, type ToolId } from '../../data/tools';
+
+interface Props {
+  tools: ToolId[];
+  /** Height in pixels */
+  size?: number;
+}
+
+const { tools: ids, size = 22 } = Astro.props;
+---
+
+<span class="tool-logos">
+  {ids.map((id) => (
+    <img
+      src={tools[id].logo}
+      alt={tools[id].name}
+      title={tools[id].name}
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+</span>
+
+<style>
+  .tool-logos {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  img {
+    object-fit: contain;
+  }
+</style>

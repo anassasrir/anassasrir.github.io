@@ -24,7 +24,7 @@ export const stacks = [
   {
     id: 'cypress',
     name: 'Cypress',
-    icon: 'icons/cypress.svg',
+    icon: '/icons/cypress.svg',
     category: 'AUTOMATION E2E',
     timing: '4+ ans • Production',
     role: 'Architecture E2E TypeScript & validation des Pull Requests',
@@ -45,7 +45,7 @@ export const stacks = [
   {
     id: 'playwright',
     name: 'Playwright',
-    icon: 'icons/playwright.svg',
+    icon: '/icons/playwright.svg',
     category: 'AUTOMATION E2E',
     timing: 'Production FinTech',
     role: 'Architecture Playwright-BDD, Living Documentation & Cockpit Qualité TMS',
@@ -65,7 +65,7 @@ export const stacks = [
   {
     id: 'selenium',
     name: 'Selenium WebDriver',
-    icon: 'icons/selenium.svg',
+    icon: '/icons/selenium.svg',
     category: 'ENTERPRISE QA',
     timing: '6+ ans • Standard',
     role: "Frameworks Page Object Model d'entreprise (C# & Java) et Grid",
@@ -90,7 +90,7 @@ export const stacks = [
   {
     id: 'typescript',
     name: 'TypeScript / JS',
-    icon: 'icons/typescript.svg',
+    icon: '/icons/typescript.svg',
     category: 'LANGAGES & DEV',
     timing: 'Quotidien',
     role: 'Typage strict, architecture logicielle des frameworks et web apps',
@@ -110,7 +110,7 @@ export const stacks = [
   {
     id: 'github-actions',
     name: 'GitHub Actions',
-    icon: 'icons/github-actions.svg',
+    icon: '/icons/github-actions.svg',
     category: 'CI/CD & SHIFT-LEFT',
     timing: '-90% Feedback',
     role: 'Industrialisation CI/CD : exécution parallèle & validation instantanée',
@@ -130,7 +130,7 @@ export const stacks = [
   {
     id: 'azure-devops',
     name: 'Azure DevOps',
-    icon: 'icons/azure-devops.svg',
+    icon: '/icons/azure-devops.svg',
     category: 'CI/CD & RELEASE',
     timing: '100% Automatisé',
     role: 'Pipelines multi-étapes et Quality Gates avant déploiement en prod',
@@ -146,7 +146,7 @@ export const stacks = [
   {
     id: 'postgresql',
     name: 'PostgreSQL & SQL',
-    icon: 'icons/postgresql.svg',
+    icon: '/icons/postgresql.svg',
     category: 'DATA & BACKEND',
     timing: 'Données de Test',
     role: 'Automatisation de la génération, injection et nettoyage des données API',
@@ -166,7 +166,7 @@ export const stacks = [
   {
     id: 'csharp',
     name: 'C# / .NET',
-    icon: 'icons/csharp.svg',
+    icon: '/icons/csharp.svg',
     category: 'LANGAGES & DEV',
     timing: 'Architecture .NET',
     role: 'Architecture Page Object Model, NUnit et intégration multi-squads',
@@ -182,7 +182,7 @@ export const stacks = [
   {
     id: 'python',
     name: 'Python',
-    icon: 'icons/python.svg',
+    icon: '/icons/python.svg',
     category: 'SCRIPTING & DATA',
     timing: 'Utilitaires & PyTest',
     role: "Scripts d'automatisation, parsing de logs et génération de fixtures",
@@ -197,7 +197,7 @@ export const stacks = [
   {
     id: 'java',
     name: 'Java',
-    icon: 'icons/java.svg',
+    icon: '/icons/java.svg',
     category: 'LANGAGES & ENTERPRISE',
     timing: 'BDD & Enterprise',
     role: "Frameworks BDD d'entreprise Cucumber + Selenium et support pédagogique",
@@ -217,7 +217,7 @@ export const stacks = [
   {
     id: 'postman',
     name: 'Postman & Newman',
-    icon: 'icons/postman.svg',
+    icon: '/icons/postman.svg',
     category: 'API TESTING',
     timing: 'REST & Contrats',
     role: 'Validation fonctionnelle des APIs et exécution automatisée en CI',
@@ -232,7 +232,7 @@ export const stacks = [
   {
     id: 'percy',
     name: 'Percy (BrowserStack)',
-    icon: 'icons/percy.svg',
+    icon: '/icons/percy.svg',
     category: 'VISUAL TESTING',
     timing: '-15% Anomalies UI',
     role: 'Tests de régression visuelle pixel-perfect multi-résolutions',
@@ -248,7 +248,7 @@ export const stacks = [
   {
     id: 'cucumber',
     name: 'Cucumber & Gherkin',
-    icon: 'icons/cucumber.svg',
+    icon: '/icons/cucumber.svg',
     category: 'BDD & MÉTHODOLOGIE',
     timing: '3 Amigos',
     role: 'Spécifications exécutables partagées entre Product, Dev et QA',
@@ -268,7 +268,7 @@ export const stacks = [
   {
     id: 'docker',
     name: 'Docker',
-    icon: 'icons/docker.svg',
+    icon: '/icons/docker.svg',
     category: 'DEVOPS & ENVIRONNEMENTS',
     timing: 'Reproductibilité',
     role: 'Conteneurisation des agents de test, Grid distribué et mocks',
@@ -283,7 +283,7 @@ export const stacks = [
   {
     id: 'powerbi',
     name: 'Power BI & Q-KPIs',
-    icon: 'icons/powerbi.svg',
+    icon: '/icons/powerbi.svg',
     category: 'QUALIMÉTRIE & MANAGEMENT',
     timing: 'Aide à la Décision',
     role: "Tableaux de bord d'analyse de qualité basés sur les données d'exécution",
@@ -299,7 +299,7 @@ export const stacks = [
   {
     id: 'appium',
     name: 'Appium & Ranorex',
-    icon: 'icons/appium.svg',
+    icon: '/icons/appium.svg',
     category: 'MOBILE & APPLICATION',
     timing: 'Multi-Plateformes',
     role: 'Automatisation de tests sur applications mobiles et riches',
@@ -315,7 +315,7 @@ export const stacks = [
   {
     id: 'nextjs',
     name: 'Next.js',
-    icon: 'icons/nextjs.svg',
+    icon: '/icons/nextjs.svg',
     category: 'DEV & FULLSTACK',
     timing: 'Production • App Router',
     role: 'Architecture React Fullstack, Server Components & Actions',
@@ -334,7 +334,7 @@ export const stacks = [
   {
     id: 'react',
     name: 'React',
-    icon: 'icons/react.svg',
+    icon: '/icons/react.svg',
     category: 'FRONTEND & UI',
     timing: 'Moderne',
     role: 'Composants interactifs modulaires & architectures réactives',
@@ -349,7 +349,7 @@ export const stacks = [
   {
     id: 'vuejs',
     name: 'Vue.js 3',
-    icon: 'icons/vuejs.svg',
+    icon: '/icons/vuejs.svg',
     category: 'FRONTEND & PWA',
     timing: 'Composition API',
     role: 'Développement réactif avec Pinia, Vite & animations tactiles',
@@ -364,7 +364,7 @@ export const stacks = [
   {
     id: 'vercel',
     name: 'Vercel',
-    icon: 'icons/vercel.svg',
+    icon: '/icons/vercel.svg',
     category: 'DEPLOY & CLOUD',
     timing: 'Serverless Edge',
     role: 'Déploiement continu automatisé, Edge Functions & monitoring',
@@ -379,7 +379,7 @@ export const stacks = [
   {
     id: 'cloudflare',
     name: 'Cloudflare Pages',
-    icon: 'icons/cloudflare.svg',
+    icon: '/icons/cloudflare.svg',
     category: 'EDGE & CDN',
     timing: 'Edge Hosting',
     role: 'Hébergement edge ultra-rapide mondial, workers & sécurité',
@@ -394,7 +394,7 @@ export const stacks = [
   {
     id: 'supabase',
     name: 'Supabase',
-    icon: 'icons/supabase.svg',
+    icon: '/icons/supabase.svg',
     category: 'BACKEND & BDD',
     timing: 'BaaS Serverless',
     role: 'Backend as a Service, base PostgreSQL managée, Auth & Storage',
@@ -409,7 +409,7 @@ export const stacks = [
   {
     id: 'resend',
     name: 'Resend API',
-    icon: 'icons/resend.svg',
+    icon: '/icons/resend.svg',
     category: 'EMAILS & NOTIFICATIONS',
     timing: 'Transactional API',
     role: "Envoi d'e-mails transactionnels sécurisés et suivi de délivrabilité",
@@ -424,7 +424,7 @@ export const stacks = [
   {
     id: 'web3forms',
     name: 'Web3Forms',
-    icon: 'icons/web3forms.svg',
+    icon: '/icons/web3forms.svg',
     category: 'FORM & SERVERLESS',
     timing: 'Production',
     role: 'Passerelle formulaires serverless avec protection antispam & webhook',
@@ -439,7 +439,7 @@ export const stacks = [
   {
     id: 'tailwindcss',
     name: 'Tailwind CSS',
-    icon: 'icons/tailwindcss.svg',
+    icon: '/icons/tailwindcss.svg',
     category: 'STYLING & DESIGN',
     timing: 'Design System',
     role: 'Design system utility-first, animations et interfaces responsives',
@@ -454,7 +454,7 @@ export const stacks = [
   {
     id: 'vitest',
     name: 'Vitest',
-    icon: 'icons/vitest.svg',
+    icon: '/icons/vitest.svg',
     category: 'TESTING & UNIT',
     timing: 'Ultra-rapide',
     role: "Tests unitaires et d'intégration ultra-rapides compatibles Vite",
