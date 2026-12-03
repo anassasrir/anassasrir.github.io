@@ -2,22 +2,10 @@
 import Footer from '../components/Footer.astro';
 import { certifications, keyFigures, skillFamilies } from '../data/about';
 import { experiences, monthYear, type Experience } from '../data/experiences';
+import { richParts } from '../data/rich-text';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const jobs: readonly Experience[] = experiences;
-
-/** Text with **bold** and `code`, as parts to render */
-const richParts = (text: string) =>
-  text
-    .split(/(\*\*[^*]+\*\*|`[^`]+`)/)
-    .filter(Boolean)
-    .map((part) =>
-      part.startsWith('**')
-        ? { kind: 'strong', text: part.slice(2, -2) }
-        : part.startsWith('`')
-          ? { kind: 'code', text: part.slice(1, -1) }
-          : { kind: 'text', text: part },
-    );
 
 const year = (job: Experience) => job.start.slice(0, 4);
 ---

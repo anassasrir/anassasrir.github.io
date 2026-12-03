@@ -13,7 +13,6 @@ export default defineConfig(
       'playwright-report/',
       'test-results/',
       // Legacy site, rewritten during Phase 3
-      'src/legacy/',
       'public/',
       // Personal tooling
       'tools/',

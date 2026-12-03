@@ -6,11 +6,13 @@ playwright-report/
 test-results/
 tests/**/*-snapshots/
 
-# Legacy site, rewritten during Phase 3: formatting it now would only produce noise
-src/legacy/
+# Legacy shared script and styles, rewritten during Phase 3: formatting them now would only produce noise
 public/
 
 # Personal tooling and raw data exports
 tools/
 scratch/
-data/
+/data/
+
+# Hand-highlighted code samples of the case study: their whitespace is shown as is
+src/data/snippets/

@@ -21,11 +21,9 @@ interface Props {
   title: string;
   description: string;
   bodyClass?: string;
-  /** Stylesheets loaded after style.css */
-  stylesheets?: string[];
 }
 
-const { title, description, bodyClass, stylesheets = [] } = Astro.props;
+const { title, description, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
@@ -39,9 +37,6 @@ const { title, description, bodyClass, stylesheets = [] } = Astro.props;
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="apple-touch-icon" href="favicon.png" />
     <link rel="stylesheet" href="style.css" />
-    {stylesheets.map((href) => (
-      <link rel="stylesheet" href={href} />
-    ))}
   </head>
   <body class={bodyClass}>
     <div class="ambient-glow"></div>
