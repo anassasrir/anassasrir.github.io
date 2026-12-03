@@ -13,7 +13,7 @@ export interface SearchText {
 /** One result of the ⌘K palette */
 export interface SearchEntry extends SearchText {
   id: string;
-  /** Page, anchor, external link, file, or `action:<name>` handled by shared.js */
+  /** Page, anchor, external link, file, or `action:open-contact` / `action:open-qr` */
   url: string;
   /** Group title in the palette */
   category: string;

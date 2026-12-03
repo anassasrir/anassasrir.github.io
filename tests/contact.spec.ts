@@ -46,3 +46,28 @@ test('a valid message is sent and confirmed', async ({ page }) => {
   await expect(page.locator('#contactSuccessState')).toBeVisible();
   await expect(page.locator('#contactForm')).toBeHidden();
 });
+
+test('a refused message shows the reason as text and offers to send it by email', async ({
+  page,
+}) => {
+  await page.route('https://api.web3forms.com/submit', (route) =>
+    route.fulfill({
+      status: 400,
+      json: { success: false, message: '<img src=x onerror=alert(1)>' },
+    }),
+  );
+  await page.goto('/');
+  await page.locator('#openContactBtn').click();
+  await expect(page.locator('#contactName')).toBeFocused();
+  await page.locator('#contactName').fill('Test');
+  await page.locator('#contactEmail').fill('test@example.com');
+  await page.locator('#contactMessage').fill('Bonjour, ceci est un test.');
+  await page.locator('#submitContactBtn').click();
+
+  const alert = page.locator('#contactFormError');
+  await expect(alert).toBeVisible();
+  await expect(alert).toContainText('<img src=x onerror=alert(1)>');
+  await expect(alert.locator('img')).toHaveCount(0);
+  await expect(alert.locator('a')).toHaveAttribute('href', /^mailto:/);
+  await expect(page.locator('#contactForm')).toBeVisible();
+});

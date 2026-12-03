@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 7a (accueil et projets) terminé, en revue (PR #19).
+**Dernière mise à jour :** 2026-12-03, lot 3i (socle partagé) terminé, en revue (PR #20) : la phase 3 est complète.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 3i : finir la phase 3**, à démarrer sur `main` **après le merge des PR #18 puis #19**. Toutes les pages sont portées ; il reste le socle partagé : fenêtre QR en composant (`ensureQrModalHtml`), logique du formulaire de contact, de la palette ⌘K et du toast sortie de `shared.js` en modules typés, `style.css` découpé en `tokens.css` + base + CSS des composants. Au passage : `shared.js` appelle encore `/api/contact` en local (le serveur `serve.js` n'existe plus) et insère le message d'erreur du serveur en HTML sans l'échapper. Rendu identique attendu : captures à 0 pixel d'écart.
+**Phase 4 : FR + EN**, à démarrer sur `main` après le merge de la PR #20. Le site n'a plus de script ni de feuille de style hérités : les textes de l'interface sont tous dans des composants et des modules typés, prêts à être traduits. Commencer par l'i18n Astro (FR à `/`, EN à `/en/`), le sélecteur de langue et `hreflang`, puis traduire page par page.
 
 ---
 
@@ -122,7 +122,7 @@ Principe : les données que `shared.js` contenait en dur sont désormais défini
 - [ ] **Reporté en Phase 3** : contenu affiché des postes et projets (puces, métriques avec contexte, logos, images `cover`) et `activity` (données GitLab d'Anatec). Ils sont encore dans le HTML des pages : les modéliser maintenant créerait des données que rien n'affiche ni ne vérifie ; ils rejoignent `src/data` au portage de chaque page
 - [ ] **Reporté en Phase 4** : index de recherche par langue (`fr` / `en`)
 
-## Phase 3 : portage des pages (rendu identique)
+## Phase 3 : portage des pages (rendu identique) ✅
 
 Découpée en lots courts, une PR chacun. Chaque lot est validé par les captures visuelles (0 pixel d'écart) et une comparaison du DOM avant/après.
 
@@ -237,12 +237,14 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Hub retenu : il remplace `/`, les deux brouillons et leurs tests sont supprimés ; nouveau pitch (accueil et carte auteur du blog)
 - [x] Cartes projets compactées après revue : une phrase courte par ligne problème / solution / résultat (le détail reste dans les dépôts et la recherche ⌘K), libellés en tête de ligne ; chaque section tient sur une ligne sur grand écran (les 4 frameworks côte à côte, 2 par ligne sur tablette) ; les extraits de code des frameworks remplacés par les logos de leurs outils (Cypress + JavaScript, Selenium + Java, Appium + C#, Appium + TypeScript) ; page −36 % sur ordinateur et −28 % sur mobile
 
-### 3i : socle partagé
+### 3i : socle partagé ✅ (PR #20)
 
 - [x] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), ~~projets~~ (#12), ~~formations~~ (#13), ~~parcours~~ (#14), ~~accueil~~ (#15), ~~case study TMS~~ (#16)
 - [x] À chaque portage : sortir de `shared.js` et `style.css` ce qui ne sert qu'à cette page (module et CSS de la page), supprimer les `style=""` inline, modéliser le contenu affiché dans `src/data` (puces, métriques, logos, `cover`, `activity`)
-- [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne) : ~~contact~~ (#15), QR
-- [ ] Fin de phase : `tokens.css` + base + CSS par composant ; ~~`case-study.css` intégré à sa page~~ (#16) ; ~~`src/legacy/` supprimé~~ (#16) ; logique de `shared.js` (contact, palette, toast, QR) en modules typés
+- [x] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne) : ~~contact~~ (#15), ~~QR~~ (#20, `QrModal.astro`)
+- [x] Fin de phase : ~~`case-study.css` intégré à sa page~~ (#16) ; ~~`src/legacy/` supprimé~~ (#16) ; `style.css` découpé dans `src/styles/site/` (tokens, base, toast, palette, QR, contact), compilé et lié avant les autres styles pour garder la cascade ; `shared.js` remplacé par des modules typés dans `src/scripts/site/` (recherche, palette, contact, QR, toast, années) ; `portfolio-data.js` supprimé, les modules importent `src/data` (#20)
+- [x] Corrigés au passage : plus d'appel à `/api/contact` en local ; la raison d'un refus du formulaire est affichée comme texte (elle était insérée en HTML) ; les flèches de la palette suivent l'ordre affiché des résultats (groupés par catégorie) ; suggestions « aucun résultat » sans `onclick` ni style inline
+- [x] Tests : moteur de recherche sans navigateur (`tests/search.spec.ts`), suggestions, flèches, fenêtre QR depuis la palette, ancre de la page courante, copie du lien, refus du formulaire ; captures identiques au pixel sans régénération ; 190 tests verts
 
 ## Phase 4 : FR + EN
 
@@ -301,3 +303,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Lot 3h : Case study TMS                   | #16 | Contenu structuré dans `src/data/case-study.ts`, chapitres et exemples de code en composants, sommaire en module typé, `case-study.css` et 35 styles inline intégrés à la page ; `src/legacy/` supprimé ; captures, texte, styles calculés et comportements identiques ; 142 tests verts                                                                |
 | 2026-12-03 | Blog : le case study devient un article   | #17 | Collection MDX, index, RSS, page article long format (Inter, auteur, temps de lecture, sommaire, progression, partage, carte auteur), JSON-LD et Open Graph ; vrais logos Jira / SonarQube / Infisical ; vidéos avec aperçu et chargement à la lecture ; « Blog » dans la navigation et sur l'accueil, case study retiré de l'accueil ; 162 tests verts |
 | 2026-12-03 | Lot 7a : accueil et projets               | #19 | Catch My Stack retiré des liens ; projets en problème / solution / résultat avec visuels et logos, sans filtre, descriptions corrigées ; accueil en hub simplifié (choisi entre deux versions) et nouveau pitch ; puces du parcours homogénéisées ; menu du CV en composant ; 170 tests verts                                                           |
+| 2026-12-03 | Lot 3i : socle partagé                    | #20 | `style.css` découpé et compilé, cascade inchangée (0 pixel) ; `shared.js` et `portfolio-data.js` remplacés par des modules typés ; fenêtre QR en composant ; message de refus du formulaire échappé ; 190 tests verts                                                                                                                                   |

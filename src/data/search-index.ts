@@ -234,7 +234,7 @@ const pages: SearchEntry[] = [
   },
   {
     id: 'action-qr',
-    url: '#qr',
+    url: 'action:open-qr',
     category: 'Action',
     action: 'Afficher ↵',
     ...{

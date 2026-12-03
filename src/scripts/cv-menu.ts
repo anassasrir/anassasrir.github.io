@@ -1,3 +1,5 @@
+import { showToast } from './site/toast';
+
 /**
  * CV download menu of the home page. The button opens the menu of versions;
  * its FR / EN badges download that version straight away.
@@ -26,7 +28,7 @@ export function initCvMenu() {
     document.body.append(link);
     link.click();
     link.remove();
-    if (badge.dataset.toast) window.showToast?.(badge.dataset.toast);
+    if (badge.dataset.toast) showToast(badge.dataset.toast);
   });
 
   document.addEventListener('click', (e) => {

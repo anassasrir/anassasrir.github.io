@@ -1,7 +1,6 @@
 ---
 // Contact form dialog, opened by any [data-open-contact] element or the search palette.
-// Behaviour (validation, sending through Web3Forms) is in shared.js, which shows and hides
-// the alert, spinner and success parts through their inline display.
+// Its behaviour (checks, sending through Web3Forms) is in scripts/site/contact-form.ts.
 ---
 
 <div
@@ -101,7 +100,7 @@
         </div>
 
         <!-- Error notice if submit fails -->
-        <div id="contactFormError" class="contact-form-alert error" style="display: none;"></div>
+        <div id="contactFormError" class="contact-form-alert error" role="alert" hidden></div>
 
         <div class="contact-form-footer">
           <button type="button" class="contact-btn-ghost" id="cancelContactBtn">
@@ -109,13 +108,13 @@
           </button>
           <button type="submit" class="contact-btn-primary" id="submitContactBtn">
             <span class="btn-text">Envoyer le message</span>
-            <span class="btn-spinner" style="display: none;"></span>
+            <span class="btn-spinner" hidden></span>
           </button>
         </div>
       </form>
 
       <!-- Success View (Shown after sending) -->
-      <div id="contactSuccessState" class="contact-success-state" style="display: none;">
+      <div id="contactSuccessState" class="contact-success-state" hidden>
         <div class="success-icon-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <polyline points="20 6 9 17 4 12"></polyline>
@@ -133,3 +132,9 @@
     </div>
   </div>
 </div>
+
+<script>
+  import { initContactForm } from '../scripts/site/contact-form';
+
+  initContactForm();
+</script>

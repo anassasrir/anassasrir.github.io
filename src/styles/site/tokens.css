@@ -1,0 +1,27 @@
+/* Design tokens: colours, radii and fonts shared by every page */
+:root {
+  --bg-primary: #08090a;
+  --bg-secondary: #0f1013;
+  --bg-card: rgb(255 255 255 / 2.5%);
+  --bg-card-hover: rgb(255 255 255 / 5%);
+  --bg-card-active: rgb(255 255 255 / 8%);
+  --border-subtle: rgb(255 255 255 / 7%);
+  --border-medium: rgb(255 255 255 / 12%);
+  --border-hover: rgb(255 255 255 / 22%);
+  --text-primary: #f7f8f8;
+  --text-secondary: #8a8f98;
+  --text-muted: #5e6470;
+  --accent-purple: #5e6ad2;
+  --accent-purple-glow: rgb(94 106 210 / 25%);
+  --accent-blue: #4ea8de;
+  --accent-green: #30d158;
+  --accent-green-glow: rgb(48 209 88 / 25%);
+  --linear-gradient: linear-gradient(135deg, #5e6ad2 0%, #8257e5 50%, #4ea8de 100%);
+  --linear-glow: radial-gradient(circle at 50% 0%, rgb(94 106 210 / 15%) 0%, transparent 60%);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --font-sans: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, sfmono-regular, menlo, monaco, consolas, monospace;
+}
