@@ -4,32 +4,33 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 1b terminée (PR #4) ; Phase 1 complète.
+**Dernière mise à jour :** 2026-12-03, Phase 1b terminée (PR #4) ; intitulé unique tranché.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Phase 2 : modèle de contenu**, à démarrer sur `main` **après le merge de la PR #4**. Prérequis côté Anass : trancher l'intitulé principal unique (voir « Décisions en attente »), car il sera défini une seule fois dans `profile`.
+**Lot 2b : appliquer l'intitulé unique** sur `main` **après le merge de la PR #4**, puis **Phase 2 : modèle de contenu**.
 
 ---
 
 ## Décisions prises
 
-| Date       | Décision                                                                                                                                               |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages)                                                                                          |
-| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/`                                                                                                      |
-| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates                                                                                  |
-| 2026-12-03 | Gestionnaire de paquets : **pnpm**                                                                                                                     |
-| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit)                                                                             |
-| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr)                                                    |
-| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile)                                                                              |
-| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés |
+| Date       | Décision                                                                                                                                                                                                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Migration vers **Astro** (statique, déployé sur GitHub Pages)                                                                                                                                                                                                                             |
+| 2026-12-03 | **FR + EN dès le départ** : FR à `/`, EN à `/en/`                                                                                                                                                                                                                                         |
+| 2026-12-03 | Outillage : lint/format + Playwright E2E/a11y + CI avec quality gates                                                                                                                                                                                                                     |
+| 2026-12-03 | Gestionnaire de paquets : **pnpm**                                                                                                                                                                                                                                                        |
+| 2026-12-03 | Commits **conventionnels et atomiques** (un changement logique par commit)                                                                                                                                                                                                                |
+| 2026-12-03 | Pas de SPA : on garde un HTML statique par page (meilleur pour le SEO que la référence brandonv.fr)                                                                                                                                                                                       |
+| 2026-12-03 | Logos d'entreprises : versions officielles (SVG, ou PNG 512 px sur tuile)                                                                                                                                                                                                                 |
+| 2026-12-03 | Activité GitLab affichée seulement pour Anatec (pas de données pour les anciens postes) ; les anciens postes mettent en avant leurs résultats chiffrés                                                                                                                                    |
+| 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat |
 
 ## Décisions en attente (à trancher par Anass)
 
-- [ ] **Intitulé principal unique** : aujourd'hui « Senior QA Engineer | Test Automation » (hero), « Senior SDET Architect & Builder » (title) et « Head of QA / Lead SDET Architect » (timeline). Lequel garder ?
+- [x] **Intitulé principal unique** : tranché le 2026-12-03 (voir « Décisions prises »)
 - [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
 - [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne.
 
@@ -45,6 +46,14 @@
 - [x] `serve.js` : bascule automatique sur un port libre si 3000 est pris
 - [x] Données d'activité GitLab Anatec (`data/activity/anatec.json`)
 - [x] **Merge de la PR #1** et vérification du déploiement (logos et QR servis en production)
+
+## Lot 2b : appliquer l'intitulé unique (petite PR, avant la Phase 2)
+
+- [ ] Accueil : onglet, meta description et accroche (`.hero-profession`)
+- [ ] Meta descriptions de `about` et `catch-my-stack`
+- [ ] `shared.js` : entrées de l'index de recherche et sous-titre de la fenêtre QR
+- [ ] Régénérer les captures visuelles concernées (changement voulu) et les relire
+- [ ] Optionnel, à confirmer par Anass : supports perso de `tools/qr` (carte digitale, signature mail, pass wallet), à re-rendre en PNG
 
 ## Lot 2 : baselines visuelles (filet de sécurité) ✅ (PR #2)
 
