@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, lot 3e terminé (PR #13).
+**Dernière mise à jour :** 2026-12-03, lot 3f terminé (PR #14).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 3f : porter Parcours (`/about`) en vrai Astro**, à démarrer sur `main` **après le merge de la PR #13**. Contenu affiché des postes dans `src/data/experiences.ts` (puces, métriques, logos, période), chiffres clés (bento) et panorama des compétences en données ; timeline interactive sortie de `shared.js` (`initInteractiveTimeline`) en module de la page ; CSS propre à la page (timeline, stepper, bento, `sh-families`) ; `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart.
+**Lot 3g : porter l'accueil (`/`) en vrai Astro**, à démarrer sur `main` **après le merge de la PR #14**. Profil, liens et boutons du hub rendus depuis `src/data/profile.ts` ; aperçu YouTube (`initYouTubePreview`) et menu du CV (`initCvDropdown`) sortis de `shared.js` ; CSS propre à l'accueil ; `Footer.astro`. Rendu identique attendu : captures à 0 pixel d'écart. Ensuite : 3h, case study TMS (la plus grosse page, `case-study.css`, 38 styles inline).
 
 ---
 
@@ -172,9 +172,19 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 - [x] Vérifié : captures du catalogue identiques (0 pixel) ; vue du cours comparée au site en ligne : 0 pixel d'écart et DOM identique (desktop et mobile) ; aucune erreur console
 - [x] `tests/formations.spec.ts` : chiffres calculés, lecteur et playlist, lien vers une vidéo, les deux cas du bouton Retour (en échec sans le correctif) ; 108 tests verts
 
-### 3f et suivants : une page par PR
+### 3f : Parcours ✅ (PR #14)
 
-- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), ~~projets~~ (#12), ~~formations~~ (#13), parcours, accueil, case study TMS
+- [x] `src/data/experiences.ts` : chaque poste porte son intitulé, ses dates, son logo, ses réalisations et son lien vers le case study, extraits de la page par script (aucun texte retapé). Gras et code marqués dans le texte (`**…**`, `` `…` ``), rendus en `<strong>` / `<code>` sans HTML brut
+- [x] `src/data/about.ts` : chiffres clés, certifications, familles de compétences
+- [x] Page : chiffres clés, timeline et compétences rendus depuis les données ; périodes et années **calculées depuis les dates** ; script de la timeline en module typé ; 5 styles inline remplacés ; −100 lignes de `shared.js`, −507 de `style.css` ; `src/legacy/about.html` supprimé
+- [x] **Bug corrigé** : Catch My Stack avait perdu son flou sur Safari < 18 (préfixe `-webkit-backdrop-filter` retiré par la correction automatique des styles en 3c). Préfixe rétabli ; Stylelint garde désormais `-webkit-backdrop-filter` et `-webkit-background-clip` à côté de la propriété standard
+- [x] Vérifié : captures identiques (0 pixel) ; DOM identique au site en ligne (seuls les libellés lecteur d'écran de kodehyve suivent désormais le nom affiché) ; timeline identique au site en ligne (poste actif au défilement, clic sur une année, carte survolée à 0 pixel) ; aucune erreur console
+- [x] `tests/about.spec.ts` : postes dans l'ordre depuis les données, gras et code conservés, chiffres clés, certifications et compétences, navigation par année, mise en avant au défilement ; 118 tests verts
+- [x] Note : la branche a été republiée sous `feat/about-page-astro` (historique corrigé pour des commits atomiques) ; l'ancienne branche `feat/about-astro` peut être supprimée
+
+### 3g et suivants : une page par PR
+
+- [ ] Porter page par page en vrai Astro, avec les données de `src/data` : ~~catch-my-stack~~ (#11), ~~projets~~ (#12), ~~formations~~ (#13), ~~parcours~~ (#14), accueil, case study TMS
 - [ ] À chaque portage : sortir de `shared.js` et `style.css` ce qui ne sert qu'à cette page (module et CSS de la page), supprimer les `style=""` inline (38 dans la case study), modéliser le contenu affiché dans `src/data` (puces, métriques, logos, `cover`, `activity`)
 - [ ] Modales contact/QR en vrais composants (plus d'injection de HTML en chaîne)
 - [ ] Fin de phase : `tokens.css` + base + CSS par composant ; `case-study.css` intégré à sa page ; `src/legacy/` supprimé
@@ -231,3 +241,4 @@ Découpée en lots courts, une PR chacun. Chaque lot est validé par les capture
 | 2026-12-03 | Lot 3c : Catch My Stack                   | #11 | Première page en vrai Astro : composant `StackHunter`, module typé, styles limités au composant, `Footer` commun ; −883 lignes dans `shared.js` et `style.css` ; réinitialisation réparée ; captures identiques ; 90 tests verts |
 | 2026-12-03 | Lot 3d : Projets                          | #12 | Cartes et sections dans `src/data/projects.ts`, composant `ProjectCard`, compteurs calculés ; filtre collant réparé ; captures, survols et DOM identiques ; 98 tests verts                                                       |
 | 2026-12-03 | Lot 3e : Formations                       | #13 | Catalogue, cours et programme dans `src/data/formations.ts`, chiffres et durée calculés, module de page typé ; bouton Retour réparé ; captures et vue du cours identiques ; 108 tests verts                                      |
+| 2026-12-03 | Lot 3f : Parcours                         | #14 | Postes, chiffres clés et compétences dans `src/data`, périodes calculées, timeline en module typé ; flou de Catch My Stack rétabli sur Safari < 18 ; captures, timeline et DOM identiques ; 118 tests verts                      |
