@@ -66,7 +66,13 @@ const isHome = current === '/';
           <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h.01"></path>
         </svg>
       </button>
-      <button type="button" class="site-action" id="openCmdBtn" aria-label="Recherche (⌘K)">
+      <button
+        type="button"
+        class="site-action site-action-search"
+        id="openCmdBtn"
+        aria-label="Recherche (Ctrl K)"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
         <svg
           viewBox="0 0 24 24"
           width="13"
@@ -80,11 +86,28 @@ const isHome = current === '/';
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <span class="site-action-label">Recherche</span>
-        <span class="cmd-kbd-badge">⌘K</span>
+        <kbd class="site-kbd" data-shortcut>
+          Ctrl K
+        </kbd>
       </button>
     </div>
   </div>
 </header>
+
+<script is:inline>
+  // The shortcut is ⌘K on Apple keyboards, Ctrl K elsewhere (Windows, Linux).
+  // Inline and right after the bar, so the right label is there before the first paint.
+  (function () {
+    const platform =
+      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (!/mac|iphone|ipad|ipod/i.test(platform)) return;
+    document.querySelectorAll('[data-shortcut]').forEach(function (kbd) {
+      kbd.textContent = '⌘K';
+    });
+    const button = document.getElementById('openCmdBtn');
+    if (button) button.setAttribute('aria-label', 'Recherche (⌘K)');
+  })();
+</script>
 
 <script>
   // On narrow screens the links scroll sideways: bring the current page into view.
@@ -246,6 +269,24 @@ const isHome = current === '/';
     padding: 0;
   }
 
+  .site-action-search {
+    padding-right: 0.3rem;
+  }
+
+  /* Text font: the ⌘ sign is missing from the mono font and looked stretched on Windows */
+  .site-kbd {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 0.35rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 4px;
+    background: rgb(255 255 255 / 6%);
+    color: var(--text-muted);
+    font: 500 0.65rem/1 var(--font-sans);
+    letter-spacing: 0.02em;
+  }
+
   .site-brand:focus-visible,
   .site-nav-link:focus-visible,
   .site-action:focus-visible {
@@ -258,8 +299,16 @@ const isHome = current === '/';
       padding: 0 1rem;
     }
 
-    .site-action-label {
+    /* Touch screens have no keyboard: the search button becomes a round icon like the QR one */
+    .site-action-label,
+    .site-kbd {
       display: none;
+    }
+
+    .site-action-search {
+      justify-content: center;
+      width: 30px;
+      padding: 0;
     }
 
     /* Two rows: logo and actions, then the links in a row that scrolls sideways */
