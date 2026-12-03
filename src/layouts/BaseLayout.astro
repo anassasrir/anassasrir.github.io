@@ -18,7 +18,7 @@ import ContactModal from '../components/ContactModal.astro';
 import Header from '../components/Header.astro';
 import QrModal from '../components/QrModal.astro';
 import Toast from '../components/Toast.astro';
-import { asLocale, englishPublished, localizePath } from '../i18n';
+import { alternatePath, asLocale, englishPublished, localizePath, locales } from '../i18n';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -41,6 +41,14 @@ const hidden = lang === 'en' && !englishPublished;
 // Canonical address without .html, the form the site links to
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
 const canonical = new URL(path, Astro.site).href;
+// The same page in each language, for search engines; French is the default version
+const alternates = englishPublished
+  ? locales.flatMap((code) => {
+      const href = alternatePath(path, code);
+      return href ? [{ code, href: new URL(href, Astro.site).href }] : [];
+    })
+  : [];
+const defaultAlternate = alternates.find(({ code }) => code === 'fr');
 const imageUrl = image && new URL(image, Astro.site).href;
 ---
 
@@ -53,6 +61,10 @@ const imageUrl = image && new URL(image, Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {hidden && <meta name="robots" content="noindex" />}
+    {alternates.map(({ code, href }) => (
+      <link rel="alternate" hreflang={code} href={href} />
+    ))}
+    {defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Anass Asrir" />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'fr_FR'} />
