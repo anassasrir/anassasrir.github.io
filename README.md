@@ -53,6 +53,8 @@ Baselines live in `tests/visual.spec.ts-snapshots/` and are OS-specific (`-win32
 
 Add `src/content/blog/<url-slug>.mdx` with its front matter (title of 70 characters at most, subtitle, description of 160 characters at most, dates, tags, cover and its link preview). The index, the RSS feed (`/blog/rss.xml`), the reading time, the table of contents (from the `##` headings) and the structured data follow on their own. Set `draft: true` to keep an article out of the build.
 
+The English version of an article is the file of the same name in `src/content/blog/en/`, published at `/en/blog/<url-slug>` and in `/en/blog/rss.xml`. A test checks that every French article has one.
+
 ## Structure
 
 | Path                   | Purpose                                                                                                                                          |
