@@ -203,6 +203,26 @@ test.describe('checking the reply of the model', () => {
     ]);
   });
 
+  test('citations written [[n]], 【n】 or [n†…] count and leave no bracket behind', () => {
+    // Replies seen from gpt-oss-120b in the live trial
+    const french = validateReply(
+      'Anass est **Head of QA** chez Anatec [[1]]. Son profil [[2]].',
+      extracts,
+    );
+    expect(french).toMatchObject({
+      status: 'answered',
+      answer: 'Anass est **Head of QA** chez Anatec. Son profil.',
+    });
+    const english = validateReply(
+      'Anass is Head of QA at Anatec【1】【2†L3-L5】 [3†source].',
+      extracts,
+    );
+    expect(english.status).toBe('answered');
+    expect(english.answer).toBe('Anass is Head of QA at Anatec.');
+    expect(english.sources).toHaveLength(3);
+    expect(validateReply('Kubernetes【7】.', extracts).status).toBe('unknown');
+  });
+
   test('a reply without citation, or citing an extract never given, counts as unknown', () => {
     expect(validateReply('Anass connaît très bien Kubernetes.', extracts).status).toBe('unknown');
     expect(validateReply('Anass connaît Kubernetes [9].', extracts).status).toBe('unknown');
