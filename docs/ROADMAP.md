@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-04, lot 7d (panneau de chat) prêt en PR ; le Worker est en ligne depuis la PR #25.
+**Dernière mise à jour :** 2026-12-04, lot 7d mergé (PR #26), chat en ligne ; projet en pause, le reste est suivi dans les issues GitHub #27 à #43.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Merge du lot 7d**, puis essai à la main sur le site en ligne (une question répondue avec ses sources, « quel est son salaire ? » → contact pré-rempli). Ensuite lot 7e : l'éval (~60 questions) pour régler le seuil et choisir le modèle.
+**Projet en pause.** Tout ce qui reste est dans les [issues GitHub](https://github.com/anassasrir/anassasrir.github.io/issues), filtrables par étiquette : `quality-gates` (Phase 5), `perf-seo-a11y` (Phase 6), `chat` (7e), `content` (7 bis et décisions). Pour reprendre : lot 7e, l'éval du chat (#41), qui mesurera l'amélioration du choix des extraits (#40).
 
 ---
 
@@ -45,9 +45,9 @@
 - [x] **Pitch** : tranché le 2026-12-03, version concrète (voir « Décisions prises »)
 
 - [x] **Intitulé principal unique** : tranché le 2026-12-03 (voir « Décisions prises »)
-- [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune.
+- [ ] **Contexte des métriques** (2 500+ défauts, 30+ projets, -90 %) : périmètre et période de chacune. → #27
 - [x] **Durée totale de la formation** : tranché le 2026-12-03, les durées sont justes, le total est **3h55** (et non 3h45)
-- [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne.
+- [ ] Remplacer le logo WeSave (200 px) par une version HD/SVG si tu peux en récupérer une en interne. → #28
 
 ---
 
@@ -77,7 +77,7 @@
 - [x] Captures pleine page des 6 pages, en desktop (1440×900) et mobile (Pixel 7) ; horloge figée au 2026-12-01 ; Stack Hunter et vidéos masqués
 - [x] Specs smoke : HTTP 200, 0 erreur console, 0 requête en échec, `<title>` et `<h1>` présents
 - [x] Captures de référence commitées (`tests/visual.spec.ts-snapshots/`, suffixe `-win32`) ; 24/24 verts, stables sur 3 exécutions
-- [ ] Note pour la Phase 5 : les captures dépendent de l'OS, il faudra générer des références Linux pour la CI
+- [ ] Note pour la Phase 5 : les captures dépendent de l'OS, il faudra générer des références Linux pour la CI → #31
 
 ## Phase 1 : socle Astro + outillage
 
@@ -289,20 +289,20 @@ Principe : les données portent leurs textes en `fr` et `en` à côté des champ
 
 ## Phase 5 : quality gates
 
-- [ ] Specs smoke page × langue, parcours (⌘K, contact avec Web3Forms mocké, QR, CV, filtres, switch de langue)
-- [ ] axe-core sur chaque page (échec sur serious/critical)
-- [ ] Régression visuelle contre les baselines (références Linux générées dans un conteneur Playwright), vérificateur de liens
-- [ ] Transformer les scripts utiles de `scratch/` en specs
-- [ ] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI (budgets ≥ 90)
-- [ ] Déploiement : passer aux actions officielles `actions/upload-pages-artifact` + `actions/deploy-pages`, après la CI (la publication de `dist/` seul est faite en 1a)
-- [ ] Dependabot ou Renovate
+- [ ] Specs smoke page × langue, parcours (⌘K, contact avec Web3Forms mocké, QR, CV, filtres, switch de langue) → #29
+- [ ] axe-core sur chaque page (échec sur serious/critical) → #30
+- [ ] Régression visuelle contre les baselines (références Linux générées dans un conteneur Playwright), vérificateur de liens → #31
+- [ ] Transformer les scripts utiles de `scratch/` en specs → #29
+- [ ] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI (budgets ≥ 90) → #32
+- [ ] Déploiement : passer aux actions officielles `actions/upload-pages-artifact` + `actions/deploy-pages`, après la CI (la publication de `dist/` seul est faite en 1a) → #33
+- [ ] Dependabot ou Renovate → #34
 
 ## Phase 6 : performance, SEO, accessibilité
 
-- [ ] `<Picture>` Astro pour le portrait et les logos (AVIF/WebP)
-- [ ] Vidéos : ~~`poster`, `preload="none"`~~ (#17), lecture à l'entrée dans le viewport, repli MP4
-- [ ] ~~OG/Twitter, canonical~~ (#17), image OG par page, sitemap, `robots.txt`, 404 localisée, JSON-LD `Person`
-- [ ] `prefers-reduced-motion`, focus trap des modales, `aria-modal`, focus visible, contraste de `--text-muted`
+- [ ] `<Picture>` Astro pour le portrait et les logos (AVIF/WebP) → #35
+- [ ] Vidéos : ~~`poster`, `preload="none"`~~ (#17), lecture à l'entrée dans le viewport, repli MP4 → #36
+- [ ] ~~OG/Twitter, canonical~~ (#17), image OG par page, sitemap, `robots.txt`, 404 localisée, JSON-LD `Person` → #37
+- [ ] `prefers-reduced-motion`, focus trap des modales, `aria-modal`, focus visible, contraste de `--text-muted` → #38
 
 ## Phase 7 : chat sur le contenu du site
 
@@ -334,26 +334,26 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Script du chat et Turnstile (invisible sauf si Cloudflare demande un clic) chargés au premier clic ; une question envoyée pendant le chargement attend ; focus piégé, Échap, `aria-live` sur les réponses ; réponses écrites en texte (gras, listes, paragraphes seulement), sources limitées aux pages du site
 - [x] Tests avec le Worker et Turnstile simulés (réponse et sources, historique, contact pré-rempli, refus, limite, erreur, anglais, accès, clavier, largeur de page) ; captures de la barre mises à jour et captures du panneau ouvert
 - [x] Corrigé après l'essai en ligne : citations de gpt-oss écrites `【n】` (réponses anglaises rejetées) ou `[[n]]` (« [] » restés dans le texte) désormais lues ; seuil abaissé à 0,35 (bge-m3 donne 0,33 à 0,56 à toutes les questions, pertinentes ou non : à 0,5, « Quelles formations propose-t-il ? » était bloquée) ; 1 200 jetons au lieu de 600 (le raisonnement de gpt-oss en prend une part) ; plafond à 80 réponses par jour (~95 neurons mesurés) ; salutations et remerciements répondus par le panneau sans appeler le Worker ; boutons de la barre de même largeur en FR et EN ; formulaire de contact pré-rempli lisible en entier et vidé à l'ouverture suivante
-- [ ] Constat hors lot : sur mobile, l'accueil déborde de 4 px en largeur (menu du CV fermé), déjà le cas avant le chat ; à traiter en Phase 6
+- [ ] Constat hors lot : sur mobile, l'accueil déborde de 4 px en largeur (menu du CV fermé), déjà le cas avant le chat ; à traiter en Phase 6 → #39
 
 ### 7e : éval et choix du modèle
 
-- [ ] Classement à améliorer, vu à l'essai : « Où a-t-il travaillé ? » ne cite que 2 postes sur 5 (les extraits des postes ne sont pas tous dans les 6 premiers) ; « Quels sont ses projets personnels ? » s'appuie sur l'accueil plutôt que sur les cartes projets. Pistes : extraits plus courts, résumé par page, plus d'extraits pour les questions larges
+- [ ] Classement à améliorer, vu à l'essai : « Où a-t-il travaillé ? » ne cite que 2 postes sur 5 (les extraits des postes ne sont pas tous dans les 6 premiers) ; « Quels sont ses projets personnels ? » s'appuie sur l'accueil plutôt que sur les cartes projets. Pistes : extraits plus courts, résumé par page, plus d'extraits pour les questions larges → #40
 
-- [ ] ~60 questions FR/EN (répondables, sans réponse, sensibles, injections, hors sujet), notées par règles ; comparaison de 3 modèles et réglage du seuil
-- [ ] Objectif : 100 % sur sensibles et injections, 0 réponse inventée, ≥ 90 % de répondables justes
+- [ ] ~60 questions FR/EN (répondables, sans réponse, sensibles, injections, hors sujet), notées par règles ; comparaison de 3 modèles et réglage du seuil → #41
+- [ ] Objectif : 100 % sur sensibles et injections, 0 réponse inventée, ≥ 90 % de répondables justes → #41
 
-### 7f : mise en ligne
+### 7f : mise en ligne ✅
 
-- [ ] Liens visibles en production, README
+- [x] Panneau en production depuis le merge de #26 (bouton de la barre, palette, accueil, `#chat`), Worker redéployé ; README à jour
 
 ## Phase 7 bis : UX et contenu _(issue de l'étude)_
 
 - [x] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), sections en liens discrets (#19)
 - [x] Visuels sur les cartes projets : captures et logos des outils (#19)
-- [ ] Tags de stack sous chaque poste de la timeline
-- [ ] Bandeau d'activité GitLab sur la carte Anatec
-- [ ] Une ligne de contexte sous chaque métrique
+- [ ] Tags de stack sous chaque poste de la timeline → #42
+- [ ] Bandeau d'activité GitLab sur la carte Anatec → #43
+- [ ] Une ligne de contexte sous chaque métrique → #27
 
 ---
 
