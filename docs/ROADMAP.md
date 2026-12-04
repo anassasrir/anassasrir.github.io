@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-04, lot 7b mergé (PR #23) ; lot 7c (Worker du chat) en cours sur `feat/chat-worker`.
+**Dernière mise à jour :** 2026-12-04, lot 7c (Worker du chat) prêt en PR sur `feat/chat-worker` ; déploiement en attente du compte Cloudflare.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 7c en cours** : le Worker du chat (code et tests sans compte Cloudflare). Pour le déployer, Anass ajoute les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, puis pose la clé secrète Turnstile. Ensuite : lot 7d, le panneau.
+**Mettre le Worker en ligne** dès qu'Anass a ajouté les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` : création de la base D1 (`wrangler d1 create chat`, après `wrangler login` d'Anass), clé secrète Turnstile posée par Anass, premier déploiement par le workflow. En parallèle : lot 7d, le panneau de chat (testable avec le Worker simulé).
 
 ---
 
@@ -317,11 +317,12 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Noms de tiers remplacés par leur rôle : mécanisme en place, table vide après l'audit du 2026-12-03 (aucun nom de personne dans le contenu, seulement des entreprises déjà publiques)
 - [x] Tests : couverture du corpus dans les deux langues, scanner (16 cas positifs, faux positifs de la prose), masquage, anonymisation, corpus à jour ; `pnpm chat:corpus --check` dans la CI
 
-### 7c : Worker
+### 7c : Worker ✅ (code et tests ; mise en ligne en attente du compte Cloudflare)
 
-- [ ] Recherche hybride (vecteurs multilingues + mots-clés, bonus aux extraits de la page en cours), seuil, consignes, vérification des citations, caviardage
-- [ ] Turnstile, débit limité par IP (3 par minute), plafond quotidien sous le quota gratuit, CORS, journal D1 anonymisé et purge à 30 jours
-- [ ] Tests du Worker et déploiement par GitHub Actions
+- [x] Recherche hybride (vecteurs multilingues bge-m3 + mots de la question, bonus du titre et de la page en cours), seuil sans appel du modèle, consignes FR/EN (voix du chat, marqueurs « inconnu » et « refus »), vérification des citations, masquage des données sensibles
+- [x] Turnstile, débit limité par IP (3 par minute), plafond quotidien sous le quota gratuit, CORS, journal D1 anonymisé et purge à 30 jours
+- [x] Tests du Worker avec des liaisons simulées (21 cas : corps de requête, recherche, vérification des réponses, CORS, Turnstile, limites, journal sans IP, purge) ; workflow `chat-deploy.yml` (corpus, vecteurs, migrations D1, déploiement), inactif tant que les secrets manquent
+- [ ] Mise en ligne : base D1, clé Turnstile, premier déploiement (compte Cloudflare d'Anass)
 
 ### 7d : panneau de chat FR/EN
 
@@ -376,3 +377,4 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 | 2026-12-03 | Lots 4a à 4d : socle i18n et site en EN   | #21 | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits ; accueil, parcours, jeu, projets, formations, blog et article en anglais sous `/en`, en `noindex` et sans lien ; captures FR inchangées                                                                                       |
 | 2026-12-03 | Lot 4e : mise en ligne de l'anglais       | #22 | Index de recherche par langue, `hreflang`, CV de la langue de la page en premier, sélecteur affiché et `noindex` retiré ; captures EN ajoutées, captures FR mises à jour pour le sélecteur ; 282 tests verts                                                                                                                                            |
 | 2026-12-04 | Lot 7b : corpus du chat                   | #23 | Corpus FR/EN généré depuis les données et les articles (liste blanche, sans code ni coordonnées), scanner de données sensibles bloquant en local et en CI, anonymisation des tiers ; 8 tests                                                                                                                                                            |
+| 2026-12-04 | Lot 7c : Worker du chat                   | #24 | Logique du Worker dans `chat/src` (recherche hybride, seuil, consignes, citations vérifiées, masquage, Turnstile, limites, journal anonymisé, purge), branchée à Cloudflare par `chat/worker.ts` ; 21 tests sans compte ; workflow de déploiement prêt, en attente des secrets                                                                          |
