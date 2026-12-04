@@ -66,13 +66,35 @@ pnpm chat:corpus --check   # fail if it is out of date or holds sensitive data (
 
 People other than Anass named in the content are replaced by their role through `chat/build/third-parties.ts`.
 
+## Chat Worker
+
+The chat is a Cloudflare Worker (`chat/`, free plan) called by the site with `POST /ask`. For each question it:
+
+1. checks the origin, the Turnstile token, the rate (3 questions a minute per visitor) and the daily cap (`DAILY_CAP`, below the free Workers AI quota);
+2. finds the closest passages of the corpus in the visitor's language (multilingual vectors, words of the question, a bonus for the page the visitor is on);
+3. answers "unknown" without calling the model when no passage is relevant;
+4. asks the model (`MODEL` in `chat/wrangler.jsonc`) to answer from the numbered passages only, and to cite them;
+5. replaces a reply without valid citation by "unknown", masks any sensitive data, and returns the answer with the pages of its sources;
+6. logs the question anonymized (sensitive data masked, no IP), purged after 30 days.
+
+The logic lives in `chat/src/` and is tested with fake bindings (`tests/chat-worker.spec.ts`); `chat/worker.ts` wires it to Cloudflare.
+
+```bash
+pnpm chat:embed   # vectors of the corpus (needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN, empty without)
+pnpm chat:dev     # run the Worker locally (Workers AI runs remotely: `pnpm exec wrangler login` in chat/ first)
+```
+
+For local runs, `chat/.dev.vars` holds `TURNSTILE_SECRET=1x0000000000000000000000000000000AA`, the Turnstile test key that always passes.
+
+**Deployment**: `.github/workflows/chat-deploy.yml` checks the corpus, computes the vectors, applies the D1 migrations and deploys, on every push to `main` that changes the chat or the content. It does nothing until the repository has the secrets `CLOUDFLARE_API_TOKEN` (Workers, Workers AI and D1, edit) and `CLOUDFLARE_ACCOUNT_ID`. One-time setup, in `chat/`: `pnpm exec wrangler d1 create chat` (its id goes into `wrangler.jsonc`) and `pnpm exec wrangler secret put TURNSTILE_SECRET`.
+
 ## Structure
 
 | Path                   | Purpose                                                                                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/pages/`           | Routes, rendered from the data with their own styles; `en/` holds the English routes                                                             |
 | `src/views/`           | Pages shared by both languages (`/` and `/en`), rendered in the language of the route                                                            |
-| `chat/`                | The site chat: corpus build (`build/`), shared runtime code (`src/`) and the generated `corpus.json`                                             |
+| `chat/`                | The site chat: corpus and vectors build (`build/`), Worker logic (`src/`), Cloudflare entry and config, D1 migrations, generated `corpus.json`   |
 | `src/i18n/`            | Languages, localized addresses, interface texts and the messages of the scripts                                                                  |
 | `src/components/`      | Shared parts (header, footer, contact form, search palette...); `blog/` holds the parts of the articles (demo video, code sample, tool logos...) |
 | `src/content/blog/`    | Blog articles, one MDX file each; the file name is the URL (`/blog/<file name>`) and the front matter is checked by `src/content.config.ts`      |

@@ -18,3 +18,8 @@ playwright-report/
 # Astro
 dist/
 .astro/
+
+# Chat Worker: vectors computed at deploy time, local Wrangler state and secrets
+chat/.generated/
+chat/.wrangler/
+chat/.dev.vars

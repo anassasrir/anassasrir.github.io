@@ -1,5 +1,10 @@
+packages:
+  # The Worker of the site chat
+  - chat
+
 # Dependencies allowed to run install scripts (pnpm blocks all others)
 allowBuilds:
-  # Its install script only checks the binary, which ships in a platform package
+  # Their install scripts only check the binary, which ships in a platform package
   esbuild: false
+  workerd: false
   lefthook: true
