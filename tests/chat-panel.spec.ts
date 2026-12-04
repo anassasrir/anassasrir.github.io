@@ -105,6 +105,21 @@ test('an answer shows its text safely and links to its sources', async ({ page }
   await expect(page).toHaveURL(/\/about#anatec$/);
 });
 
+test('a greeting or a thank-you is answered without asking the Worker', async ({ page }) => {
+  const bodies = await mockChat(page, [answered]);
+  await page.goto('/');
+  await openChat(page);
+  await ask(page, 'Bonjour !');
+  await expect(lastAnswer(page)).toHaveAttribute('data-status', 'greeting');
+  await expect(lastAnswer(page)).toContainText('Posez-moi une question');
+  await ask(page, 'merci beaucoup');
+  await expect(lastAnswer(page)).toHaveAttribute('data-status', 'thanks');
+  // A question that starts with a greeting still goes to the Worker
+  await ask(page, 'Bonjour, où travaille-t-il ?');
+  await expect(lastAnswer(page)).toHaveAttribute('data-status', 'answered');
+  expect(bodies).toHaveLength(1);
+});
+
 test('a follow-up question sends the previous exchange', async ({ page }) => {
   const bodies = await mockChat(page, [answered]);
   await page.goto('/');

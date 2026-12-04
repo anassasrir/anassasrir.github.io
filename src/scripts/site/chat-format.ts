@@ -63,3 +63,16 @@ export const pagePath = (pathname: string) =>
 
 /** Only the pages of the site become links, never another address */
 export const isSitePath = (url: string) => url.startsWith('/') && !url.startsWith('//');
+
+const GREETING =
+  /^(?:bonjour|bonsoir|salut|coucou|hello|hi|hey|good (?:morning|afternoon|evening))(?:\s+(?:anass|à tous|there))?[\s!.,]*$/i;
+const THANKS =
+  /^(?:merci(?: beaucoup| bien)?|thanks?(?: a lot)?|thank you(?: very much)?)[\s!.,]*$/i;
+
+/** A greeting or a thank-you alone: the panel answers it without asking the Worker */
+export function smallTalk(question: string): 'greeting' | 'thanks' | undefined {
+  const text = question.trim();
+  if (GREETING.test(text)) return 'greeting';
+  if (THANKS.test(text)) return 'thanks';
+  return undefined;
+}

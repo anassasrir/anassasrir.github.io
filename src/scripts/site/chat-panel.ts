@@ -8,7 +8,7 @@ import type { Turn } from '../../../chat/src/prompt';
 import { chatConfig } from '../../data/chat';
 import { documentLocale } from '../../i18n';
 import { pageMessages } from '../../i18n/messages';
-import { answerNodes, isSitePath, pagePath } from './chat-format';
+import { answerNodes, isSitePath, pagePath, smallTalk } from './chat-format';
 import { openContactForm } from './contact-form';
 import { createTurnstile } from './turnstile';
 
@@ -118,6 +118,16 @@ export function initChatPanel(panel: HTMLElement, close: () => void): Conversati
     setBusy(true);
     panel.querySelector('.chat-suggestions')?.remove();
     log.append(element('div', 'chat-msg chat-msg-user', question));
+    const kind = smallTalk(question);
+    if (kind) {
+      const reply = element('div', 'chat-msg chat-msg-reply');
+      reply.dataset.status = kind;
+      reply.append(element('p', '', text[kind]));
+      log.append(reply);
+      scrollDown();
+      setBusy(false);
+      return;
+    }
     const typing = element('div', 'chat-msg chat-msg-reply chat-typing');
     typing.append(
       element('span', 'chat-typing-dots'),

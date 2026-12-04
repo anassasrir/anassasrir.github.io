@@ -17,6 +17,9 @@ const fr = {
   },
   chat: {
     thinking: 'Recherche dans le site…',
+    greeting:
+      'Bonjour ! Posez-moi une question sur le parcours, les projets ou les formations d’Anass.',
+    thanks: 'Avec plaisir ! Une autre question ?',
     sources: 'Sources',
     unknown:
       'Je ne trouve pas cette information sur le site. Anass pourra vous répondre directement.',
@@ -72,6 +75,8 @@ const en: Messages = {
   },
   chat: {
     thinking: 'Searching the site…',
+    greeting: 'Hello! Ask me about Anass’s career, projects or courses.',
+    thanks: 'You’re welcome! Any other question?',
     sources: 'Sources',
     unknown: 'I can’t find this on the site. Anass can answer you directly.',
     refused:
