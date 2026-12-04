@@ -1,5 +1,6 @@
 import type { SearchEntry } from '../../data/types';
 import { pageMessages } from '../../i18n/messages';
+import { openChat } from './chat-opener';
 import { openContactForm } from './contact-form';
 import { openQrModal } from './qr-modal';
 import { searchEntries, type SearchResult } from './search';
@@ -18,6 +19,7 @@ const element = <K extends keyof HTMLElementTagNameMap>(
 /** Goes to a result: a page, an anchor of the current page, a link, or opens a dialog */
 function run(result: SearchResult) {
   if (result.url === 'action:open-contact') return openContactForm();
+  if (result.url === 'action:open-chat') return openChat();
   if (result.url === 'action:open-qr') return openQrModal();
   if (/^https?:/.test(result.url)) {
     window.open(result.url, '_blank', 'noopener,noreferrer');
