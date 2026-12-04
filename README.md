@@ -32,7 +32,7 @@ pnpm format         # format with Prettier
 pnpm format:check   # check formatting without writing
 ```
 
-A lefthook pre-commit hook (installed by `pnpm install`) formats staged files and lints them. CI (`.github/workflows/ci.yml`) runs lint, format check, type-check and build on every pull request.
+A lefthook pre-commit hook (installed by `pnpm install`) formats staged files and lints them. CI (`.github/workflows/ci.yml`) runs lint, format check, type-check, the chat corpus check and build on every pull request.
 
 The legacy files in `public/` and `tools/` are excluded from formatting and linting until they are rewritten in Phase 3.
 
@@ -55,12 +55,24 @@ Add `src/content/blog/<url-slug>.mdx` with its front matter (title of 70 charact
 
 The English version of an article is the file of the same name in `src/content/blog/en/`, published at `/en/blog/<url-slug>` and in `/en/blog/rss.xml`. A test checks that every French article has one.
 
+## Chat corpus
+
+The chat of the site answers from `chat/corpus.json`: the site content as plain text passages (jobs, figures, skills, projects, courses, stacks, articles), in French and English, each with its page. It is built from an allow list of fields, without e-mail address, form key, CV file or code, and the build fails if a passage looks like sensitive data (e-mail, phone, IBAN, key, token, password).
+
+```bash
+pnpm chat:corpus           # rebuild chat/corpus.json after a content change, then commit it
+pnpm chat:corpus --check   # fail if it is out of date or holds sensitive data (run by CI)
+```
+
+People other than Anass named in the content are replaced by their role through `chat/build/third-parties.ts`.
+
 ## Structure
 
 | Path                   | Purpose                                                                                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/pages/`           | Routes, rendered from the data with their own styles; `en/` holds the English routes                                                             |
 | `src/views/`           | Pages shared by both languages (`/` and `/en`), rendered in the language of the route                                                            |
+| `chat/`                | The site chat: corpus build (`build/`), shared runtime code (`src/`) and the generated `corpus.json`                                             |
 | `src/i18n/`            | Languages, localized addresses, interface texts and the messages of the scripts                                                                  |
 | `src/components/`      | Shared parts (header, footer, contact form, search palette...); `blog/` holds the parts of the articles (demo video, code sample, tool logos...) |
 | `src/content/blog/`    | Blog articles, one MDX file each; the file name is the URL (`/blog/<file name>`) and the front matter is checked by `src/content.config.ts`      |

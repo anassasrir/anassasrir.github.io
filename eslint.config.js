@@ -23,7 +23,7 @@ export default defineConfig(
   tseslint.configs.recommended,
   astro.configs.recommended,
   {
-    files: ['*.{js,mjs,ts}', 'tests/**/*.ts'],
+    files: ['*.{js,mjs,ts}', 'tests/**/*.ts', 'chat/build/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
 );

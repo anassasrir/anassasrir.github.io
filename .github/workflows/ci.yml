@@ -38,5 +38,8 @@ jobs:
       - name: Type-check
         run: pnpm check
 
+      - name: Check the chat corpus
+        run: pnpm chat:corpus --check
+
       - name: Build
         run: pnpm build
