@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-04, lot 7c mergé (PR #24) ; base D1 créée, Worker vérifié en local avec les vrais services ; premier déploiement en attente des secrets GitHub.
+**Dernière mise à jour :** 2026-12-04, Worker du chat déployé par le workflow (PR #25) ; lot 7d en cours.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Premier déploiement du Worker** : Anass ajoute les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, puis lance le workflow « Deploy the chat Worker » (ou merge la PR de la base) ; ensuite il pose la clé secrète Turnstile (`wrangler secret put TURNSTILE_SECRET` dans `chat/`). En parallèle : lot 7d, le panneau de chat.
+**Lot 7d : panneau de chat** (branche `feat/chat-panel`). Le Worker répond sur `https://chat.anass-asrir-auditeur.workers.dev/ask`.
 
 ---
 
@@ -317,14 +317,14 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Noms de tiers remplacés par leur rôle : mécanisme en place, table vide après l'audit du 2026-12-03 (aucun nom de personne dans le contenu, seulement des entreprises déjà publiques)
 - [x] Tests : couverture du corpus dans les deux langues, scanner (16 cas positifs, faux positifs de la prose), masquage, anonymisation, corpus à jour ; `pnpm chat:corpus --check` dans la CI
 
-### 7c : Worker ✅ (code et tests ; mise en ligne en attente du compte Cloudflare)
+### 7c : Worker ✅
 
 - [x] Recherche hybride (vecteurs multilingues bge-m3 + mots de la question, bonus du titre et de la page en cours), seuil sans appel du modèle, consignes FR/EN (voix du chat, marqueurs « inconnu » et « refus »), vérification des citations, masquage des données sensibles
 - [x] Turnstile, débit limité par IP (3 par minute), plafond quotidien sous le quota gratuit, CORS, journal D1 anonymisé et purge à 30 jours
 - [x] Tests du Worker avec des liaisons simulées (21 cas : corps de requête, recherche, vérification des réponses, CORS, Turnstile, limites, journal sans IP, purge) ; workflow `chat-deploy.yml` (corpus, vecteurs, migrations D1, déploiement), inactif tant que les secrets manquent
 - [x] Base D1 `chat` créée (Europe de l'Ouest) et migrée ; erreurs du Worker journalisées (raison seule, jamais la question)
 - [x] Essai local avec les vrais services (`wrangler dev`, clé Turnstile de test) : formats confirmés (gpt-oss-120b répond dans `response`, bge-m3 renvoie `data` en 1 024 dimensions) ; poste actuel et frameworks (EN) répondus avec leurs sources ; salaire, Kubernetes et tentative de manipulation → « je ne sais pas » ; la limite de 3 questions par minute se déclenche
-- [ ] Premier déploiement par le workflow (secrets GitHub d'Anass), puis clé secrète Turnstile
+- [x] Premier déploiement par le workflow (#25) : 123 vecteurs calculés, Worker en ligne sur `chat.anass-asrir-auditeur.workers.dev`, clé secrète Turnstile posée ; CORS, origine refusée et jeton Turnstile invalide vérifiés
 
 ### 7d : panneau de chat FR/EN
 
@@ -380,3 +380,4 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 | 2026-12-03 | Lot 4e : mise en ligne de l'anglais       | #22 | Index de recherche par langue, `hreflang`, CV de la langue de la page en premier, sélecteur affiché et `noindex` retiré ; captures EN ajoutées, captures FR mises à jour pour le sélecteur ; 282 tests verts                                                                                                                                            |
 | 2026-12-04 | Lot 7b : corpus du chat                   | #23 | Corpus FR/EN généré depuis les données et les articles (liste blanche, sans code ni coordonnées), scanner de données sensibles bloquant en local et en CI, anonymisation des tiers ; 8 tests                                                                                                                                                            |
 | 2026-12-04 | Lot 7c : Worker du chat                   | #24 | Logique du Worker dans `chat/src` (recherche hybride, seuil, consignes, citations vérifiées, masquage, Turnstile, limites, journal anonymisé, purge), branchée à Cloudflare par `chat/worker.ts` ; 21 tests sans compte ; workflow de déploiement prêt, en attente des secrets                                                                          |
+| 2026-12-04 | Base du chat et premier déploiement       | #25 | Base D1 `chat` reliée au Worker, erreurs journalisées sans la question ; secrets posés par Anass, Worker déployé par le workflow (123 vecteurs) et vérifié en ligne                                                                                                                                                                                     |
