@@ -1,0 +1,72 @@
+name: Deploy the chat Worker
+
+# The Worker answers from the site content: it is deployed again whenever the content changes
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'chat/**'
+      - 'src/data/**'
+      - 'src/content/**'
+      - 'src/scripts/site/search.ts'
+      - '.github/workflows/chat-deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: chat-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Skip until Cloudflare is set up
+        id: setup
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set: nothing to deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        if: steps.setup.outputs.ready == 'true'
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.setup.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the chat corpus
+        if: steps.setup.outputs.ready == 'true'
+        run: pnpm chat:corpus --check
+
+      - name: Compute the vectors of the corpus
+        if: steps.setup.outputs.ready == 'true'
+        run: pnpm chat:embed
+
+      - name: Apply the database migrations
+        if: steps.setup.outputs.ready == 'true'
+        working-directory: chat
+        run: pnpm exec wrangler d1 migrations apply chat --remote
+
+      - name: Deploy the Worker
+        if: steps.setup.outputs.ready == 'true'
+        working-directory: chat
+        run: pnpm exec wrangler deploy
