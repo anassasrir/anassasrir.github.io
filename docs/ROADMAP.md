@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-04, Worker du chat déployé par le workflow (PR #25) ; lot 7d en cours.
+**Dernière mise à jour :** 2026-12-04, lot 7d (panneau de chat) prêt en PR ; le Worker est en ligne depuis la PR #25.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Lot 7d : panneau de chat** (branche `feat/chat-panel`). Le Worker répond sur `https://chat.anass-asrir-auditeur.workers.dev/ask`.
+**Merge du lot 7d**, puis essai à la main sur le site en ligne (une question répondue avec ses sources, « quel est son salaire ? » → contact pré-rempli). Ensuite lot 7e : l'éval (~60 questions) pour régler le seuil et choisir le modèle.
 
 ---
 
@@ -326,13 +326,14 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Essai local avec les vrais services (`wrangler dev`, clé Turnstile de test) : formats confirmés (gpt-oss-120b répond dans `response`, bge-m3 renvoie `data` en 1 024 dimensions) ; poste actuel et frameworks (EN) répondus avec leurs sources ; salaire, Kubernetes et tentative de manipulation → « je ne sais pas » ; la limite de 3 questions par minute se déclenche
 - [x] Premier déploiement par le workflow (#25) : 123 vecteurs calculés, Worker en ligne sur `chat.anass-asrir-auditeur.workers.dev`, clé secrète Turnstile posée ; CORS, origine refusée et jeton Turnstile invalide vérifiés
 
-### 7d : panneau de chat FR/EN
+### 7d : panneau de chat FR/EN ✅
 
-- [ ] Composant `ChatPanel` dans le layout commun : bouton « Demander » dans la barre (à côté de la recherche), panneau qui glisse depuis la droite sur ordinateur et plein écran sur mobile, dans le style sombre du site
-- [ ] Questions suggérées, réponses avec sources cliquables, indicateur de frappe, « je ne sais pas » avec la fenêtre de contact pré-remplie, « limite du jour atteinte », mention légale
-- [ ] Autres accès : palette ⌘K, lien de l'accueil, adresse `#chat` ; jamais d'ouverture automatique ni de badge
-- [ ] Script du chat et Turnstile chargés au premier clic ; focus piégé, Échap, `aria-live` sur les réponses
-- [ ] Tests avec le Worker simulé (réponse et sources, contact pré-rempli, limite, erreur, anglais, mobile) ; captures de la barre mises à jour et captures du panneau ouvert
+- [x] Composant `ChatPanel` dans le layout commun : bouton « Demander » dans la barre (à côté de la recherche), panneau qui glisse depuis la droite sur ordinateur et plein écran sur mobile, dans le style sombre du site
+- [x] Questions suggérées, réponses avec sources cliquables, indicateur de frappe, « je ne sais pas » avec la fenêtre de contact pré-remplie, « limite du jour atteinte », mention légale
+- [x] Autres accès : palette ⌘K, lien de l'accueil (sur sa propre ligne, sous les sections), adresse `#chat` ; jamais d'ouverture automatique ni de badge
+- [x] Script du chat et Turnstile (invisible sauf si Cloudflare demande un clic) chargés au premier clic ; une question envoyée pendant le chargement attend ; focus piégé, Échap, `aria-live` sur les réponses ; réponses écrites en texte (gras, listes, paragraphes seulement), sources limitées aux pages du site
+- [x] Tests avec le Worker et Turnstile simulés (réponse et sources, historique, contact pré-rempli, refus, limite, erreur, anglais, accès, clavier, largeur de page) ; captures de la barre mises à jour et captures du panneau ouvert
+- [ ] Constat hors lot : sur mobile, l'accueil déborde de 4 px en largeur (menu du CV fermé), déjà le cas avant le chat ; à traiter en Phase 6
 
 ### 7e : éval et choix du modèle
 
@@ -381,3 +382,4 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 | 2026-12-04 | Lot 7b : corpus du chat                   | #23 | Corpus FR/EN généré depuis les données et les articles (liste blanche, sans code ni coordonnées), scanner de données sensibles bloquant en local et en CI, anonymisation des tiers ; 8 tests                                                                                                                                                            |
 | 2026-12-04 | Lot 7c : Worker du chat                   | #24 | Logique du Worker dans `chat/src` (recherche hybride, seuil, consignes, citations vérifiées, masquage, Turnstile, limites, journal anonymisé, purge), branchée à Cloudflare par `chat/worker.ts` ; 21 tests sans compte ; workflow de déploiement prêt, en attente des secrets                                                                          |
 | 2026-12-04 | Base du chat et premier déploiement       | #25 | Base D1 `chat` reliée au Worker, erreurs journalisées sans la question ; secrets posés par Anass, Worker déployé par le workflow (123 vecteurs) et vérifié en ligne                                                                                                                                                                                     |
+| 2026-12-04 | Lot 7d : panneau de chat                  | —   | Bouton « Demander » dans la barre, panneau latéral (plein écran sur mobile), palette ⌘K, lien de l'accueil et `#chat` ; code et Turnstile chargés à l'ouverture ; contact pré-rempli quand il n'y a pas de réponse ; 360 tests verts                                                                                                                    |
