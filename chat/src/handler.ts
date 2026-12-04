@@ -205,7 +205,9 @@ export async function handleRequest(request: Request, env: ChatEnv, deps: ChatDe
     const answer = await answerQuestion(body, env, deps);
     await log(env, body, answer, started, now);
     return json(answer, 200, origin);
-  } catch {
+  } catch (error) {
+    // The reason only, never the question: it shows in the Worker logs
+    console.error('chat: answer failed:', error instanceof Error ? error.message : String(error));
     return json({ status: 'error' }, 502, origin);
   }
 }

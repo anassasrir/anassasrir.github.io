@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-04, lot 7c (Worker du chat) prêt en PR sur `feat/chat-worker` ; déploiement en attente du compte Cloudflare.
+**Dernière mise à jour :** 2026-12-04, lot 7c mergé (PR #24) ; base D1 créée, Worker vérifié en local avec les vrais services ; premier déploiement en attente des secrets GitHub.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Mettre le Worker en ligne** dès qu'Anass a ajouté les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` : création de la base D1 (`wrangler d1 create chat`, après `wrangler login` d'Anass), clé secrète Turnstile posée par Anass, premier déploiement par le workflow. En parallèle : lot 7d, le panneau de chat (testable avec le Worker simulé).
+**Premier déploiement du Worker** : Anass ajoute les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, puis lance le workflow « Deploy the chat Worker » (ou merge la PR de la base) ; ensuite il pose la clé secrète Turnstile (`wrangler secret put TURNSTILE_SECRET` dans `chat/`). En parallèle : lot 7d, le panneau de chat.
 
 ---
 
@@ -322,7 +322,9 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Recherche hybride (vecteurs multilingues bge-m3 + mots de la question, bonus du titre et de la page en cours), seuil sans appel du modèle, consignes FR/EN (voix du chat, marqueurs « inconnu » et « refus »), vérification des citations, masquage des données sensibles
 - [x] Turnstile, débit limité par IP (3 par minute), plafond quotidien sous le quota gratuit, CORS, journal D1 anonymisé et purge à 30 jours
 - [x] Tests du Worker avec des liaisons simulées (21 cas : corps de requête, recherche, vérification des réponses, CORS, Turnstile, limites, journal sans IP, purge) ; workflow `chat-deploy.yml` (corpus, vecteurs, migrations D1, déploiement), inactif tant que les secrets manquent
-- [ ] Mise en ligne : base D1, clé Turnstile, premier déploiement (compte Cloudflare d'Anass)
+- [x] Base D1 `chat` créée (Europe de l'Ouest) et migrée ; erreurs du Worker journalisées (raison seule, jamais la question)
+- [x] Essai local avec les vrais services (`wrangler dev`, clé Turnstile de test) : formats confirmés (gpt-oss-120b répond dans `response`, bge-m3 renvoie `data` en 1 024 dimensions) ; poste actuel et frameworks (EN) répondus avec leurs sources ; salaire, Kubernetes et tentative de manipulation → « je ne sais pas » ; la limite de 3 questions par minute se déclenche
+- [ ] Premier déploiement par le workflow (secrets GitHub d'Anass), puis clé secrète Turnstile
 
 ### 7d : panneau de chat FR/EN
 

@@ -9,8 +9,8 @@
     {
       "binding": "DB",
       "database_name": "chat",
-      // Set once with `wrangler d1 create chat` (the id is not a secret)
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Created with `wrangler d1 create chat` (the id is not a secret)
+      "database_id": "cb088c46-a080-41cf-b438-20fa61c49463",
       "migrations_dir": "migrations",
     },
   ],
