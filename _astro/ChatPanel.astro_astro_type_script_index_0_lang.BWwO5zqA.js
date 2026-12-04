@@ -1,0 +1,1 @@
+import{t as e}from"./chat-opener.BWHjIj4k.js";e();

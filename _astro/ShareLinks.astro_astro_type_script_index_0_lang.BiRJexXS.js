@@ -1,0 +1,1 @@
+import{t as e}from"./messages.C7d-WlMe.js";import{t}from"./toast.CroUsKma.js";document.querySelectorAll(`.share-copy`).forEach(n=>{n.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(n.dataset.url??location.href),t(e().article.linkCopied)})});
