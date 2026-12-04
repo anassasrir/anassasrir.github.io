@@ -13,6 +13,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/layout.css';
+import ChatPanel from '../components/ChatPanel.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import ContactModal from '../components/ContactModal.astro';
 import Header from '../components/Header.astro';
@@ -95,6 +96,8 @@ const imageUrl = image && new URL(image, Astro.site).href;
     <slot />
 
     <ContactModal />
+
+    <ChatPanel />
 
     <CommandPalette />
     <Toast />
