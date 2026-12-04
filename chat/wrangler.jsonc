@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "chat",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chat",
+      // Set once with `wrangler d1 create chat` (the id is not a secret)
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // 3 questions a minute per visitor (the binding only accepts periods of 10 or 60 seconds)
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
+  ],
+  // Daily purge of the questions older than 30 days
+  "triggers": { "crons": ["0 3 * * *"] },
+  "vars": {
+    "MODEL": "@cf/openai/gpt-oss-120b",
+    "MIN_SCORE": "0.5",
+    // About 140 neurons per answer: 50 answers stay well below the 10,000 free neurons a day
+    "DAILY_CAP": "50",
+    "ALLOWED_ORIGINS": "https://anassasrir.github.io,http://localhost:4321,http://localhost:4310",
+  },
+}

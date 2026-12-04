@@ -17,6 +17,8 @@ export default defineConfig(
       // Personal tooling
       'tools/',
       'scratch/',
+      'chat/.generated/',
+      'chat/.wrangler/',
     ],
   },
   js.configs.recommended,
