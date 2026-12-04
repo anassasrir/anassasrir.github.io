@@ -11,7 +11,7 @@ interface TurnstileOptions {
   execution: 'execute';
   size: 'flexible';
   callback: (token: string) => void;
-  'error-callback': () => boolean;
+  'error-callback': (code: string) => boolean;
   'expired-callback': () => void;
 }
 
@@ -91,7 +91,9 @@ export function createTurnstile(container: HTMLElement, sitekey: string, languag
             execution: 'execute',
             size: 'flexible',
             callback: (token) => settle(token),
-            'error-callback': () => {
+            'error-callback': (code) => {
+              // Code of the failure, listed in the Turnstile documentation (110200: domain not allowed)
+              console.warn(`Turnstile error ${code}`);
               settle();
               return true;
             },
