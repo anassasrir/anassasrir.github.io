@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-04, lot 7b (corpus du chat) prêt en PR (#23) ; le chat sera un panneau ouvert depuis la barre, pas une page.
+**Dernière mise à jour :** 2026-12-04, lot 7b mergé (PR #23) ; lot 7c (Worker du chat) en cours sur `feat/chat-worker`.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Chat sur le contenu du site** (Phase 7, lots 7b à 7f), priorisé par Anass avant les Phases 5 et 6. Lot 7b en relecture (PR sur `feat/chat-corpus`) ; ensuite le lot 7c, le Worker, qui demande le compte Cloudflare d'Anass (token API en secret GitHub, clé secrète Turnstile posée par Anass).
+**Lot 7c en cours** : le Worker du chat (code et tests sans compte Cloudflare). Pour le déployer, Anass ajoute les secrets GitHub `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`, puis pose la clé secrète Turnstile. Ensuite : lot 7d, le panneau.
 
 ---
 
@@ -34,6 +34,7 @@
 | 2026-12-03 | **Accueil en hub simplifié sur un écran**, choisi parmi deux versions (landing complète ou hub) : portrait, nom, titre, pitch, deux actions (Me contacter en principal, CV FR/EN), liens discrets vers les sections, réseaux. **Nouveau pitch** : « Depuis 2016, j'aide les équipes produit (FinTech, SaaS, e-commerce) à livrer plus vite sans régressions : stratégie QA, tests automatisés fiables en CI et pilotage par les métriques. »                                                                                                                                                                         |
 | 2026-12-03 | **Puces du parcours courtes et homogènes** : 3 à 5 par poste, le résultat chiffré en gras d'abord ; le détail technique d'Anatec vit dans l'article du blog                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 2026-12-03 | **Cartes projets au format problème → solution → résultat**, avec un visuel (capture du site, ou logos des outils principaux pour les frameworks de tests) et les logos officiels de la stack ; plus de filtre, trois sections ; l'article TMS n'est plus listé parmi les projets (il est dans le blog)                                                                                                                                                                                                                                                                                                              |
+| 2026-12-04 | **Voix du chat** : il parle en son nom (« je » = le chat), parle d'Anass à la troisième personne et vouvoie le visiteur ; il ne se fait jamais passer pour Anass et ne s'engage jamais à sa place (disponibilité, salaire…), il renvoie vers le formulaire. Le corpus reste tel quel ; « je » dans l'article désigne Anass. La phrase « Orchestration assistée par IA » de l'article est conservée. Débit limité à 3 questions par minute et par IP (la limite de Cloudflare n'accepte que des périodes de 10 ou 60 s), en plus du plafond du jour                                                                   |
 | 2026-12-04 | **Le chat est un panneau, pas une page ni une bulle flottante** : bouton « Demander » dans la barre à côté de la recherche, panneau qui glisse depuis la droite (plein écran sur mobile), aussi ouvert par la palette ⌘K, un lien de l'accueil et l'adresse `#chat`. Jamais d'ouverture automatique ni de badge. Script du chat et Turnstile chargés au premier clic seulement. Le panneau envoie la page en cours au Worker pour favoriser ses extraits                                                                                                                                                             |
 | 2026-12-03 | **Chat sur le contenu du site, gratuit** : un Cloudflare Worker répond aux visiteurs à partir du seul contenu du site (recherche dans un corpus puis modèle ouvert de Workers AI, offre gratuite, compte sans carte bancaire). Sans réponse dans le contenu : « je ne sais pas » et le formulaire de contact. Rien de sensible dans le corpus (liste blanche, scanner bloquant, tiers anonymisés). Questions journalisées anonymisées, purgées après 30 jours. La règle « aucune trace d'IA » a une exception limitée au chat lui-même (son code, son panneau) ; elle reste entière pour les commits, branches et PR |
 | 2026-12-03 | **Intitulé unique : « Head of QA & SDET Architect »**, sous-titre « Test Automation · Shift-Left · CI/CD ». Onglet de l'accueil : « Anass Asrir — Head of QA & SDET Architect » ; sous-pages : « <Page> — Anass Asrir ». Le titre du poste Anatec dans la timeline reste celui du contrat                                                                                                                                                                                                                                                                                                                            |
@@ -319,7 +320,7 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 ### 7c : Worker
 
 - [ ] Recherche hybride (vecteurs multilingues + mots-clés, bonus aux extraits de la page en cours), seuil, consignes, vérification des citations, caviardage
-- [ ] Turnstile, débit limité par IP, plafond quotidien sous le quota gratuit, CORS, journal D1 anonymisé et purge à 30 jours
+- [ ] Turnstile, débit limité par IP (3 par minute), plafond quotidien sous le quota gratuit, CORS, journal D1 anonymisé et purge à 30 jours
 - [ ] Tests du Worker et déploiement par GitHub Actions
 
 ### 7d : panneau de chat FR/EN
