@@ -36,11 +36,26 @@ const FIELDS = [
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 const valueOf = (id: string) => byId<HTMLInputElement>(id)?.value.trim() ?? '';
 
-let openDialog: (() => void) | undefined;
+/** Text written in the form when it opens, such as the question the chat could not answer */
+export interface ContactPrefill {
+  subject?: string;
+  message?: string;
+}
 
-/** Opens the contact form, from any [data-open-contact] element or the search palette */
-export function openContactForm() {
-  openDialog?.();
+let openDialog: ((prefill?: ContactPrefill) => void) | undefined;
+
+/** The message field grows with its text (up to a limit), so a prefilled message shows whole */
+const MAX_MESSAGE_HEIGHT = 260;
+function fitToText(field: HTMLTextAreaElement) {
+  field.style.height = 'auto';
+  if (field.scrollHeight > field.clientHeight) {
+    field.style.height = `${Math.min(field.scrollHeight + 2, MAX_MESSAGE_HEIGHT)}px`;
+  }
+}
+
+/** Opens the contact form, from any [data-open-contact] element, the search palette or the chat */
+export function openContactForm(prefill?: ContactPrefill) {
+  openDialog?.(prefill);
 }
 
 /** Sends through Web3Forms; returns the reason of a failure, or nothing once sent */
@@ -106,7 +121,10 @@ export function initContactForm() {
     if (spinner) spinner.hidden = !sending;
   };
 
-  const open = () => {
+  /** What the last opening wrote in the form */
+  let filled = { subject: '', message: '' };
+
+  const open = (prefill?: ContactPrefill) => {
     setDialogOpen(dialog, 'show', true);
     // A new message after one was sent starts from an empty form
     if (!success.hidden) {
@@ -116,6 +134,15 @@ export function initContactForm() {
       setSending(false);
     }
     clearErrors();
+    const subject = byId<HTMLInputElement>('contactSubject');
+    const message = byId<HTMLTextAreaElement>('contactMessage');
+    // Text written by the chat that the visitor left as is goes away on any other opening
+    if (subject && subject.value === filled.subject) subject.value = '';
+    if (message && message.value === filled.message) message.value = '';
+    filled = { subject: prefill?.subject ?? '', message: prefill?.message ?? '' };
+    if (subject && prefill?.subject) subject.value = prefill.subject;
+    if (message && prefill?.message) message.value = prefill.message;
+    if (message) fitToText(message);
     setTimeout(() => byId('contactName')?.focus(), 150);
   };
   const close = () => {
@@ -130,6 +157,8 @@ export function initContactForm() {
       open();
     });
   });
+  const messageField = byId<HTMLTextAreaElement>('contactMessage');
+  messageField?.addEventListener('input', () => fitToText(messageField));
   for (const id of ['closeContactModal', 'cancelContactBtn', 'closeSuccessBtn']) {
     byId(id)?.addEventListener('click', close);
   }

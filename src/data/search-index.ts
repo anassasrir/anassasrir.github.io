@@ -383,6 +383,34 @@ const certifications: LocalizedSearchEntry = {
 
 const actions: LocalizedSearchEntry[] = [
   {
+    id: 'action-chat',
+    url: 'action:open-chat',
+    category: contactAndActions,
+    action: { fr: 'Demander ↵', en: 'Ask ↵' },
+    title: { fr: 'Poser une question (Chat)', en: 'Ask a question (Chat)' },
+    subtitle: {
+      fr: 'Réponses tirées du contenu du site, avec leurs sources',
+      en: 'Answers drawn from the content of the site, with their sources',
+    },
+    icon: '💬',
+    content: {
+      fr: 'Chat du site : posez une question sur le parcours, les projets ou les formations, la réponse cite les pages du site.',
+      en: 'Site chat: ask about the career, projects or courses, the answer cites the pages of the site.',
+    },
+    keywords: [
+      'chat',
+      'question',
+      'demander',
+      'ask',
+      'poser une question',
+      'ia',
+      'ai',
+      'faq',
+      'aide',
+      'help',
+    ],
+  },
+  {
     id: 'action-contact',
     url: 'action:open-contact',
     category: contactAndActions,

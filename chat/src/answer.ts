@@ -18,14 +18,26 @@ export interface ChatAnswer {
 }
 
 /**
+ * Citations as the prompt asks for them, [n]. Models also write [[n]] (like the markers),
+ * 【n】 or 【n†source】 (gpt-oss) and [n†…]: read as [n], they are checked like the others.
+ */
+export function normalizeCitations(text: string) {
+  return text
+    .replace(/【\s*(\d+)[^】]*】/g, '[$1]')
+    .replace(/\[\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]\]/g, '[$1]')
+    .replace(/\[\s*(\d+)\s*†[^\]]*\]/g, '[$1]');
+}
+
+/**
  * The model's reply, checked before anything reaches the visitor:
  * markers become statuses, citations must name extracts given to the model,
  * a reply without a valid citation counts as "unknown", and sensitive data is masked.
  */
 export function validateReply(reply: string, extracts: readonly Chunk[]): ChatAnswer {
-  const text = reply.trim();
-  if (!text || text.includes(UNKNOWN)) return { status: 'unknown' };
-  if (text.includes(REFUSED)) return { status: 'refused' };
+  const raw = reply.trim();
+  if (!raw || raw.includes(UNKNOWN)) return { status: 'unknown' };
+  if (raw.includes(REFUSED)) return { status: 'refused' };
+  const text = normalizeCitations(raw);
 
   const cited = [...text.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap(([, numbers]) =>
     numbers.split(',').map((number) => Number(number.trim())),

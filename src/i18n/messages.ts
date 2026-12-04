@@ -15,6 +15,30 @@ const fr = {
     from: 'De :',
     mailto: "Cliquez ici pour l'envoyer directement via votre messagerie",
   },
+  chat: {
+    thinking: 'Recherche dans le site…',
+    greeting:
+      'Bonjour ! Posez-moi une question sur le parcours, les projets ou les formations d’Anass.',
+    wellbeing:
+      'Très bien, merci ! Je suis là pour répondre à vos questions sur le parcours, les projets et les formations d’Anass.',
+    identity:
+      'Je suis le chat de ce site : je réponds à partir de son contenu (parcours, projets, formations, articles) et je cite mes sources. Essayez par exemple « Quel est le poste actuel d’Anass ? ».',
+    thanks: 'Avec plaisir ! Une autre question ?',
+    bye: 'Au revoir, et merci de votre visite !',
+    sources: 'Sources',
+    unknown:
+      'Je ne trouve pas cette information sur le site. Anass pourra vous répondre directement.',
+    refused:
+      'Je ne peux pas répondre à cette question : je réponds seulement sur le parcours, les projets et les formations d’Anass, sans donnée personnelle.',
+    limit:
+      'Trop de questions pour le moment. Réessayez dans un instant, ou écrivez directement à Anass.',
+    error:
+      'Le chat ne répond pas pour l’instant. Réessayez plus tard, ou écrivez directement à Anass.',
+    contact: 'Écrire à Anass',
+    contactSubject: 'Question depuis le chat du site',
+    contactMessage: (question: string) =>
+      `Bonjour Anass,\n\nJ’ai posé cette question au chat du site : « ${question} »\n\n`,
+  },
   palette: {
     noResult: 'Aucun résultat pour ',
     suggestions: ['critiques', 'youtube', 'capgemini', 'cypress', 'experience'],
@@ -53,6 +77,26 @@ const en: Messages = {
     failed: 'Sending failed:',
     from: 'From:',
     mailto: 'Click here to send it from your own email application',
+  },
+  chat: {
+    thinking: 'Searching the site…',
+    greeting: 'Hello! Ask me about Anass’s career, projects or courses.',
+    wellbeing:
+      'Very well, thank you! I’m here to answer your questions about Anass’s career, projects and courses.',
+    identity:
+      'I’m the chat of this site: I answer from its content (career, projects, courses, articles) and cite my sources. Try for example “What is Anass’s current role?”.',
+    thanks: 'You’re welcome! Any other question?',
+    bye: 'Goodbye, and thanks for visiting!',
+    sources: 'Sources',
+    unknown: 'I can’t find this on the site. Anass can answer you directly.',
+    refused:
+      'I can’t answer this question: I only answer about Anass’s career, projects and courses, without personal data.',
+    limit: 'Too many questions for now. Try again in a moment, or write to Anass directly.',
+    error: 'The chat is not answering right now. Try again later, or write to Anass directly.',
+    contact: 'Write to Anass',
+    contactSubject: 'Question from the site chat',
+    contactMessage: (question: string) =>
+      `Hello Anass,\n\nI asked the site chat: "${question}"\n\n`,
   },
   palette: {
     noResult: 'No results for ',

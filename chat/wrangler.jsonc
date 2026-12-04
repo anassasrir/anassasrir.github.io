@@ -4,6 +4,9 @@
   "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
+  // Served at chat.<subdomain>.workers.dev; no preview URL per version
+  "workers_dev": true,
+  "preview_urls": false,
   "ai": { "binding": "AI" },
   "d1_databases": [
     {
@@ -22,9 +25,12 @@
   "triggers": { "crons": ["0 3 * * *"] },
   "vars": {
     "MODEL": "@cf/openai/gpt-oss-120b",
-    "MIN_SCORE": "0.5",
-    // About 140 neurons per answer: 50 answers stay well below the 10,000 free neurons a day
-    "DAILY_CAP": "50",
+    // bge-m3 scores a question against a whole passage between 0.33 and 0.56, relevant or not
+    // (measured 2026-12-04: "Quelles formations propose-t-il ?" 0.42, "Kubernetes" 0.50). The gate
+    // only drops questions far from the site; the model and the citation check do the rest
+    "MIN_SCORE": "0.35",
+    // About 95 neurons per answer (measured): 80 answers stay below the 10,000 free neurons a day
+    "DAILY_CAP": "80",
     "ALLOWED_ORIGINS": "https://anassasrir.github.io,http://localhost:4321,http://localhost:4310",
   },
 }
