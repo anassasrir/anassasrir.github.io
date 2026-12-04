@@ -36,11 +36,17 @@ const FIELDS = [
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 const valueOf = (id: string) => byId<HTMLInputElement>(id)?.value.trim() ?? '';
 
-let openDialog: (() => void) | undefined;
+/** Text written in the form when it opens, such as the question the chat could not answer */
+export interface ContactPrefill {
+  subject?: string;
+  message?: string;
+}
 
-/** Opens the contact form, from any [data-open-contact] element or the search palette */
-export function openContactForm() {
-  openDialog?.();
+let openDialog: ((prefill?: ContactPrefill) => void) | undefined;
+
+/** Opens the contact form, from any [data-open-contact] element, the search palette or the chat */
+export function openContactForm(prefill?: ContactPrefill) {
+  openDialog?.(prefill);
 }
 
 /** Sends through Web3Forms; returns the reason of a failure, or nothing once sent */
@@ -106,7 +112,7 @@ export function initContactForm() {
     if (spinner) spinner.hidden = !sending;
   };
 
-  const open = () => {
+  const open = (prefill?: ContactPrefill) => {
     setDialogOpen(dialog, 'show', true);
     // A new message after one was sent starts from an empty form
     if (!success.hidden) {
@@ -116,6 +122,10 @@ export function initContactForm() {
       setSending(false);
     }
     clearErrors();
+    const subject = byId<HTMLInputElement>('contactSubject');
+    const message = byId<HTMLTextAreaElement>('contactMessage');
+    if (subject && prefill?.subject) subject.value = prefill.subject;
+    if (message && prefill?.message) message.value = prefill.message;
     setTimeout(() => byId('contactName')?.focus(), 150);
   };
   const close = () => {
