@@ -134,6 +134,29 @@ test('without an answer, the contact form opens with the question', async ({ pag
   await expect(page.locator('#contactModal')).toHaveClass(/show/);
   await expect(page.locator('#contactSubject')).toHaveValue('Question depuis le chat du site');
   await expect(page.locator('#contactMessage')).toHaveValue(/« Quel est son salaire \? »/);
+  // The whole message shows, without a scrollbar
+  const message = page.locator('#contactMessage');
+  expect(await message.evaluate((field) => field.scrollHeight <= field.clientHeight)).toBe(true);
+
+  // Opened another way, the form no longer holds the chat question
+  await page.keyboard.press('Escape');
+  await page.locator('#openContactBtn').click();
+  await expect(page.locator('#contactSubject')).toHaveValue('');
+  await expect(message).toHaveValue('');
+});
+
+test('the ask and search buttons keep their width in both languages', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'Round icons on phones');
+  const widths = async (path: string) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    return page.evaluate(() =>
+      ['#openCmdBtn', '#openChatBtn'].map((id) =>
+        Math.round(document.getElementById(id.slice(1))?.getBoundingClientRect().width ?? 0),
+      ),
+    );
+  };
+  expect(await widths('/en/about')).toEqual(await widths('/about'));
 });
 
 test('refusals, limits and failures say so and offer the contact form', async ({ page }) => {
