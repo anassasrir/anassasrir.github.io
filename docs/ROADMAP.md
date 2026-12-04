@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-03, Phase 4 terminée (PR #22) ; lot 7b (corpus du chat) en cours sur `feat/chat-corpus`.
+**Dernière mise à jour :** 2026-12-03, Phase 4 terminée (PR #22) ; lot 7b (corpus du chat) prêt en PR sur `feat/chat-corpus`.
 
 ---
 
 ## ▶ Prochaine étape
 
-**Chat sur le contenu du site** (Phase 7, lots 7b à 7f), priorisé par Anass avant les Phases 5 et 6. Lot 7b en cours : corpus du chat et garde-fous, sans serveur.
+**Chat sur le contenu du site** (Phase 7, lots 7b à 7f), priorisé par Anass avant les Phases 5 et 6. Lot 7b en relecture (PR sur `feat/chat-corpus`) ; ensuite le lot 7c, le Worker, qui demande le compte Cloudflare d'Anass (token API en secret GitHub, clé secrète Turnstile posée par Anass).
 
 ---
 
@@ -308,12 +308,12 @@ Un visiteur pose ses questions ; les réponses viennent uniquement du contenu du
 
 Architecture : page `/chat` (et `/en/chat`) → Cloudflare Worker `chat` (Turnstile, débit limité, plafond du jour) → recherche des extraits proches dans le corpus → seuil (sous le seuil, « je ne sais pas » sans appeler le modèle) → modèle ouvert de Workers AI avec les extraits numérotés → citations vérifiées, caviardage → réponse et sources.
 
-### 7b : corpus et garde-fous
+### 7b : corpus et garde-fous ✅
 
-- [ ] Corpus FR/EN construit depuis une liste blanche de champs de `src/data` et du texte des articles (sans code, sans e-mail, sans clé, sans PDF), versionné dans `chat/corpus.json` pour être relu dans les PR
-- [ ] Scanner de données sensibles (e-mails, téléphones, IBAN, clés, tokens, mots de passe, URL avec identifiants) : bloque la génération et la CI
-- [ ] Noms de tiers remplacés par leur rôle (table relue par Anass)
-- [ ] Tests : couverture du corpus dans les deux langues, scanner, corpus à jour
+- [x] Corpus FR/EN construit depuis une liste blanche de champs de `src/data` et du texte des articles (sans code, sans e-mail, sans clé, sans PDF), versionné dans `chat/corpus.json` pour être relu dans les PR : 123 extraits (profil, contact, postes, chiffres clés, compétences, projets, formations, stacks, sections des articles), 400 mots au plus chacun
+- [x] Scanner de données sensibles (e-mails, téléphones, IBAN, clés, tokens, mots de passe, URL avec identifiants) : bloque la génération et la CI
+- [x] Noms de tiers remplacés par leur rôle : mécanisme en place, table vide après l'audit du 2026-12-03 (aucun nom de personne dans le contenu, seulement des entreprises déjà publiques)
+- [x] Tests : couverture du corpus dans les deux langues, scanner (16 cas positifs, faux positifs de la prose), masquage, anonymisation, corpus à jour ; `pnpm chat:corpus --check` dans la CI
 
 ### 7c : Worker
 
@@ -370,3 +370,4 @@ Architecture : page `/chat` (et `/en/chat`) → Cloudflare Worker `chat` (Turnst
 | 2026-12-03 | Lot 3i : socle partagé                    | #20 | `style.css` découpé et compilé, cascade inchangée (0 pixel) ; `shared.js` et `portfolio-data.js` remplacés par des modules typés ; fenêtre QR en composant ; message de refus du formulaire échappé ; 190 tests verts                                                                                                                                   |
 | 2026-12-03 | Lots 4a à 4d : socle i18n et site en EN   | #21 | Config i18n Astro, `src/i18n/` (langues, adresses, dictionnaire typé, messages des scripts), composants communs traduits ; accueil, parcours, jeu, projets, formations, blog et article en anglais sous `/en`, en `noindex` et sans lien ; captures FR inchangées                                                                                       |
 | 2026-12-03 | Lot 4e : mise en ligne de l'anglais       | #22 | Index de recherche par langue, `hreflang`, CV de la langue de la page en premier, sélecteur affiché et `noindex` retiré ; captures EN ajoutées, captures FR mises à jour pour le sélecteur ; 282 tests verts                                                                                                                                            |
+| 2026-12-04 | Lot 7b : corpus du chat                   | #23 | Corpus FR/EN généré depuis les données et les articles (liste blanche, sans code ni coordonnées), scanner de données sensibles bloquant en local et en CI, anonymisation des tiers ; 8 tests                                                                                                                                                            |
