@@ -61,6 +61,11 @@ export interface AskBody {
 
 export const MAX_QUESTION = 500;
 const MAX_TURN = 1500;
+/**
+ * Room for the answer and for the reasoning gpt-oss writes before it (an answer about the courses
+ * took 564 tokens): a lower limit cuts answers mid-sentence
+ */
+const MAX_TOKENS = 1200;
 /** The last 4 exchanges */
 const MAX_HISTORY = 8;
 /** Questions kept in the log */
@@ -171,7 +176,11 @@ export async function answerQuestion(body: AskBody, env: ChatEnv, deps: ChatDeps
   if (!extracts.length) return { status: 'unknown' } satisfies ChatAnswer;
 
   const messages = buildMessages(body.question, extracts, body.history, body.lang, deps.now());
-  const result = await env.AI.run(env.MODEL, { messages, max_tokens: 600, temperature: 0.1 });
+  const result = await env.AI.run(env.MODEL, {
+    messages,
+    max_tokens: MAX_TOKENS,
+    temperature: 0.1,
+  });
   return validateReply(replyText(result), extracts);
 }
 
