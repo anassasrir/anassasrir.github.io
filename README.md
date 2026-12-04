@@ -88,6 +88,18 @@ For local runs, `chat/.dev.vars` holds `TURNSTILE_SECRET=1x000000000000000000000
 
 **Deployment**: `.github/workflows/chat-deploy.yml` checks the corpus, computes the vectors, applies the D1 migrations and deploys, on every push to `main` that changes the chat or the content. It does nothing until the repository has the secrets `CLOUDFLARE_API_TOKEN` (Workers, Workers AI and D1, edit) and `CLOUDFLARE_ACCOUNT_ID`. One-time setup, in `chat/`: `pnpm exec wrangler d1 create chat` (its id goes into `wrangler.jsonc`) and `pnpm exec wrangler secret put TURNSTILE_SECRET`.
 
+## Chat panel
+
+Every page has a chat panel (`src/components/ChatPanel.astro`), opened by the "Demander" / "Ask" button of the header, the ⌘K palette, the link of the home page or the `#chat` address, never on its own. Its conversation code (`src/scripts/site/chat-panel.ts`) and Turnstile load the first time it opens. Answers are written as text (only bold, lists and paragraphs keep their shape), sources link to pages of the site only, and when there is no answer the contact form opens with the question.
+
+The Worker address and the public Turnstile key are in `src/data/chat.ts`. To try the panel against a local Worker (`pnpm chat:dev`):
+
+```sh
+PUBLIC_CHAT_URL=http://localhost:8787/ask PUBLIC_TURNSTILE_SITEKEY=1x00000000000000000000AA pnpm dev
+```
+
+The tests (`tests/chat-panel.spec.ts`) simulate the Worker and Turnstile.
+
 ## Structure
 
 | Path                   | Purpose                                                                                                                                          |
