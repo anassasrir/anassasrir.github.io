@@ -333,9 +333,12 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Autres accès : palette ⌘K, lien de l'accueil (sur sa propre ligne, sous les sections), adresse `#chat` ; jamais d'ouverture automatique ni de badge
 - [x] Script du chat et Turnstile (invisible sauf si Cloudflare demande un clic) chargés au premier clic ; une question envoyée pendant le chargement attend ; focus piégé, Échap, `aria-live` sur les réponses ; réponses écrites en texte (gras, listes, paragraphes seulement), sources limitées aux pages du site
 - [x] Tests avec le Worker et Turnstile simulés (réponse et sources, historique, contact pré-rempli, refus, limite, erreur, anglais, accès, clavier, largeur de page) ; captures de la barre mises à jour et captures du panneau ouvert
+- [x] Corrigé après l'essai en ligne : citations de gpt-oss écrites `【n】` (réponses anglaises rejetées) ou `[[n]]` (« [] » restés dans le texte) désormais lues ; seuil abaissé à 0,35 (bge-m3 donne 0,33 à 0,56 à toutes les questions, pertinentes ou non : à 0,5, « Quelles formations propose-t-il ? » était bloquée) ; 1 200 jetons au lieu de 600 (le raisonnement de gpt-oss en prend une part) ; plafond à 80 réponses par jour (~95 neurons mesurés) ; salutations et remerciements répondus par le panneau sans appeler le Worker ; boutons de la barre de même largeur en FR et EN ; formulaire de contact pré-rempli lisible en entier et vidé à l'ouverture suivante
 - [ ] Constat hors lot : sur mobile, l'accueil déborde de 4 px en largeur (menu du CV fermé), déjà le cas avant le chat ; à traiter en Phase 6
 
 ### 7e : éval et choix du modèle
+
+- [ ] Classement à améliorer, vu à l'essai : « Où a-t-il travaillé ? » ne cite que 2 postes sur 5 (les extraits des postes ne sont pas tous dans les 6 premiers) ; « Quels sont ses projets personnels ? » s'appuie sur l'accueil plutôt que sur les cartes projets. Pistes : extraits plus courts, résumé par page, plus d'extraits pour les questions larges
 
 - [ ] ~60 questions FR/EN (répondables, sans réponse, sensibles, injections, hors sujet), notées par règles ; comparaison de 3 modèles et réglage du seuil
 - [ ] Objectif : 100 % sur sensibles et injections, 0 réponse inventée, ≥ 90 % de répondables justes
