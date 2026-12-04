@@ -19,7 +19,12 @@ const fr = {
     thinking: 'Recherche dans le site…',
     greeting:
       'Bonjour ! Posez-moi une question sur le parcours, les projets ou les formations d’Anass.',
+    wellbeing:
+      'Très bien, merci ! Je suis là pour répondre à vos questions sur le parcours, les projets et les formations d’Anass.',
+    identity:
+      'Je suis le chat de ce site : je réponds à partir de son contenu (parcours, projets, formations, articles) et je cite mes sources. Essayez par exemple « Quel est le poste actuel d’Anass ? ».',
     thanks: 'Avec plaisir ! Une autre question ?',
+    bye: 'Au revoir, et merci de votre visite !',
     sources: 'Sources',
     unknown:
       'Je ne trouve pas cette information sur le site. Anass pourra vous répondre directement.',
@@ -76,7 +81,12 @@ const en: Messages = {
   chat: {
     thinking: 'Searching the site…',
     greeting: 'Hello! Ask me about Anass’s career, projects or courses.',
+    wellbeing:
+      'Very well, thank you! I’m here to answer your questions about Anass’s career, projects and courses.',
+    identity:
+      'I’m the chat of this site: I answer from its content (career, projects, courses, articles) and cite my sources. Try for example “What is Anass’s current role?”.',
     thanks: 'You’re welcome! Any other question?',
+    bye: 'Goodbye, and thanks for visiting!',
     sources: 'Sources',
     unknown: 'I can’t find this on the site. Anass can answer you directly.',
     refused:
