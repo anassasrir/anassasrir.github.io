@@ -1,0 +1,863 @@
+[
+  {
+    "id": "profile",
+    "lang": "fr",
+    "url": "/",
+    "title": "Anass Asrir — Profil",
+    "text": "Anass Asrir : Head of QA & SDET Architect (Test Automation · Shift-Left · CI/CD).\nDepuis 2016, j'aide les équipes produit (FinTech, SaaS, e-commerce) à livrer plus vite sans régressions : stratégie QA, tests automatisés fiables en CI et pilotage par les métriques."
+  },
+  {
+    "id": "contact",
+    "lang": "fr",
+    "url": "/",
+    "title": "Contact et CV",
+    "text": "Pour contacter Anass Asrir, le plus simple est le formulaire de contact du site (bouton « Me contacter » sur l'accueil). Il est aussi sur LinkedIn (https://linkedin.com/in/anassasrir) et GitHub (https://github.com/anassasrir). Son CV se télécharge depuis l'accueil, en français et en anglais."
+  },
+  {
+    "id": "site",
+    "lang": "fr",
+    "url": "/",
+    "title": "Le site",
+    "text": "Le site présente le parcours d'Anass Asrir (postes, chiffres clés, compétences), ses projets personnels, sa formation vidéo gratuite et son blog. Il existe en français et en anglais. Catch My Stack est un mini-jeu qui présente les technologies qu'il utilise.\n- Parcours (/about) : Parcours et chiffres clés\n- Projets Perso (/projects) : Projets personnels et dev\n- Formations (/formations) : Espace Formations et cours vidéo\n- Blog (/blog) : Blog : retours d'expérience en ingénierie qualité"
+  },
+  {
+    "id": "experience-anatec",
+    "lang": "fr",
+    "url": "/about#anatec",
+    "title": "Anatec / WeSave — Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)",
+    "text": "Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads), Anatec / WeSave, depuis 01/2026 (poste actuel).\nRéalisations :\n- Stratégie QA pour 4 squads, rattaché au CTO : processus, standards d'automatisation et Shift-Left.\n- Suite de tests de 6 à 8 h ramenée à quelques minutes : nouveau socle Playwright-BDD parallélisé, 0 % de tests instables (locators .or(), animations neutralisées).\n- Bug Escape Rate de 69 % à 8 %, MTTR de 59 à 9,5 jours sur les périmètres critiques, suivis avec les métriques DORA.\n- 194 captures de régression visuelle pour migrer de Vue 2 à Vue 3 et Tailwind CSS 4 sans régression visible.\n- TMS sur mesure multi-projets (Living Documentation en Gherkin) et CI GitLab sécurisée (Cloudflare Zero Trust, Infisical)."
+  },
+  {
+    "id": "experience-kodehyve",
+    "lang": "fr",
+    "url": "/about#kodehyve",
+    "title": "kodehyve — Quality Assurance Manager / SDET Architect (Rattaché CTO)",
+    "text": "Quality Assurance Manager / SDET Architect (Rattaché CTO), kodehyve, 07/2023 – 01/2026.\nRéalisations :\n- Processus qualité Shift-Left, rattaché au CTO : standards d'automatisation pour toute la plateforme.\n- Framework Cypress / TypeScript qui valide chaque pull request.\n- −90 % de temps sur les tests critiques grâce aux workflows GitHub Actions.\n- Données de test automatisées : génération et nettoyage par API et SQL (PostgreSQL)."
+  },
+  {
+    "id": "experience-raja",
+    "lang": "fr",
+    "url": "/about#raja",
+    "title": "Raja — Quality Assurance Lead (CI/CD Industrialization)",
+    "text": "Quality Assurance Lead (CI/CD Industrialization), Raja, 05/2021 – 07/2023.\nRéalisations :\n- Parcours d'achat et tunnels de paiement couverts : référent automatisation d'un e-commerce à haute disponibilité.\n- 100 % des mises en production validées automatiquement : Cypress intégré à Azure DevOps.\n- −15 % d'anomalies d'interface en production grâce à la régression visuelle avec Percy."
+  },
+  {
+    "id": "experience-enablon",
+    "lang": "fr",
+    "url": "/about#enablon",
+    "title": "Enablon — Quality Assurance Engineer (Strategy & Frameworks)",
+    "text": "Quality Assurance Engineer (Strategy & Frameworks), Enablon, 04/2018 – 05/2021.\nRéalisations :\n- Stratégie QA commune à plusieurs squads, outils harmonisés : Selenium C#, Ranorex, Appium.\n- Tableaux de bord Power BI construits sur les résultats de tests pour guider les décisions produit.\n- +30 % de maintenabilité des suites de tests grâce à des architectures standardisées."
+  },
+  {
+    "id": "experience-capgemini",
+    "lang": "fr",
+    "url": "/about#capgemini",
+    "title": "Capgemini — Test Analyst",
+    "text": "Test Analyst, Capgemini, 08/2016 – 03/2018.\nRéalisations :\n- Migration de HP UFT vers Selenium WebDriver, une suite open source sans licence.\n- Framework BDD Java / Cucumber qui permet aux testeurs fonctionnels d'automatiser leurs scénarios.\n- Exécution parallèle avec Selenium Grid et builds nocturnes sous Jenkins."
+  },
+  {
+    "id": "key-figures",
+    "lang": "fr",
+    "url": "/about",
+    "title": "Chiffres clés",
+    "text": "- Années d'Expertise : depuis 2016 — En tant que SDET Architect, QA Lead et ingénieur automatisation sur des écosystèmes complexes.\n- Temps de Test Manuel : -90% — Économisé grâce à l'automatisation E2E/API intégrée dès la phase de Pull Request.\n- Projets Livrés : 30+ — Dans la FinTech, le SaaS, la PropTech, l'E-commerce à haute disponibilité et l'assurance.\n- Défauts Critiques Évités : 2 500+ — Détectés en amont de la production grâce aux boucles de feedback ultra-rapides et tests visuels.\nCertifications et pratiques : ISTQB® Certified Tester, Certified ScrumMaster® (CSM®), Shift-Left Testing, BDD (Behavior-Driven Development), Q-KPIs & Power BI Analytics."
+  },
+  {
+    "id": "skills",
+    "lang": "fr",
+    "url": "/about",
+    "title": "Compétences et outils",
+    "text": "- Automatisation QA & Tests : Frameworks E2E, mobile, API, validation visuelle et tests unitaires. (Playwright-BDD, Playwright, Cypress, Selenium WebDriver, Cucumber, Percy, Vitest)\n- Développement & Web : Applications web modernes, typage strict, architecture fullstack & PWA. (Next.js, React, Vue.js 3, Tailwind CSS, TypeScript, C# .NET, Python, Java)\n- Cloud, Edge & CI/CD : Industrialisation des pipelines, conteneurs, hébergement serverless & edge. (GitLab CI, GitHub Actions, Azure DevOps, Docker, Cloudflare Zero Trust, Infisical, Vercel)\n- Data, Backend & APIs : Bases de données SQL, BaaS, qualimétrie de release, formulaires & e-mails. (PostgreSQL, Supabase, Postman, Resend API, Web3Forms, Power BI)"
+  },
+  {
+    "id": "project-cypress",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Tests E2E Cypress d'une application bancaire",
+    "text": "Tests E2E Cypress d'une application bancaire (Automatisation des tests, statut : Open source).\nProblème : Prouver qu'une suite E2E reste maintenable sur une vraie application bancaire.\nSolution : Page Objects, commandes Cypress et CI GitHub Actions avec PostgreSQL.\nRésultat : Chaque pull request est validée de bout en bout avant la fusion.\nStack : Cypress, JavaScript, GitHub Actions, PostgreSQL.\nLien : https://github.com/anassasrir/cypress-tests"
+  },
+  {
+    "id": "project-selenium",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Framework BDD Selenium, Cucumber et Java",
+    "text": "Framework BDD Selenium, Cucumber et Java (Automatisation des tests, statut : Open source).\nProblème : Aller au-delà des exemples isolés des tutoriels.\nSolution : BDD avec Cucumber, Page Objects Selenium et tests d'API RestAssured.\nRésultat : Le code complet de ma formation vidéo (16 vidéos).\nStack : Java, Selenium, Cucumber.\nLien : https://github.com/anassasrir/selenium-framework"
+  },
+  {
+    "id": "project-gemat",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "GEMAT : tests mobiles de jeux Unity",
+    "text": "GEMAT : tests mobiles de jeux Unity (Automatisation des tests, statut : Open source).\nProblème : Un jeu Unity n'expose aucun élément qu'Appium puisse cibler.\nSolution : Interactions par coordonnées, image ou couleur, en C#/.NET sur Appium.\nRésultat : Des parcours de jeu automatisés sur Android et iOS.\nStack : C#, .NET, Appium.\nLien : https://github.com/anassasrir/GEMAT"
+  },
+  {
+    "id": "project-appium",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Tests mobiles Appium et WebdriverIO",
+    "text": "Tests mobiles Appium et WebdriverIO (Automatisation des tests, statut : Open source).\nProblème : Tester une app mobile sur Android et iOS sans écrire les tests deux fois.\nSolution : Une configuration WebdriverIO commune et des Page Objects TypeScript.\nRésultat : Rapports Allure, JUnit et vidéo, avec notification Slack.\nStack : Appium, WebdriverIO, TypeScript.\nLien : https://github.com/anassasrir/Appium"
+  },
+  {
+    "id": "project-jolipas",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Jolipas : jeu éducatif pour les tout-petits",
+    "text": "Jolipas : jeu éducatif pour les tout-petits (Applications web, statut : En ligne).\nProblème : Un jeu simple et sans publicité pour les tout-petits, sur tablette.\nSolution : Une PWA Vue : grandes cartes tactiles et espace parent protégé.\nRésultat : En ligne, installable comme une application.\nStack : Vue.js, Vite, PWA, Cloudflare.\nLien : https://jolipas-app.pages.dev/"
+  },
+  {
+    "id": "project-equier",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Les Équier'Mômes : site d'une association de parents d'élèves",
+    "text": "Les Équier'Mômes : site d'une association de parents d'élèves (Applications web, statut : En ligne).\nProblème : Une association doit réunir ses actions et ses bénévoles en un seul lieu.\nSolution : Next.js et PostgreSQL : agenda, créneaux de bénévoles, espace des élus.\nRésultat : En ligne pour l'école Equiernolles de Bétheny.\nStack : Next.js, TypeScript, PostgreSQL, Resend, Vercel.\nLien : https://equier-momes.fr"
+  },
+  {
+    "id": "project-formation-sdet",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Formation gratuite : construire un framework de tests",
+    "text": "Formation gratuite : construire un framework de tests (Formation, statut : 16 vidéos).\nProblème : Peu de ressources en français pour bâtir un framework de tests complet.\nSolution : 16 vidéos pas à pas, de l'environnement aux tests d'API.\nRésultat : Gratuite sur YouTube, code source sur GitHub.\nStack : Java, Selenium, Cucumber.\nLien : /formations"
+  },
+  {
+    "id": "course-1",
+    "lang": "fr",
+    "url": "/formations",
+    "title": "Formation — Framework de tests automatisés",
+    "text": "Framework de tests automatisés : Selenium WebDriver Java & Cucumber BDD (Formation Complète).\nConception d'un framework d'automatisation industriel de A à Z : principes BDD & 3 Amigos, syntaxe Gherkin, architecture Page Object Model (POM), synchronisation explicite, multi-navigateurs et tests API RestAssured.\nJava, Selenium, Cucumber BDD, Gherkin, Page Object Model, RestAssured, Maven, CI/CD.\nDurée totale : 3h55, 16 vidéos."
+  },
+  {
+    "id": "course-2",
+    "lang": "fr",
+    "url": "/formations",
+    "title": "Formation — Enterprise Cypress E2E & API Framework",
+    "text": "Enterprise Cypress E2E & API Framework : Automatisation moderne Web & API sous pipeline CI/CD (En production • Q1 2027).\nArchitecture d'automatisation haute vélocité pour applications React/Next.js : validation d'APIs REST, mocking réseau, pattern App Actions, exécution parallèle et reporting Allure sous GitHub Actions.\nCypress, TypeScript, API REST, GitHub Actions, Allure."
+  },
+  {
+    "id": "course-3",
+    "lang": "fr",
+    "url": "/formations",
+    "title": "Formation — Playwright Architecture & Multi-Browser",
+    "text": "Playwright Architecture & Multi-Browser : Tests résilients, auto-waiting et traçabilité avancée (Prochainement • 2027).\nMaîtriser Playwright pour l'ingénierie QA moderne : parallélisation native multi-workers, émulation mobile (iOS / Android), tests visuels de non-régression et débogage via le Trace Viewer.\nPlaywright, TypeScript, Multi-Browser, Trace Viewer, Mobile Emulation."
+  },
+  {
+    "id": "course-syllabus",
+    "lang": "fr",
+    "url": "/formations",
+    "title": "Programme de la formation",
+    "text": "- Principes du Behavior-Driven Development (BDD) : Comprendre la philosophie BDD, les 3 Amigos (Product, Dev, QA) et comment la clarté des spécifications évite les anomalies dès l'origine.\n- Syntaxe Gherkin & Rédaction de Scénarios : Maîtriser les mots-clés Given, When, Then, Scenario Outline et tables de données (Examples) compréhensibles par tous.\n- Architecture Page Object Model (POM) : Structuration modulaire et découplage strict entre les sélecteurs graphiques, les actions utilisateurs et les assertions de test.\n- Step Definitions & Liaisons Selenium : Implémentation propre du code d'automatisation, synchronisation dynamique (Explicit Waits) et gestion des états de session.\n- Rapports d'Exécution & Bonnes Pratiques CI/CD : Génération de rapports visuels détaillés (Cucumber HTML Reports), capture d'écrans automatique sur échec et exécution en pipeline CI."
+  },
+  {
+    "id": "course-videos-1",
+    "lang": "fr",
+    "url": "/formations",
+    "title": "Vidéos de la formation",
+    "text": "- 01 • Préparer son environnement (14:28) : Introduction aux prérequis et installation de l'outillage : Java JDK, Maven, environnement de développement (IDE) et plugins indispensables pour Cucumber et Selenium.\n\n- 02 • Créer son projet Maven (11:50) : Initialisation propre d'un projet Maven standardisé, structuration des dossiers de test (src/test/java, src/test/resources) et ajout des dépendances Selenium et Cucumber dans le pom.xml.\n\n- 03 • Ecrire son premier test Cucumber (15:10) : Rédaction d'un fichier de spécification .feature en syntaxe Gherkin avec les mots-clés Given, When, Then et création du Test Runner JUnit pour piloter l'exécution.\n\n- 04 • Lancer son premier test (09:45) : Exécution initiale du runner Cucumber, détection des snippets de code manquants et compréhension du cycle de liaison entre scénarios Gherkin et code Java.\n\n- 05 • Implémenter ses premiers steps (16:20) : Création et implémentation des méthodes de Step Definitions. Automatisation des premières interactions avec le navigateur via Selenium WebDriver et assertions fonctionnelles.\n\n- 06 • Mettre en place l'architecture (18:30) : Conception d'une architecture modulaire, maintenable et scalable. Découpage en packages techniques (utils, pages, stepdefs, runners) et séparation des responsabilités.\n\n- 07 • Hooks : Initier et détruire le test (13:40) : Utilisation des Hooks Cucumber (@Before et @After) pour instancier proprement le WebDriver avant chaque scénario et fermer la session (driver.quit()) après exécution.\n\n- 08 • Appliquer le Page Object Model (POM) (21:15) : Mise en œuvre approfondie du design pattern Page Object Model (POM). Encapsulation des localisateurs d'éléments web et exposition de méthodes métiers orientées utilisateur.\n\n- 09 • Gestion dynamique des navigateurs (17:05) : Conception d'un DriverManager / Factory pour sélectionner dynamiquement le navigateur cible via un fichier de configuration externe (config.properties) ou paramètre Maven.\n\n- 10 • Configurer Chrome Driver (12:35) : Configuration avancée de Google Chrome avec ChromeDriver, options personnalisées (ChromeOptions), gestion des arguments headless, résolution d'écrans et sécurité.\n\n- 11 • Configurer Internet Explorer (10:15) : Gestion des spécificités héritées avec IEDriverServer, configuration des zones de sécurité protégées et gestion des capacités spécifiques sous Windows.\n\n- 12 • Configurer Firefox (GeckoDriver) (11:40) : Intégration et configuration de Mozilla Firefox avec GeckoDriver, profils personnalisés, gestion des certificats SSL et exécution multi-navigateur transparente.\n\n- 13 • Configurer Microsoft Edge (12:10) : Mise en place de EdgeDriver pour le moteur Chromium de Microsoft Edge. Optimisation des options Chromium partagées et exécution cross-browser."
+  },
+  {
+    "id": "course-videos-2",
+    "lang": "fr",
+    "url": "/formations",
+    "title": "Vidéos de la formation",
+    "text": "- 14 • Utiliser les tags en Cucumber (14:50) : Organisation et filtrage des campagnes de test avec les tags Cucumber (@smoke, @regression, @sprint). Exécution ciblée de sous-ensembles de tests en pipeline CI/CD.\n\n- 15 • A vous de pratiquer (Exercice) (15:30) : Mise en pratique guidée sur un cas réel d'application e-commerce : identification des scénarios, modélisation des pages objects et écriture autonome des tests automatisés.\n\n- 16 • Intégrer RestAssured (Tests API) (20:45) : Extension du framework aux tests d'API REST avec la librairie Java RestAssured : validation des codes HTTP de retour, parsing des payloads JSON et scénarios combinés UI + API."
+  },
+  {
+    "id": "stack-cypress",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Cypress",
+    "text": "Cypress (AUTOMATION E2E) : 4+ ans • Production. Architecture E2E TypeScript & validation des Pull Requests.\nUtilisations :\n- Kodehyve (2023 – 2026) : Processus PR Shift-Left & retour sous 5 min (-90% temps)\n- Raja (2021 – 2023) : Tunnels d'achat & parcours de paiement critiques"
+  },
+  {
+    "id": "stack-playwright",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Playwright",
+    "text": "Playwright (AUTOMATION E2E) : Production FinTech. Architecture Playwright-BDD, Living Documentation & Cockpit Qualité TMS.\nUtilisations :\n- Anatec / WeSave (Depuis 2026) : Architecture 100% Playwright-BDD, TMS & 151+ scénarios\n- Projets Perso & R&D : Suites de tests résilientes, traces interactives & isolation"
+  },
+  {
+    "id": "stack-selenium",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Selenium WebDriver",
+    "text": "Selenium WebDriver (ENTERPRISE QA) : 6+ ans • Standard. Frameworks Page Object Model d'entreprise (C# & Java) et Grid.\nUtilisations :\n- Enablon (2018 – 2021) : Harmonisation multi-squads en Selenium C# .NET\n- Capgemini (2016 – 2018) : Migration réussie HP UFT vers Selenium open-source\n- YouTube : Auteur d'une formation vidéo complète de A à Z"
+  },
+  {
+    "id": "stack-typescript",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "TypeScript / JS",
+    "text": "TypeScript / JS (LANGAGES & DEV) : Quotidien. Typage strict, architecture logicielle des frameworks et web apps.\nUtilisations :\n- Kodehyve : Socle robuste Cypress + TypeScript pour toute la squad\n- Projets Web : Développement d'applications complètes (Next.js, PWA)"
+  },
+  {
+    "id": "stack-github-actions",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "GitHub Actions",
+    "text": "GitHub Actions (CI/CD & SHIFT-LEFT) : -90% Feedback. Industrialisation CI/CD : exécution parallèle & validation instantanée.\nUtilisations :\n- Kodehyve : Workflows PR-driven avec reporting et exécution distribuée\n- Projets & Portfolios : Déploiements automatisés sans friction sur GitHub Pages"
+  },
+  {
+    "id": "stack-azure-devops",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Azure DevOps",
+    "text": "Azure DevOps (CI/CD & RELEASE) : 100% Automatisé. Pipelines multi-étapes et Quality Gates avant déploiement en prod.\nUtilisations :\n- Raja (2021 – 2023) : 100% de validation QA automatisée avant mise en production"
+  },
+  {
+    "id": "stack-postgresql",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "PostgreSQL & SQL",
+    "text": "PostgreSQL & SQL (DATA & BACKEND) : Données de Test. Automatisation de la génération, injection et nettoyage des données API.\nUtilisations :\n- Kodehyve : Reproductibilité garantie des tests grâce à l'isolation SQL\n- Les Équier'Mômes : Schéma relationnel & persistance Next.js"
+  },
+  {
+    "id": "stack-csharp",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "C# / .NET",
+    "text": "C# / .NET (LANGAGES & DEV) : Architecture .NET. Architecture Page Object Model, NUnit et intégration multi-squads.\nUtilisations :\n- Enablon (Wolters Kluwer) : +30% de maintenabilité sur les suites Selenium C#"
+  },
+  {
+    "id": "stack-python",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Python",
+    "text": "Python (SCRIPTING & DATA) : Utilitaires & PyTest. Scripts d'automatisation, parsing de logs et génération de fixtures.\nUtilisations :\n- Ingénierie & R&D : Mocks rapides de services et manipulation de jeux de données"
+  },
+  {
+    "id": "stack-java",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Java",
+    "text": "Java (LANGAGES & ENTERPRISE) : BDD & Enterprise. Frameworks BDD d'entreprise Cucumber + Selenium et support pédagogique.\nUtilisations :\n- Capgemini : Framework BDD Java permettant l'automatisation par les fonctionnels\n- Formation YouTube : Support complet du cursus SDET / Cucumber"
+  },
+  {
+    "id": "stack-postman",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Postman & Newman",
+    "text": "Postman & Newman (API TESTING) : REST & Contrats. Validation fonctionnelle des APIs et exécution automatisée en CI.\nUtilisations :\n- Kodehyve & E-Commerce : Collections de régression exécutées à chaque build"
+  },
+  {
+    "id": "stack-percy",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Percy (BrowserStack)",
+    "text": "Percy (BrowserStack) (VISUAL TESTING) : -15% Anomalies UI. Tests de régression visuelle pixel-perfect multi-résolutions.\nUtilisations :\n- Raja (2021 – 2023) : -15% d'anomalies visuelles sur le tunnel d'achat critique"
+  },
+  {
+    "id": "stack-cucumber",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Cucumber & Gherkin",
+    "text": "Cucumber & Gherkin (BDD & MÉTHODOLOGIE) : 3 Amigos. Spécifications exécutables partagées entre Product, Dev et QA.\nUtilisations :\n- Capgemini : Déploiement du BDD à l'échelle pour clarifier le besoin client\n- Formation Vidéo : Instructeur sur YouTube avec des centaines d'apprenants"
+  },
+  {
+    "id": "stack-docker",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Docker",
+    "text": "Docker (DEVOPS & ENVIRONNEMENTS) : Reproductibilité. Conteneurisation des agents de test, Grid distribué et mocks.\nUtilisations :\n- Enablon & Kodehyve : Exécution isolée des suites sans dépendance d'OS"
+  },
+  {
+    "id": "stack-powerbi",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Power BI & Q-KPIs",
+    "text": "Power BI & Q-KPIs (QUALIMÉTRIE & MANAGEMENT) : Aide à la Décision. Tableaux de bord d'analyse de qualité basés sur les données d'exécution.\nUtilisations :\n- Enablon (Wolters Kluwer) : Dashboards managériaux guidant les décisions de releases"
+  },
+  {
+    "id": "stack-appium",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Appium & Ranorex",
+    "text": "Appium & Ranorex (MOBILE & APPLICATION) : Multi-Plateformes. Automatisation de tests sur applications mobiles et riches.\nUtilisations :\n- Enablon : Standardisation transversale multi-produits desktop & mobile"
+  },
+  {
+    "id": "stack-nextjs",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Next.js",
+    "text": "Next.js (DEV & FULLSTACK) : Production • App Router. Architecture React Fullstack, Server Components & Actions.\nUtilisations :\n- Les Équier'Mômes : Portail associatif complet (App Router, Server Actions)\n- Portfolio & Projets Perso : Web apps haute performance avec SEO optimisé"
+  },
+  {
+    "id": "stack-react",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "React",
+    "text": "React (FRONTEND & UI) : Moderne. Composants interactifs modulaires & architectures réactives.\nUtilisations :\n- Projets Perso & Open-Source : Interfaces dynamiques, hooks avancés & design systems"
+  },
+  {
+    "id": "stack-vuejs",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Vue.js 3",
+    "text": "Vue.js 3 (FRONTEND & PWA) : Composition API. Développement réactif avec Pinia, Vite & animations tactiles.\nUtilisations :\n- Jolipas (PWA) : Jeu éducatif interactif, fluidité 60fps & réactivité tactile"
+  },
+  {
+    "id": "stack-vercel",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Vercel",
+    "text": "Vercel (DEPLOY & CLOUD) : Serverless Edge. Déploiement continu automatisé, Edge Functions & monitoring.\nUtilisations :\n- Les Équier'Mômes : Déploiement instantané à chaque git push avec zero-downtime"
+  },
+  {
+    "id": "stack-cloudflare",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Cloudflare Pages",
+    "text": "Cloudflare Pages (EDGE & CDN) : Edge Hosting. Hébergement edge ultra-rapide mondial, workers & sécurité.\nUtilisations :\n- Jolipas App : Distribution mondiale sur le réseau Cloudflare edge CDN"
+  },
+  {
+    "id": "stack-supabase",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Supabase",
+    "text": "Supabase (BACKEND & BDD) : BaaS Serverless. Backend as a Service, base PostgreSQL managée, Auth & Storage.\nUtilisations :\n- Jolipas & Apps : Gestion des utilisateurs, synchronisation temps réel & assets"
+  },
+  {
+    "id": "stack-resend",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Resend API",
+    "text": "Resend API (EMAILS & NOTIFICATIONS) : Transactional API. Envoi d'e-mails transactionnels sécurisés et suivi de délivrabilité.\nUtilisations :\n- Les Équier'Mômes : Confirmations automatiques d'inscriptions et planning bénévoles"
+  },
+  {
+    "id": "stack-web3forms",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Web3Forms",
+    "text": "Web3Forms (FORM & SERVERLESS) : Production. Passerelle formulaires serverless avec protection antispam & webhook.\nUtilisations :\n- Portfolio Anass Asrir : Envoi direct des prises de contact sans backend lourd"
+  },
+  {
+    "id": "stack-tailwindcss",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Tailwind CSS",
+    "text": "Tailwind CSS (STYLING & DESIGN) : Design System. Design system utility-first, animations et interfaces responsives.\nUtilisations :\n- Équier'Mômes & Beehive : Design épuré, mode sombre et composants UI accessibles"
+  },
+  {
+    "id": "stack-vitest",
+    "lang": "fr",
+    "url": "/catch-my-stack",
+    "title": "Vitest",
+    "text": "Vitest (TESTING & UNIT) : Ultra-rapide. Tests unitaires et d'intégration ultra-rapides compatibles Vite.\nUtilisations :\n- Jolipas App : Validation des composants Vue et calculs d'états Pinia"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-1",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Introduction",
+    "text": "Introduction\n\nRetour d'expérience : un TMS sur mesure relié à Playwright, GitLab CI, Jira et SonarQube, avec Living Documentation, régression visuelle et métriques DORA.\n\nComment j'ai conçu, orchestré et industrialisé un Test Management System (TMS) de nouvelle génération : interconnecté nativement à l'écosystème d'ingénierie (Playwright, GitLab CI, Jira, SonarQube), propulsé par une Living Documentation Gherkin en français, une stratégie de régression visuelle A/B multi-frameworks (Vue 2 vers Vue 3 Tailwind 4) et un pilotage scientifique des performances de livraison DORA.\n\n- scénarios BDD E2E : 151+ — Desktop Chromium et mobile iPhone 14, 100 % passants en CI\n- snapshots visuels A/B : 194 — Chaînage screens1 (Vue 2) vers screens2 (Vue 3 Tailwind 4)\n- Living Documentation : 100 % — Spécifications en Gherkin français (# language: fr) lisibles par le Métier\n- flakiness résiduelle : 0 % — Locators polymorphes .or() et neutralisation des micro-animations CSS\n- gain d'effort d'ingénierie : >99 % — Orchestration assistée par IA avec protocole de rebase sans conflit\n- démonstrations vidéo : 8 — Les modules de la plateforme enregistrés en conditions réelles"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-2",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Contexte et genèse du projet",
+    "text": "Contexte et genèse du projet\n\nDans le cadre d'un écosystème FinTech et bancaire d'entreprise hautement transactionnel, la fiabilité des parcours utilisateurs conditionne directement la conformité réglementaire (MIFID II, DDA, RGPD) et l'expérience client. Ces applications gèrent des flux critiques : formulaires d'adhésion multi-étapes avec contrôles KYC stricts, simulateurs financiers avec projections d'objectifs et grilles de profils d'investissement, moteurs de calculs fiscaux et synthèses budgétaires complexes.\n\nHistoriquement, l'automatisation E2E reposait sur une suite monolithique fragile et fragmentée. Cette situation se heurtait à quatre limites opérationnelles majeures :\n\n- Un socle historique lourd et instable, avec des runs de 6 à 8 heures par jour. L'ancienne suite de tests souffrait d'une couverture très parcellaire tout en nécessitant 6 à 8 heures d'exécution quotidienne. Cette lenteur extrême, combinée à une instabilité chronique (flakiness élevé), créait un goulet d'étranglement qui bloquait les mises en production, rendait les cycles de livraison trop dépendants d'interventions manuelles et imposait un coût de maintenance astronomique.\n- Un angle mort pour le Produit, avec des silos PO, Métier et QA. Le code impératif TypeScript était inaccessible aux Product Owners et Business Analysts. Les exigences écrites dans Jira divergeaient rapidement de ce que les tests vérifiaient réellement, rendant la documentation obsolète dès le sprint suivant.\n- Le défi d'une refonte front-end d'envergure. La réécriture progressive des interfaces (passage d'une stack Vue 2 historique vers un Design System propriétaire, puis vers Vue 3 propulsé par Tailwind CSS 4) menaçait de briser en chaîne les sélecteurs de tests à chaque livraison.\n- L'inadéquation des outils TMS SaaS traditionnels. Les solutions du marché (Xray, TestRail, Zephyr) imposent une saisie manuelle redondante, ne savent pas manipuler les baselines visuelles A/B, ne fournissent aucune analyse différentielle (Run N-1 vs Run N) et sont incapables de corréler en temps réel l'exécution des tests avec les métriques de livraison DORA.\n\nL'objectif : développer une plateforme sur mesure qui agit comme le centre nerveux de la qualité logicielle. Un tableau de bord capable de streamer les exécutions Playwright, d'isoler les régressions en un clic, de matérialiser la Living Documentation Gherkin, de piloter la couverture des Epics Jira et d'offrir une gouvernance scientifique de la stabilité des releases."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-3",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Architecture de la plateforme",
+    "text": "Architecture de la plateforme\n\nPour garantir une réactivité instantanée et une scalabilité face à des matrices d'exécutions massives, le QA Dashboard repose sur une architecture modulaire en 4 couches fonctionnelles :\n\n1. Moteur d'ingestion et webhooks (POST /api/v1/runs/ingest). Point de collecte unifié recevant en temps réel les flux d'événements de tests (Playwright Reporter), les notifications GitLab CI, les webhooks Jira et les rapports SonarQube.\n2. Datastore de séries et d'événements (Time-Series & Run Repository). Modèle de données optimisé pour les séries temporelles : empreintes de scénarios, métriques de durée, statuts pass/fail, stacktraces et liens d'artefacts (vidéos, traces).\n3. Moteur de corrélation et de diffs (Delta Engine & DORA Aggregator). Algorithme d'analyse différentielle O(N) comparant automatiquement les runs (N-1 vs N), détectant les régressions et le flakiness, et calculant les indicateurs DORA consolidés.\n4. Interface réactive et cockpit (Interactive Single-Page App). Application web moderne avec filtres multi-projets, graphiques de tendance interactifs, inspection multimédia des artefacts et mini-jeu d'éradication de bugs.\n\nModélisation des données et signature unique des scénarios :\n\nL'un des défis majeurs dans un écosystème de tests dynamiques est de suivre un même scénario au fil des renommages et des évolutions de code. Chaque cas de test est identifié par une signature d'empreinte immuable composée de :\n\nArchitecture multi-projets et cloisonnement des domaines :\n\nPour répondre aux besoins d'une organisation gérant plusieurs produits indépendants, la plateforme repose sur un Multi-Project Design natif : elle centralise au sein d'une même instance les dépôts du portail client, des espaces conseillers B2B, des moteurs de simulations et des briques transactionnelles. Chaque projet conserve son référentiel de tests, ses branches Git et ses variables d'exécution dédiées, tout en partageant le socle d'ingestion, le comparateur de runs et la gouvernance globale des métriques DORA."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-4",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Interconnexion des outils",
+    "text": "Interconnexion des outils\n\nLa véritable force de la plateforme réside dans son interconnexion native avec l'outillage DevOps existant. Aucune double saisie manuelle n'est requise : les flux de données sont capturés automatiquement à chaque étape du cycle de vie du code.\n\nPlaywright et BDD :\n\nFramework d'automatisation E2E, branché sur un Custom Reporter.\n\n- Flux de données : résultats d'étapes Gherkin, durée sub-seconde par step, stacktraces d'erreur, captures d'écran, vidéos WebM, traces Playwright (.zip).\n- Déclencheur : événements onTestEnd et onEnd du Reporter Playwright exécuté en fin de suite.\n- Valeur pour le cockpit : visualisation instantanée de l'étape métier défaillante, replay vidéo dans le navigateur et arborescence du Plan de Test toujours synchronisée avec Git.\n\nGitLab CI/CD :\n\nOrchestrateur de pipeline et runners, branché sur les webhooks de pipeline.\n\n- Flux de données : Pipeline ID, Commit SHA, branche source et cible, numéro de Merge Request, auteur, runner ID et environnement cible (DEV, DEV-VUE3, STAGING).\n- Déclencheur : GitLab Pipeline Events Webhook déclenché lors du statut success ou failed.\n- Valeur pour le cockpit : corrélation immédiate entre un échec de test et le commit exact qui l'a introduit, sans ouvrir la console GitLab.\n\nJira Software :\n\nGestion de projet et suivi des anomalies, via l'API REST et les tags Gherkin.\n\n- Flux de données : identifiants d'User Stories (@jira:US-123), Epics métier (@epic:onboarding), statuts des anomalies et dates de résolution.\n- Déclencheur : extraction des tags Gherkin par le parser AST et synchronisation planifiée avec l'API REST Jira.\n- Valeur pour le cockpit : calcul automatique de la couverture fonctionnelle par Epic (graphique donut), suivi du MTTR (chute de 59 jours à 9,5 jours) et du taux d'échappement des anomalies (Bug Escape Rate réduit de 69 % à 8 %).\n\nSonarQube et audits de production :\n\nQualité de code et conformité, via l'API Sonar et les rapports LCOV.\n\n- Flux de données : rapports de couverture unitaire et composants (LCOV, Cobertura), scores de Quality Gate, indicateurs de vulnérabilité et audits de performance web.\n- Déclencheur : webhook de fin d'analyse SonarQube et jobs d'audits planifiés en staging et en production.\n- Valeur pour le cockpit : une vision panoramique combinant la santé statique du code (dette, sécurité) et la validation dynamique E2E sur une seule et même page.\n\nSécurisation Zero Trust avec Cloudflare Access :"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-5",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Interconnexion des outils",
+    "text": "Interconnexion des outils\n\nLes environnements internes étant verrouillés derrière des passerelles Cloudflare Access (Zero Trust), les runners headless de GitLab CI ne pouvaient accéder aux pages protégées sans authentification. J'ai implémenté un middleware d'injection dynamique de Service Tokens machine-to-machine directement au niveau des requêtes réseau de Playwright :\n\nGestion chiffrée des secrets CI/CD avec Infisical :\n\nPour éliminer la dispersion des jetons sensibles dans les variables de dépôts Git, l'ensemble des secrets d'authentification (tokens Cloudflare Access, clés d'API Jira, tokens d'ingestion TMS) est centralisé et synchronisé en temps réel via Infisical. Les runners GitLab CI injectent les secrets chiffrés dynamiquement en mémoire lors du cycle d'exécution, garantissant une étanchéité absolue et une conformité rigoureuse aux standards de sécurité bancaire et FinTech."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-6",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Le socle d'automatisation Playwright-BDD",
+    "text": "Le socle d'automatisation Playwright-BDD\n\nPour garantir que les tests ne subissent pas la refonte graphique tout en restant lisibles par les équipes Produit, l'automatisation repose sur le principe de Living Documentation propulsé par playwright-bdd, avec des scénarios rédigés en français (# language: fr).\n\nDes locators polymorphes multi-frameworks avec .or() :\n\nAu cours de la migration, les composants coexistent sous trois versions dans les différents environnements de test : composants historiques Vuetify 2, composants intermédiaires du Design System, et composants modernisés sous Vue 3 avec Tailwind CSS 4. Pour éviter d'avoir à maintenir des tests distincts, j'ai introduit des locators polymorphes résilients :\n\nNeutraliser les micro-animations pour des tests déterministes :\n\nPour éradiquer la flakiness liée aux transitions graphiques et aux filtres de flou CSS, la fonction waitForNoLoadersAndNoBlur attend de façon déterministe que le DOM soit stable avant toute assertion ou capture d'écran :\n\n- disparition de tous les indicateurs de chargement : [aria-busy=\"true\"], .skeleton-loader, .loading-spinner ;\n- rétablissement nominal de l'opacité et retrait des filtres backdrop-filter: blur(...) ;\n- stabilisation du trafic réseau via waitForLoadState('networkidle'), combinée à une temporisation de sécurité."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-7",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Les 8 démonstrations en vidéo",
+    "text": "Les 8 démonstrations en vidéo\n\nChaque module de la plateforme a été enregistré en conditions réelles. Pour chacun : ce qu'il montre, ce qu'il fait gagner en temps, en analyse et en performance, et les outils auxquels il est branché.\n\nTableau de bord global et courbes temporelles multi-périodes :\n\nDémo 1 — Cockpit exécutif : Vue d'ensemble et tendance temporelle des KPI\n\nVue d'ensemble de la santé des tests : taux de réussite consolidé, volume de scénarios exécutés, durée moyenne des runs et courbes d'évolution temporelle dynamique.\n\n- Temps : élimine le besoin de compiler manuellement des rapports de tests épars. La vision d'ensemble du statut de la release est accessible en 1 seconde au lieu de 20 minutes d'inspection manuelle.\n- Analyse : bascule instantanée de la perspective temporelle (7 jours, 30 jours, 3 mois, tout l'historique) pour identifier immédiatement si une dégradation de qualité est ponctuelle ou structurelle.\n- Performance : détection immédiate des dérives de durée d'exécution globale du pipeline CI, permettant d'intervenir avant que le temps de build ne pénalise la vélocité de l'équipe dev.\n\n  Agrège les événements envoyés par le Custom Reporter Playwright et les webhooks de fin de\n  pipeline de GitLab CI dans un datastore de séries temporelles.\n\nDiagnostic chirurgical d'un échec : Gherkin, stacktrace et artefacts :\n\nDémo 2 — Diagnostic d'incident : Diagnostic d'échec, stacktrace et artefacts\n\nLorsqu'un test échoue en CI, la vue détail isole l'étape Gherkin exacte en faute, affiche la stacktrace technique complète, la vidéo de la session et la capture d'écran horodatée.\n\n- Temps : fin du téléchargement de lourdes archives de traces ou de la reproduction manuelle en local. Le développeur visualise le moment précis de l'échec directement dans son navigateur en 10 secondes.\n- Analyse : l'erreur est contextualisée en langage naturel (l'étape fonctionnelle Gherkin en rouge) plutôt que par un sélecteur CSS brut. Développeurs et PO savent immédiatement s'il s'agit d'un bug métier ou technique.\n- Performance : le profiling pas-à-pas affiche le temps consommé par chaque step Gherkin (en millisecondes), permettant d'isoler les requêtes API ou animations lentes qui ralentissent la suite de tests.\n\n  Connecté directement aux artefacts de build GitLab CI et aux traces Playwright, avec\n  anonymisation dynamique des données à la volée.\n\nHistorique chronologique multi-runs et déclencheur comparatif :\n\nDémo 3 — Traçabilité CI/CD : Historique multi-runs et déclencheur comparatif"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-8",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Les 8 démonstrations en vidéo",
+    "text": "Les 8 démonstrations en vidéo\n\nJournal consolidé de toutes les exécutions de pipeline avec filtrage par branche, environnement et statut, doté d'une sélection multi-runs intuitive et d'une barre d'action flottante.\n\n- Temps : permet de sélectionner deux passages de pipeline quelconques (par exemple le run d'hier et celui d'aujourd'hui) et de déclencher leur comparaison différentielle sans aucune manipulation de fichiers.\n- Analyse : affiche la corrélation entre les runs et les événements Git (commit, auteur, branche de refonte Vue 3 ou branche master), offrant une traçabilité totale sur l'origine des régressions.\n- Performance : surveillance de la stabilité au fil des exécutions successives et détection précoce des tests instables (flaky) qui oscillent entre pass et fail d'un run à l'autre sans modification de code.\n\n  Synchronisé en continu avec les métadonnées de pipelines de GitLab CI via API REST et\n  événements webhooks sécurisés.\n\nComparateur de runs : détecter les régressions et les deltas :\n\nDémo 4 — Analyse différentielle : Comparateur de runs (diff N-1 vs N)\n\nLe moteur différentiel confronte deux exécutions distinctes (Run N-1 vs Run N) et isole automatiquement les régressions pures, les corrections effectives et les écarts de durée.\n\n- Temps : évite de relire la totalité d'un rapport de 150 tests. Le comparateur n'affiche que les deltas réels, réduisant le temps d'analyse de release de 45 minutes à 3 minutes.\n- Analyse : distinction nette entre les vraies régressions (tests passants devenus KO), les tests réparés (tests KO redevenus passants) et les tests stables. La causalité de la Merge Request est indiscutable.\n- Performance : matrice différentielle de durée qui met en évidence les scénarios dont le temps d'exécution a augmenté significativement (+15 s) suite à l'introduction d'un nouveau composant ou d'une requête non optimisée.\n\n  Moteur de calcul interne au TMS réalisant la jointure par empreinte unique de scénario\n  (ScenarioSignature) en mémoire, en O(N).\n\nArborescence du plan de test et rendu Gherkin en direct :\n\nDémo 5 — Référentiel métier vivant : Plan de test et Living Documentation Gherkin\n\nSynchronisation bidirectionnelle avec le dépôt Git : navigation fluide dans l'arborescence des dossiers de tests, visualisation des fichiers .feature avec coloration syntaxique et statut de passage associé."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-9",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Les 8 démonstrations en vidéo",
+    "text": "Les 8 démonstrations en vidéo\n\n- Temps : supprime toute double maintenance de documentation de test. Les fichiers .feature constituent simultanément la spécification et le code exécutable, garantissant zéro désynchronisation.\n- Analyse : permet aux Product Owners et Business Analysts de relire directement les règles de gestion et d'auditer la couverture fonctionnelle sans installer Node.js ni ouvrir un IDE.\n- Performance : permet de cibler l'exécution de sous-ensembles précis grâce aux tags Gherkin (@smoke, @critical, @visual) directement visibles dans l'arborescence.\n\n  Parser AST Gherkin natif interconnecté avec le référentiel de code Git et corrélé aux résultats\n  d'exécution Playwright.\n\nQualité de code, couverture et audits de production :\n\nDémo 6 — Ingénierie logicielle : Qualité de code, couverture et audits de production\n\nSuivi continu de la santé du code source : courbes d'évolution de la couverture de tests (Jest, Vitest, Playwright), fenêtre d'audits de production (sécurité, conformité, performance) et filtrage par typologie de dépôt.\n\n- Temps : unifie sur un écran unique les métriques de qualité statique et dynamique, évitant de naviguer entre SonarQube, les rapports de couverture et les dashboards Lighthouse.\n- Analyse : met en perspective la couverture unitaire par rapport aux tests E2E pour repérer les zones de code insuffisamment protégées (pyramide de tests équilibrée).\n- Performance : surveillance des scores de performance en production (Core Web Vitals, temps de réponse serveur) permettant de détecter les régressions de chargement avant le déploiement général.\n\n  Connecteur d'ingestion des rapports LCOV / Cobertura et synchronisation avec les Quality Gates\n  SonarQube.\n\nPiloter les DORA metrics, l'escape rate et la couverture par Epic :\n\nDémo 7 — Métriques DORA et delivery : DORA metrics, MTTR et couverture par Epic\n\nMesure scientifique de la performance de livraison logicielle : Mean Time to Restore (MTTR de 59 jours à 9,5 jours), taux d'échappement des anomalies (Bug Escape Rate réduit de 69 % à 8 %) et donut de couverture par Epic Jira."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-10",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Les 8 démonstrations en vidéo",
+    "text": "Les 8 démonstrations en vidéo\n\n- Temps : génération instantanée des KPI de gouvernance pour les revues de sprint et comités de direction, remplaçant des heures d'extraction manuelle de tickets Jira et de logs CI.\n- Analyse : démontre l'effondrement du Bug Escape Rate (chute de 69 % à 8 %, qui continue de s'améliorer au fil des sprints) et identifie immédiatement les Epics métier les moins couvertes.\n- Performance : sur les périmètres les plus critiques, le temps moyen de résolution des anomalies est passé de 59 jours à 9,5 jours. Les équipes détectent et corrigent les anomalies dès le pipeline CI au lieu de subir de longs cycles de débogage tardifs.\n\n  Croisement automatisé des webhooks de déploiement GitLab CI et des tickets d'anomalies de\n  l'API REST Jira.\n\n« Pause QAfé » : chasser les vrais bugs en jouant :\n\nDémo 8 — Culture qualité et gamification : Pause QAfé et chasse aux bugs gamifiée\n\nUne approche ludique : pendant les pauses café, développeurs et testeurs peuvent écraser les bugs qui apparaissent à l'écran. Au clic et au survol, chaque bug révèle sa véritable carte d'identité, issue d'un test défaillant ou flaky dans le run en cours.\n\n- Temps : transforme la corvée d'analyse des tests instables en une activité collective rapide et engageante durant les temps informels de l'équipe.\n- Analyse : désamorce la frustration liée aux tests défaillants en exposant visuellement leurs métadonnées réelles (stacktrace, composant, date d'apparition) de façon pédagogique.\n- Performance : stimule une dynamique collective d'éradication de la flakiness. L'équipe vise un score de « zéro bug à l'écran », contribuant activement à la propreté du pipeline CI.\n\n  Générateur d'entités en temps réel branché sur le flux des derniers runs Playwright et les\n  anomalies extraites de Jira."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-11",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Synthèse des gains",
+    "text": "Synthèse des gains\n\nMesure concrète de l'impact de la plateforme sur la vélocité de l'équipe et la qualité du produit livré.\n\nAxe de valeur : Temps de diagnostic ; Avant : monolithe Playwright isolé : Téléchargement manuel des logs CI de 2 000 lignes et reproduction en local (~30 min par incident). ; Après : plateforme TMS et cockpit qualité : Étape Gherkin surlignée en rouge, vidéo rejouable et capture en un clic sur le dashboard. ; Gain mesuré : Temps divisé par 6 (moins de 5 min)\n\nAxe de valeur : Analyse de régression ; Avant : monolithe Playwright isolé : Comparaison mentale entre deux exécutions sans historique consolidé. ; Après : plateforme TMS et cockpit qualité : Comparateur de runs N-1 vs N affichant instantanément la matrice des deltas. ; Gain mesuré : Isolation immédiate de la MR en faute\n\nAxe de valeur : Collaboration PO et Métier ; Avant : monolithe Playwright isolé : Code TypeScript impératif illisible pour le Produit ; documentation Jira obsolète. ; Après : plateforme TMS et cockpit qualité : Living Documentation en français (# language: fr) synchronisée en direct avec Git. ; Gain mesuré : 100 % de compréhension partagée\n\nAxe de valeur : Résilience aux refontes ; Avant : monolithe Playwright isolé : Casse systématique des sélecteurs lors des migrations graphiques (Vue 2 vers Vue 3). ; Après : plateforme TMS et cockpit qualité : Locators polymorphes .or() absorbant les 3 états graphiques sans duplication de test. ; Gain mesuré : Zéro refactor de test lors de la bascule Tailwind 4\n\nAxe de valeur : Stabilité et durée de run ; Avant : monolithe Playwright isolé : Ancienne suite fragile nécessitant 6 à 8 heures d'exécution quotidienne, flakiness élevé, livraisons bloquées. ; Après : plateforme TMS et cockpit qualité : Suite Playwright parallélisée en quelques minutes, synchronisation déterministe waitForNoLoadersAndNoBlur. ; Gain mesuré : 0 % de flakiness, runs divisés par 30\n\nAxe de valeur : Détection de bugs et ROI ; Avant : monolithe Playwright isolé : Bugs fonctionnels découverts tardivement en staging ou par les utilisateurs en production ; ROI de test faible. ; Après : plateforme TMS et cockpit qualité : Interception précoce de dizaines d'anomalies critiques dès les Merge Requests (adhésions, KYC, fiscalité, rachats). ; Gain mesuré : Bugs bloquants stoppés avant la prod"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-12",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Synthèse des gains",
+    "text": "Synthèse des gains\n\nAxe de valeur : Pilotage DORA et delivery ; Avant : monolithe Playwright isolé : Statistiques globales de build CI sans corrélation métier ni suivi d'incidents. ; Après : plateforme TMS et cockpit qualité : Cockpit DORA complet (MTTR réduit de 59 j à 9,5 j, Escape Rate passé de 69 % à 8 %, couverture d'Epics Jira). ; Gain mesuré : Gouvernance data-driven pour le Management"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-13",
+    "lang": "fr",
+    "url": "/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Concevoir une plateforme TMS et un cockpit qualité E2E — Bilan et enseignements",
+    "text": "Bilan et enseignements\n\nCe projet illustre une mutation profonde de l'ingénierie qualité logicielle. Le rôle d'un Lead SDET ne se limite plus à automatiser des scénarios en bout de chaîne : il consiste à concevoir des écosystèmes d'ingénierie résilients et collaboratifs.\n\n- Rapprocher la Tech et le Produit. En faisant des fichiers Gherkin la source unique de vérité, la spécification devient le test et le test devient la documentation vivante.\n- Sécuriser les transitions technologiques. Les locators polymorphes et le chaînage de baselines A/B ont permis à l'équipe de développement de migrer son front-end vers Vue 3 et Tailwind 4 en toute sérénité, sans régression en production.\n- Fournir une visibilité de niveau entreprise. En connectant Playwright, GitLab CI, Jira et SonarQube au sein d'un cockpit centralisé, chaque acteur (développeur, QA Lead, PO, Engineering Manager) dispose en permanence des indicateurs pertinents pour décider et livrer en confiance."
+  },
+  {
+    "id": "profile",
+    "lang": "en",
+    "url": "/en",
+    "title": "Anass Asrir — Profile",
+    "text": "Anass Asrir: Head of QA & SDET Architect (Test Automation · Shift-Left · CI/CD).\nSince 2016, I've helped product teams (FinTech, SaaS, e-commerce) ship faster without regressions: QA strategy, reliable automated tests in CI, and quality driven by metrics."
+  },
+  {
+    "id": "contact",
+    "lang": "en",
+    "url": "/en",
+    "title": "Contact and resume",
+    "text": "The easiest way to reach Anass Asrir is the contact form of the site (the \"Contact me\" button on the home page). He is also on LinkedIn (https://linkedin.com/in/anassasrir) and GitHub (https://github.com/anassasrir). His resume can be downloaded from the home page, in French and in English."
+  },
+  {
+    "id": "site",
+    "lang": "en",
+    "url": "/en",
+    "title": "The site",
+    "text": "The site presents Anass Asrir's career (roles, key figures, skills), his side projects, his free video course and his blog. It exists in French and in English. Catch My Stack is a mini-game that presents the technologies he uses.\n- Career (/en/about): Career and key figures\n- Side Projects (/en/projects): Personal and dev projects\n- Courses (/en/formations): Courses and video lessons\n- Blog (/en/blog): Blog: field notes on quality engineering"
+  },
+  {
+    "id": "experience-anatec",
+    "lang": "en",
+    "url": "/en/about#anatec",
+    "title": "Anatec / WeSave — Head of QA / Lead SDET Architect (Reporting to the CTO — 4 Squads)",
+    "text": "Head of QA / Lead SDET Architect (Reporting to the CTO — 4 Squads), Anatec / WeSave, since 01/2026 (current role).\nAchievements:\n- QA strategy for 4 squads, reporting to the CTO: processes, automation standards and Shift-Left.\n- Test suite cut from 6–8 h to a few minutes: new parallel Playwright-BDD foundation, 0% flaky tests (.or() locators, animations disabled).\n- Bug Escape Rate from 69% to 8%, MTTR from 59 to 9.5 days on critical areas, tracked with DORA metrics.\n- 194 visual regression snapshots to migrate from Vue 2 to Vue 3 and Tailwind CSS 4 with no visible regression.\n- Custom multi-project TMS (Living Documentation in Gherkin) and a secured GitLab CI (Cloudflare Zero Trust, Infisical)."
+  },
+  {
+    "id": "experience-kodehyve",
+    "lang": "en",
+    "url": "/en/about#kodehyve",
+    "title": "kodehyve — Quality Assurance Manager / SDET Architect (Reporting to the CTO)",
+    "text": "Quality Assurance Manager / SDET Architect (Reporting to the CTO), kodehyve, 07/2023 – 01/2026.\nAchievements:\n- Shift-Left quality process, reporting to the CTO: automation standards for the whole platform.\n- Cypress / TypeScript framework that validates every pull request.\n- −90% time on critical tests thanks to GitHub Actions workflows.\n- Automated test data: generated and cleaned up through API and SQL (PostgreSQL)."
+  },
+  {
+    "id": "experience-raja",
+    "lang": "en",
+    "url": "/en/about#raja",
+    "title": "Raja — Quality Assurance Lead (CI/CD Industrialization)",
+    "text": "Quality Assurance Lead (CI/CD Industrialization), Raja, 05/2021 – 07/2023.\nAchievements:\n- Purchase journeys and checkout flows covered: automation lead for a high-availability e-commerce site.\n- 100% of production releases validated automatically: Cypress integrated into Azure DevOps.\n- −15% UI defects in production thanks to visual regression testing with Percy."
+  },
+  {
+    "id": "experience-enablon",
+    "lang": "en",
+    "url": "/en/about#enablon",
+    "title": "Enablon — Quality Assurance Engineer (Strategy & Frameworks)",
+    "text": "Quality Assurance Engineer (Strategy & Frameworks), Enablon, 04/2018 – 05/2021.\nAchievements:\n- One QA strategy shared by several squads, with harmonized tools: Selenium C#, Ranorex, Appium.\n- Power BI dashboards built on test results to guide product decisions.\n- +30% test suite maintainability thanks to standardized architectures."
+  },
+  {
+    "id": "experience-capgemini",
+    "lang": "en",
+    "url": "/en/about#capgemini",
+    "title": "Capgemini — Test Analyst",
+    "text": "Test Analyst, Capgemini, 08/2016 – 03/2018.\nAchievements:\n- Migration from HP UFT to Selenium WebDriver, an open-source suite with no license fees.\n- Java / Cucumber BDD framework that lets functional testers automate their own scenarios.\n- Parallel execution with Selenium Grid and nightly builds on Jenkins."
+  },
+  {
+    "id": "key-figures",
+    "lang": "en",
+    "url": "/en/about",
+    "title": "Key figures",
+    "text": "- Years of Expertise: since 2016 — As an SDET Architect, QA Lead and automation engineer on complex ecosystems.\n- Manual Testing Time: -90% — Saved with E2E/API automation built into the Pull Request stage.\n- Projects Delivered: 30+ — In FinTech, SaaS, PropTech, high-availability e-commerce and insurance.\n- Critical Defects Prevented: 2 500+ — Caught before production thanks to very fast feedback loops and visual tests.\nCertifications and practices: ISTQB® Certified Tester, Certified ScrumMaster® (CSM®), Shift-Left Testing, BDD (Behavior-Driven Development), Q-KPIs & Power BI Analytics."
+  },
+  {
+    "id": "skills",
+    "lang": "en",
+    "url": "/en/about",
+    "title": "Skills and tools",
+    "text": "- QA Automation & Testing: E2E, mobile and API frameworks, visual validation and unit tests. (Playwright-BDD, Playwright, Cypress, Selenium WebDriver, Cucumber, Percy, Vitest)\n- Development & Web: Modern web applications, strict typing, fullstack architecture & PWA. (Next.js, React, Vue.js 3, Tailwind CSS, TypeScript, C# .NET, Python, Java)\n- Cloud, Edge & CI/CD: Industrialized pipelines, containers, serverless & edge hosting. (GitLab CI, GitHub Actions, Azure DevOps, Docker, Cloudflare Zero Trust, Infisical, Vercel)\n- Data, Backend & APIs: SQL databases, BaaS, release quality metrics, forms & emails. (PostgreSQL, Supabase, Postman, Resend API, Web3Forms, Power BI)"
+  },
+  {
+    "id": "project-cypress",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Cypress E2E tests for a banking app",
+    "text": "Cypress E2E tests for a banking app (Test automation, status: Open source).\nProblem: Prove that an E2E suite stays maintainable on a real banking app.\nSolution: Page Objects, Cypress commands and GitHub Actions CI with PostgreSQL.\nResult: Every pull request is validated end to end before merging.\nStack: Cypress, JavaScript, GitHub Actions, PostgreSQL.\nLink: https://github.com/anassasrir/cypress-tests"
+  },
+  {
+    "id": "project-selenium",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Selenium, Cucumber and Java BDD framework",
+    "text": "Selenium, Cucumber and Java BDD framework (Test automation, status: Open source).\nProblem: Go beyond the isolated examples of tutorials.\nSolution: BDD with Cucumber, Selenium Page Objects and RestAssured API tests.\nResult: The full code of my video course (16 videos).\nStack: Java, Selenium, Cucumber.\nLink: https://github.com/anassasrir/selenium-framework"
+  },
+  {
+    "id": "project-gemat",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "GEMAT: mobile tests for Unity games",
+    "text": "GEMAT: mobile tests for Unity games (Test automation, status: Open source).\nProblem: A Unity game exposes no element that Appium can target.\nSolution: Interactions by coordinates, image or color, in C#/.NET on Appium.\nResult: Automated game journeys on Android and iOS.\nStack: C#, .NET, Appium.\nLink: https://github.com/anassasrir/GEMAT"
+  },
+  {
+    "id": "project-appium",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Appium and WebdriverIO mobile tests",
+    "text": "Appium and WebdriverIO mobile tests (Test automation, status: Open source).\nProblem: Test a mobile app on Android and iOS without writing the tests twice.\nSolution: One shared WebdriverIO configuration and TypeScript Page Objects.\nResult: Allure, JUnit and video reports, with Slack notifications.\nStack: Appium, WebdriverIO, TypeScript.\nLink: https://github.com/anassasrir/Appium"
+  },
+  {
+    "id": "project-jolipas",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Jolipas: an educational game for toddlers",
+    "text": "Jolipas: an educational game for toddlers (Web applications, status: Live).\nProblem: A simple, ad-free game for toddlers, on tablets.\nSolution: A Vue PWA: large touch cards and a protected parent area.\nResult: Live, and installable like an app.\nStack: Vue.js, Vite, PWA, Cloudflare.\nLink: https://jolipas-app.pages.dev/"
+  },
+  {
+    "id": "project-equier",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Les Équier'Mômes: a parents' association website",
+    "text": "Les Équier'Mômes: a parents' association website (Web applications, status: Live).\nProblem: An association needs its events and volunteers in one place.\nSolution: Next.js and PostgreSQL: calendar, volunteer slots, board members area.\nResult: Live for the Equiernolles school in Bétheny.\nStack: Next.js, TypeScript, PostgreSQL, Resend, Vercel.\nLink: https://equier-momes.fr"
+  },
+  {
+    "id": "project-formation-sdet",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Free course: build a test framework",
+    "text": "Free course: build a test framework (Course, status: 16 videos).\nProblem: Few resources in French to build a complete test framework.\nSolution: 16 step-by-step videos, from the setup to API tests.\nResult: Free on YouTube, source code on GitHub.\nStack: Java, Selenium, Cucumber.\nLink: /en/formations"
+  },
+  {
+    "id": "course-1",
+    "lang": "en",
+    "url": "/en/formations",
+    "title": "Course — Automated test framework",
+    "text": "Automated test framework: Selenium WebDriver Java & Cucumber BDD (Full Course).\nBuilding an industrial-grade automation framework from A to Z: BDD principles & 3 Amigos, Gherkin syntax, Page Object Model (POM) architecture, explicit synchronization, multiple browsers and RestAssured API tests.\nJava, Selenium, Cucumber BDD, Gherkin, Page Object Model, RestAssured, Maven, CI/CD.\nTotal length: 3h55, 16 videos."
+  },
+  {
+    "id": "course-2",
+    "lang": "en",
+    "url": "/en/formations",
+    "title": "Course — Enterprise Cypress E2E & API Framework",
+    "text": "Enterprise Cypress E2E & API Framework: Modern Web & API automation in a CI/CD pipeline (In production • Q1 2027).\nHigh-velocity automation architecture for React/Next.js applications: REST API validation, network mocking, the App Actions pattern, parallel runs and Allure reporting on GitHub Actions.\nCypress, TypeScript, API REST, GitHub Actions, Allure."
+  },
+  {
+    "id": "course-3",
+    "lang": "en",
+    "url": "/en/formations",
+    "title": "Course — Playwright Architecture & Multi-Browser",
+    "text": "Playwright Architecture & Multi-Browser: Resilient tests, auto-waiting and advanced tracing (Coming • 2027).\nMastering Playwright for modern QA engineering: native multi-worker parallelism, mobile emulation (iOS / Android), visual regression tests and debugging with the Trace Viewer.\nPlaywright, TypeScript, Multi-Browser, Trace Viewer, Mobile Emulation."
+  },
+  {
+    "id": "course-syllabus",
+    "lang": "en",
+    "url": "/en/formations",
+    "title": "Course syllabus",
+    "text": "- Behavior-Driven Development (BDD) principles: Understand the BDD philosophy, the 3 Amigos (Product, Dev, QA) and how clear specifications prevent defects from the start.\n- Gherkin Syntax & Writing Scenarios: Master the Given, When, Then, Scenario Outline keywords and data tables (Examples) that everyone can read.\n- Page Object Model (POM) Architecture: Modular structure and strict decoupling between UI selectors, user actions and test assertions.\n- Step Definitions & Selenium Bindings: Clean automation code, dynamic synchronization (Explicit Waits) and session state management.\n- Run Reports & CI/CD Best Practices: Detailed visual reports (Cucumber HTML Reports), automatic screenshots on failure and runs in a CI pipeline."
+  },
+  {
+    "id": "course-videos-1",
+    "lang": "en",
+    "url": "/en/formations",
+    "title": "Course videos",
+    "text": "- 01 • Set up your environment (14:28): Introduction to the prerequisites and tooling setup: Java JDK, Maven, development environment (IDE) and the essential plugins for Cucumber and Selenium.\n\n- 02 • Create your Maven project (11:50): Clean setup of a standard Maven project, layout of the test folders (src/test/java, src/test/resources) and Selenium and Cucumber dependencies in the pom.xml.\n\n- 03 • Write your first Cucumber test (15:10): Writing a .feature specification file in Gherkin syntax with the Given, When, Then keywords, and creating the JUnit Test Runner that drives the run.\n\n- 04 • Run your first test (09:45): First run of the Cucumber runner, spotting the missing code snippets and understanding how Gherkin scenarios bind to Java code.\n\n- 05 • Implement your first steps (16:20): Creating and implementing Step Definition methods. Automating the first browser interactions with Selenium WebDriver and functional assertions.\n\n- 06 • Set up the architecture (18:30): Designing a modular, maintainable and scalable architecture. Split into technical packages (utils, pages, stepdefs, runners) with separated responsibilities.\n\n- 07 • Hooks: set up and tear down the test (13:40): Using Cucumber Hooks (@Before and @After) to start the WebDriver cleanly before each scenario and close the session (driver.quit()) afterwards.\n\n- 08 • Apply the Page Object Model (POM) (21:15): In-depth implementation of the Page Object Model (POM) design pattern. Encapsulating web element locators and exposing user-oriented business methods.\n\n- 09 • Dynamic browser management (17:05): Designing a DriverManager / Factory that picks the target browser dynamically from an external configuration file (config.properties) or a Maven parameter.\n\n- 10 • Configure Chrome Driver (12:35): Advanced Google Chrome configuration with ChromeDriver, custom options (ChromeOptions), headless arguments, screen resolution and security.\n\n- 11 • Configure Internet Explorer (10:15): Handling legacy specifics with IEDriverServer, configuring protected security zones and Windows-specific capabilities.\n\n- 12 • Configure Firefox (GeckoDriver) (11:40): Integrating and configuring Mozilla Firefox with GeckoDriver, custom profiles, SSL certificates and seamless cross-browser runs.\n\n- 13 • Configure Microsoft Edge (12:10): Setting up EdgeDriver for the Chromium engine of Microsoft Edge. Tuning the shared Chromium options and running cross-browser.\n\n- 14 • Use tags in Cucumber (14:50): Organizing and filtering test campaigns with Cucumber tags (@smoke, @regression, @sprint). Running targeted subsets of tests in a CI/CD pipeline."
+  },
+  {
+    "id": "course-videos-2",
+    "lang": "en",
+    "url": "/en/formations",
+    "title": "Course videos",
+    "text": "- 15 • Your turn to practice (Exercise) (15:30): Guided practice on a real e-commerce application: identifying scenarios, modeling page objects and writing the automated tests on your own.\n\n- 16 • Integrate RestAssured (API Tests) (20:45): Extending the framework to REST API tests with the Java RestAssured library: checking HTTP status codes, parsing JSON payloads and combined UI + API scenarios."
+  },
+  {
+    "id": "stack-cypress",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Cypress",
+    "text": "Cypress (AUTOMATION E2E): 4+ years • Production. TypeScript E2E architecture & Pull Request validation.\nUses:\n- Kodehyve (2023 – 2026): Shift-Left PR process & feedback within 5 min (-90% time)\n- Raja (2021 – 2023): Critical checkout flows & payment journeys"
+  },
+  {
+    "id": "stack-playwright",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Playwright",
+    "text": "Playwright (AUTOMATION E2E): Production FinTech. Playwright-BDD architecture, Living Documentation & TMS quality cockpit.\nUses:\n- Anatec / WeSave (Since 2026): 100% Playwright-BDD architecture, TMS & 151+ scenarios\n- Side Projects & R&D: Resilient test suites, interactive traces & isolation"
+  },
+  {
+    "id": "stack-selenium",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Selenium WebDriver",
+    "text": "Selenium WebDriver (ENTERPRISE QA): 6+ years • Standard. Enterprise Page Object Model frameworks (C# & Java) and Grid.\nUses:\n- Enablon (2018 – 2021): Multi-squad harmonization with Selenium C# .NET\n- Capgemini (2016 – 2018): Successful migration from HP UFT to open-source Selenium\n- YouTube: Author of a complete video course from A to Z"
+  },
+  {
+    "id": "stack-typescript",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "TypeScript / JS",
+    "text": "TypeScript / JS (LANGUAGES & DEV): Daily. Strict typing, software architecture of frameworks and web apps.\nUses:\n- Kodehyve: Robust Cypress + TypeScript foundation for the whole squad\n- Web Projects: Full application development (Next.js, PWA)"
+  },
+  {
+    "id": "stack-github-actions",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "GitHub Actions",
+    "text": "GitHub Actions (CI/CD & SHIFT-LEFT): -90% Feedback. Industrialized CI/CD: parallel runs & instant validation.\nUses:\n- Kodehyve: PR-driven workflows with reporting and distributed runs\n- Projects & Portfolios: Frictionless automated deployments to GitHub Pages"
+  },
+  {
+    "id": "stack-azure-devops",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Azure DevOps",
+    "text": "Azure DevOps (CI/CD & RELEASE): 100% Automated. Multi-stage pipelines and Quality Gates before production deployment.\nUses:\n- Raja (2021 – 2023): 100% automated QA validation before production release"
+  },
+  {
+    "id": "stack-postgresql",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "PostgreSQL & SQL",
+    "text": "PostgreSQL & SQL (DATA & BACKEND): Test Data. Automated generation, seeding and cleanup of API data.\nUses:\n- Kodehyve: Reproducible tests guaranteed by SQL isolation\n- Les Équier'Mômes: Relational schema & Next.js persistence"
+  },
+  {
+    "id": "stack-csharp",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "C# / .NET",
+    "text": "C# / .NET (LANGUAGES & DEV): Architecture .NET. Page Object Model architecture, NUnit and multi-squad integration.\nUses:\n- Enablon (Wolters Kluwer): +30% maintainability of the Selenium C# suites"
+  },
+  {
+    "id": "stack-python",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Python",
+    "text": "Python (SCRIPTING & DATA): Utilities & PyTest. Automation scripts, log parsing and fixture generation.\nUses:\n- Engineering & R&D: Quick service mocks and dataset handling"
+  },
+  {
+    "id": "stack-java",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Java",
+    "text": "Java (LANGUAGES & ENTERPRISE): BDD & Enterprise. Enterprise Cucumber + Selenium BDD frameworks and teaching material.\nUses:\n- Capgemini: Java BDD framework that lets functional testers automate\n- YouTube Course: Full material for the SDET / Cucumber course"
+  },
+  {
+    "id": "stack-postman",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Postman & Newman",
+    "text": "Postman & Newman (API TESTING): REST & Contracts. Functional API validation and automated runs in CI.\nUses:\n- Kodehyve & E-Commerce: Regression collections run on every build"
+  },
+  {
+    "id": "stack-percy",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Percy (BrowserStack)",
+    "text": "Percy (BrowserStack) (VISUAL TESTING): -15% UI Defects. Pixel-perfect visual regression tests across resolutions.\nUses:\n- Raja (2021 – 2023): -15% visual defects on the critical checkout flow"
+  },
+  {
+    "id": "stack-cucumber",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Cucumber & Gherkin",
+    "text": "Cucumber & Gherkin (BDD & METHODOLOGY): 3 Amigos. Executable specifications shared by Product, Dev and QA.\nUses:\n- Capgemini: BDD rolled out at scale to clarify client needs\n- Video Course: YouTube instructor with hundreds of learners"
+  },
+  {
+    "id": "stack-docker",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Docker",
+    "text": "Docker (DEVOPS & ENVIRONMENTS): Reproducibility. Containerized test runners, distributed Grid and mocks.\nUses:\n- Enablon & Kodehyve: Isolated suite runs with no OS dependency"
+  },
+  {
+    "id": "stack-powerbi",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Power BI & Q-KPIs",
+    "text": "Power BI & Q-KPIs (QUALITY METRICS & MANAGEMENT): Decision Support. Quality analysis dashboards built on test run data.\nUses:\n- Enablon (Wolters Kluwer): Management dashboards guiding release decisions"
+  },
+  {
+    "id": "stack-appium",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Appium & Ranorex",
+    "text": "Appium & Ranorex (MOBILE & APPLICATIONS): Cross-Platform. Test automation for mobile and rich client applications.\nUses:\n- Enablon: Cross-product standardization for desktop & mobile"
+  },
+  {
+    "id": "stack-nextjs",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Next.js",
+    "text": "Next.js (DEV & FULLSTACK): Production • App Router. Fullstack React architecture, Server Components & Actions.\nUses:\n- Les Équier'Mômes: Complete nonprofit portal (App Router, Server Actions)\n- Portfolio & Side Projects: High-performance web apps with optimized SEO"
+  },
+  {
+    "id": "stack-react",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "React",
+    "text": "React (FRONTEND & UI): Modern. Modular interactive components & reactive architectures.\nUses:\n- Side Projects & Open Source: Dynamic interfaces, advanced hooks & design systems"
+  },
+  {
+    "id": "stack-vuejs",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Vue.js 3",
+    "text": "Vue.js 3 (FRONTEND & PWA): Composition API. Reactive development with Pinia, Vite & touch animations.\nUses:\n- Jolipas (PWA): Interactive educational game, smooth 60fps & responsive touch"
+  },
+  {
+    "id": "stack-vercel",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Vercel",
+    "text": "Vercel (DEPLOY & CLOUD): Serverless Edge. Automated continuous deployment, Edge Functions & monitoring.\nUses:\n- Les Équier'Mômes: Instant zero-downtime deployment on every git push"
+  },
+  {
+    "id": "stack-cloudflare",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Cloudflare Pages",
+    "text": "Cloudflare Pages (EDGE & CDN): Edge Hosting. Ultra-fast global edge hosting, workers & security.\nUses:\n- Jolipas App: Worldwide delivery on the Cloudflare edge CDN"
+  },
+  {
+    "id": "stack-supabase",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Supabase",
+    "text": "Supabase (BACKEND & DATABASE): BaaS Serverless. Backend as a Service, managed PostgreSQL, Auth & Storage.\nUses:\n- Jolipas & Apps: User management, real-time sync & assets"
+  },
+  {
+    "id": "stack-resend",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Resend API",
+    "text": "Resend API (EMAILS & NOTIFICATIONS): Transactional API. Secure transactional emails and deliverability tracking.\nUses:\n- Les Équier'Mômes: Automatic sign-up confirmations and volunteer scheduling"
+  },
+  {
+    "id": "stack-web3forms",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Web3Forms",
+    "text": "Web3Forms (FORM & SERVERLESS): Production. Serverless form gateway with spam protection & webhook.\nUses:\n- Portfolio Anass Asrir: Contact requests sent directly, without a heavy backend"
+  },
+  {
+    "id": "stack-tailwindcss",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Tailwind CSS",
+    "text": "Tailwind CSS (STYLING & DESIGN): Design System. Utility-first design system, animations and responsive interfaces.\nUses:\n- Équier'Mômes & Beehive: Clean design, dark mode and accessible UI components"
+  },
+  {
+    "id": "stack-vitest",
+    "lang": "en",
+    "url": "/en/catch-my-stack",
+    "title": "Vitest",
+    "text": "Vitest (TESTING & UNIT): Ultra-fast. Ultra-fast Vite-compatible unit and integration tests.\nUses:\n- Jolipas App: Validation of Vue components and Pinia state logic"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-1",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Introduction",
+    "text": "Introduction\n\nField notes: a custom TMS wired to Playwright, GitLab CI, Jira and SonarQube, with Living Documentation, visual regression and DORA metrics.\n\nHow I designed, orchestrated and industrialized a next-generation Test Management System (TMS): natively connected to the engineering ecosystem (Playwright, GitLab CI, Jira, SonarQube), powered by a Gherkin Living Documentation written in French, a multi-framework A/B visual regression strategy (Vue 2 to Vue 3 with Tailwind 4) and evidence-based steering of DORA delivery performance.\n\n- E2E BDD scenarios: 151+ — Desktop Chromium and mobile iPhone 14, 100% passing in CI\n- A/B visual snapshots: 194 — Chained from screens1 (Vue 2) to screens2 (Vue 3 Tailwind 4)\n- Living Documentation: 100% — Specifications in French Gherkin (# language: fr) that the business can read\n- remaining flakiness: 0% — Polymorphic .or() locators and CSS micro-animations neutralized\n- engineering effort saved: >99% — AI-assisted orchestration with a conflict-free rebase protocol\n- video demos: 8 — The modules of the platform recorded in real conditions"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-2",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Context and origins of the project",
+    "text": "Context and origins of the project\n\nIn a highly transactional enterprise FinTech and banking ecosystem, the reliability of user journeys directly drives regulatory compliance (MiFID II, IDD, GDPR) and the customer experience. These applications handle critical flows: multi-step sign-up forms with strict KYC checks, financial simulators with goal projections and investment profile grids, tax calculation engines and complex budget summaries.\n\nHistorically, E2E automation relied on a fragile, fragmented monolithic suite. It ran into four major operational limits:\n\n- A heavy, unstable legacy foundation, with runs of 6 to 8 hours a day. The old test suite had very patchy coverage yet needed 6 to 8 hours of execution every day. That extreme slowness, combined with chronic instability (high flakiness), created a bottleneck that blocked releases, made delivery cycles depend on manual interventions and carried an enormous maintenance cost.\n- A blind spot for Product, with PO, business and QA silos. The imperative TypeScript code was out of reach for Product Owners and Business Analysts. The requirements written in Jira quickly drifted away from what the tests actually checked, so the documentation was outdated by the next sprint.\n- The challenge of a large front-end overhaul. The gradual rewrite of the interfaces (from a legacy Vue 2 stack to an in-house Design System, then to Vue 3 powered by Tailwind CSS 4) threatened to break the test selectors one after another with every release.\n- Traditional SaaS TMS tools did not fit. Off-the-shelf solutions (Xray, TestRail, Zephyr) require redundant manual input, cannot handle A/B visual baselines, offer no differential analysis (Run N-1 vs Run N) and cannot correlate test runs with DORA delivery metrics in real time.\n\nThe goal: build a custom platform that acts as the nerve center of software quality. A dashboard able to stream Playwright runs, isolate regressions in one click, bring the Gherkin Living Documentation to life, track the coverage of Jira Epics and offer evidence-based governance of release stability."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-3",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Platform architecture",
+    "text": "Platform architecture\n\nTo stay instantly responsive and scale with massive execution matrices, the QA Dashboard relies on a modular architecture in 4 functional layers:\n\n1. Ingestion engine and webhooks (POST /api/v1/runs/ingest). A single collection point that receives in real time the test event streams (Playwright Reporter), GitLab CI notifications, Jira webhooks and SonarQube reports.\n2. Series and event datastore (Time-Series & Run Repository). A data model optimized for time series: scenario fingerprints, duration metrics, pass/fail statuses, stacktraces and artifact links (videos, traces).\n3. Correlation and diff engine (Delta Engine & DORA Aggregator). An O(N) differential analysis algorithm that automatically compares runs (N-1 vs N), detects regressions and flakiness, and computes the consolidated DORA indicators.\n4. Reactive interface and cockpit (Interactive Single-Page App). A modern web application with multi-project filters, interactive trend charts, multimedia artifact inspection and a bug-squashing mini-game.\n\nData model and a unique signature per scenario:\n\nOne of the major challenges in a dynamic test ecosystem is following the same scenario through renames and code changes. Each test case is identified by an immutable fingerprint signature made of:\n\nMulti-project architecture and separate domains:\n\nTo serve an organization running several independent products, the platform is built on a native Multi-Project Design: a single instance gathers the repositories of the customer portal, the B2B advisor areas, the simulation engines and the transactional components. Each project keeps its own test repository, Git branches and run variables, while sharing the ingestion layer, the run comparator and the overall governance of DORA metrics."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-4",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Connecting the tools",
+    "text": "Connecting the tools\n\nThe real strength of the platform is its native connection to the existing DevOps tooling. No manual double entry is needed: data streams are captured automatically at every step of the code lifecycle.\n\nPlaywright and BDD:\n\nE2E automation framework, plugged into a Custom Reporter.\n\n- Data streams: Gherkin step results, sub-second duration per step, error stacktraces, screenshots, WebM videos, Playwright traces (.zip).\n- Trigger: the onTestEnd and onEnd events of the Playwright Reporter, run at the end of the suite.\n- Value for the cockpit: the failing business step is visible at once, the video replays in the browser and the Test Plan tree is always in sync with Git.\n\nGitLab CI/CD:\n\nPipeline orchestrator and runners, plugged into the pipeline webhooks.\n\n- Data streams: Pipeline ID, Commit SHA, source and target branch, Merge Request number, author, runner ID and target environment (DEV, DEV-VUE3, STAGING).\n- Trigger: GitLab Pipeline Events Webhook fired on the success or failed status.\n- Value for the cockpit: a test failure is immediately tied to the exact commit that introduced it, without opening the GitLab console.\n\nJira Software:\n\nProject management and defect tracking, through the REST API and Gherkin tags.\n\n- Data streams: User Story identifiers (@jira:US-123), business Epics (@epic:onboarding), defect statuses and resolution dates.\n- Trigger: Gherkin tags extracted by the AST parser and scheduled sync with the Jira REST API.\n- Value for the cockpit: automatic functional coverage per Epic (donut chart), MTTR tracking (down from 59 days to 9.5 days) and defect escape rate (Bug Escape Rate cut from 69% to 8%).\n\nSonarQube and production audits:\n\nCode quality and compliance, through the Sonar API and LCOV reports.\n\n- Data streams: unit and component coverage reports (LCOV, Cobertura), Quality Gate scores, vulnerability indicators and web performance audits.\n- Trigger: SonarQube end-of-analysis webhook and scheduled audit jobs in staging and production.\n- Value for the cockpit: a panoramic view that combines the static health of the code (debt, security) and the dynamic E2E validation on one single page.\n\nZero Trust security with Cloudflare Access:\n\nSince the internal environments are locked behind Cloudflare Access (Zero Trust) gateways, the headless GitLab CI runners could not reach the protected pages without authenticating. I implemented a middleware that injects machine-to-machine Service Tokens dynamically, right in the network requests of Playwright:\n\nEncrypted CI/CD secrets with Infisical:"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-5",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Connecting the tools",
+    "text": "Connecting the tools\n\nTo stop sensitive tokens from spreading across Git repository variables, all authentication secrets (Cloudflare Access tokens, Jira API keys, TMS ingestion tokens) are centralized and synced in real time through Infisical. The GitLab CI runners inject the encrypted secrets dynamically in memory during the run, which guarantees strict isolation and rigorous compliance with banking and FinTech security standards."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-6",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — The Playwright-BDD automation foundation",
+    "text": "The Playwright-BDD automation foundation\n\nTo make sure the tests survive the visual overhaul while staying readable by the Product teams, the automation relies on Living Documentation powered by playwright-bdd, with scenarios written in French (# language: fr).\n\nPolymorphic multi-framework locators with .or():\n\nDuring the migration, components coexist in three versions across the test environments: legacy Vuetify 2 components, intermediate Design System components, and modernized Vue 3 components with Tailwind CSS 4. To avoid maintaining separate tests, I introduced resilient polymorphic locators:\n\nNeutralizing micro-animations for deterministic tests:\n\nTo wipe out the flakiness caused by visual transitions and CSS blur filters, the waitForNoLoadersAndNoBlur function waits deterministically for a stable DOM before any assertion or screenshot:\n\n- every loading indicator is gone: [aria-busy=\"true\"], .skeleton-loader, .loading-spinner;\n- opacity is back to normal and backdrop-filter: blur(...) filters are removed;\n- network traffic has settled through waitForLoadState('networkidle'), combined with a safety delay."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-7",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — The 8 video demos",
+    "text": "The 8 video demos\n\nEach module of the platform was recorded in real conditions. For each one: what it shows, what it saves in time, analysis and performance, and the tools it is plugged into.\n\nGlobal dashboard and multi-period trend curves:\n\nDemo 1 — Executive cockpit: Overview and KPI trends over time\n\nAn overview of test health: consolidated pass rate, number of scenarios run, average run duration and dynamic trend curves.\n\n- Time: no more compiling scattered test reports by hand. The overall release status is available in 1 second instead of 20 minutes of manual inspection.\n- Analysis: switch the time frame instantly (7 days, 30 days, 3 months, all history) to see right away whether a drop in quality is a one-off or structural.\n- Performance: drifts in the overall CI pipeline duration are caught immediately, so the team can act before build time hurts the dev team's velocity.\n\n  Aggregates the events sent by the Playwright Custom Reporter and the end-of-pipeline webhooks\n  of GitLab CI into a time-series datastore.\n\nPinpointing a failure: Gherkin, stacktrace and artifacts:\n\nDemo 2 — Incident diagnosis: Failure diagnosis, stacktrace and artifacts\n\nWhen a test fails in CI, the detail view isolates the exact Gherkin step at fault and shows the full technical stacktrace, the session video and the timestamped screenshot.\n\n- Time: no more downloading heavy trace archives or reproducing locally. Developers see the exact moment of the failure right in their browser in 10 seconds.\n- Analysis: the error is put in plain language (the business Gherkin step in red) rather than a raw CSS selector. Developers and POs know at once whether it is a business or a technical bug.\n- Performance: step-by-step profiling shows the time spent on each Gherkin step (in milliseconds), which isolates the slow API calls or animations that hold the test suite back.\n\n  Connected directly to the GitLab CI build artifacts and the Playwright traces, with data\n  anonymized on the fly.\n\nChronological multi-run history and comparison trigger:\n\nDemo 3 — CI/CD traceability: Multi-run history and comparison trigger\n\nA consolidated log of every pipeline run, filtered by branch, environment and status, with an intuitive multi-run selection and a floating action bar."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-8",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — The 8 video demos",
+    "text": "The 8 video demos\n\n- Time: pick any two pipeline runs (for example yesterday's and today's) and launch their differential comparison without handling a single file.\n- Analysis: shows how runs relate to Git events (commit, author, Vue 3 overhaul branch or master branch), giving full traceability of where regressions come from.\n- Performance: stability is monitored across successive runs, and flaky tests that switch between pass and fail from one run to the next with no code change are spotted early.\n\n  Continuously synced with the pipeline metadata of GitLab CI through the REST API and secured\n  webhook events.\n\nRun comparator: catching regressions and deltas:\n\nDemo 4 — Differential analysis: Run comparator (diff N-1 vs N)\n\nThe differential engine compares two separate runs (Run N-1 vs Run N) and automatically isolates the pure regressions, the actual fixes and the duration gaps.\n\n- Time: no need to read through a whole 150-test report. The comparator only shows the real deltas, cutting release analysis from 45 minutes to 3 minutes.\n- Analysis: a clear split between true regressions (passing tests that now fail), repaired tests (failing tests that pass again) and stable tests. The Merge Request responsible is beyond doubt.\n- Performance: a duration diff matrix highlights the scenarios whose run time grew significantly (+15 s) after a new component or an unoptimized request was introduced.\n\n  A computation engine inside the TMS that joins runs on the unique scenario fingerprint\n  (ScenarioSignature) in memory, in O(N).\n\nTest plan tree and live Gherkin rendering:\n\nDemo 5 — Living business reference: Test plan and Gherkin Living Documentation\n\nTwo-way sync with the Git repository: smooth navigation through the tree of test folders, .feature files displayed with syntax highlighting and their latest pass status.\n\n- Time: no more maintaining test documentation twice. The .feature files are both the specification and the executable code, which guarantees zero drift.\n- Analysis: Product Owners and Business Analysts can read the business rules directly and audit functional coverage without installing Node.js or opening an IDE.\n- Performance: precise subsets can be targeted for a run with the Gherkin tags (@smoke, @critical, @visual), visible right in the tree.\n\n  A native Gherkin AST parser connected to the Git code repository and correlated with the\n  Playwright run results.\n\nCode quality, coverage and production audits:\n\nDemo 6 — Software engineering: Code quality, coverage and production audits"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-9",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — The 8 video demos",
+    "text": "The 8 video demos\n\nContinuous tracking of source code health: test coverage trends (Jest, Vitest, Playwright), a production audit panel (security, compliance, performance) and filters by repository type.\n\n- Time: static and dynamic quality metrics on one screen, instead of switching between SonarQube, coverage reports and Lighthouse dashboards.\n- Analysis: puts unit coverage side by side with E2E tests to spot the areas of code that are not protected enough (a balanced test pyramid).\n- Performance: performance scores in production (Core Web Vitals, server response time) are monitored, so loading regressions are caught before the general rollout.\n\n  An ingestion connector for LCOV / Cobertura reports, synced with the SonarQube Quality\n  Gates.\n\nSteering DORA metrics, escape rate and coverage per Epic:\n\nDemo 7 — DORA metrics and delivery: DORA metrics, MTTR and coverage per Epic\n\nEvidence-based measurement of software delivery performance: Mean Time to Restore (MTTR from 59 days to 9.5 days), defect escape rate (Bug Escape Rate cut from 69% to 8%) and a coverage donut per Jira Epic.\n\n- Time: governance KPIs are generated instantly for sprint reviews and leadership committees, replacing hours of manual extraction from Jira tickets and CI logs.\n- Analysis: shows the collapse of the Bug Escape Rate (down from 69% to 8%, and still improving sprint after sprint) and immediately points out the least covered business Epics.\n- Performance: on the most critical areas, the mean time to resolve defects went from 59 days to 9.5 days. The teams catch and fix defects in the CI pipeline instead of suffering long, late debugging cycles.\n\n  Automatically cross-references the GitLab CI deployment webhooks with the defect tickets of\n  the Jira REST API.\n\n“Pause QAfé”: hunting real bugs by playing:\n\nDemo 8 — Quality culture and gamification: Pause QAfé, a gamified bug hunt\n\nA playful approach: during coffee breaks, developers and testers can squash the bugs that appear on screen. On click and hover, each bug reveals its true identity card, taken from a failing or flaky test in the current run."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-10",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — The 8 video demos",
+    "text": "The 8 video demos\n\n- Time: turns the chore of analyzing unstable tests into a quick, engaging team activity during informal moments.\n- Analysis: defuses the frustration around failing tests by showing their real metadata (stacktrace, component, first seen date) in an educational way.\n- Performance: drives a team effort to wipe out flakiness. The team aims for a “zero bugs on screen” score, actively keeping the CI pipeline clean.\n\n  A real-time entity generator plugged into the stream of the latest Playwright runs and the defects\n  pulled from Jira."
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-11",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Summary of the gains",
+    "text": "Summary of the gains\n\nA concrete measure of the platform's impact on the team's velocity and the quality of the product delivered.\n\nValue area: Diagnosis time ; Before: an isolated Playwright monolith: Downloading 2,000-line CI logs by hand and reproducing locally (~30 min per incident). ; After: TMS platform and quality cockpit: Gherkin step highlighted in red, replayable video and screenshot in one click on the dashboard. ; Measured gain: Time divided by 6 (under 5 min)\nValue area: Regression analysis ; Before: an isolated Playwright monolith: Comparing two runs in your head, with no consolidated history. ; After: TMS platform and quality cockpit: N-1 vs N run comparator showing the delta matrix instantly. ; Measured gain: The faulty MR isolated immediately\nValue area: PO and business collaboration ; Before: an isolated Playwright monolith: Imperative TypeScript code unreadable for Product; outdated Jira documentation. ; After: TMS platform and quality cockpit: Living Documentation in French (# language: fr) synced live with Git. ; Measured gain: 100% shared understanding\nValue area: Resilience to overhauls ; Before: an isolated Playwright monolith: Selectors broke every time the UI migrated (Vue 2 to Vue 3). ; After: TMS platform and quality cockpit: Polymorphic .or() locators absorbing the 3 UI states without duplicating tests. ; Measured gain: Zero test refactoring for the Tailwind 4 switch\nValue area: Stability and run time ; Before: an isolated Playwright monolith: A fragile legacy suite needing 6 to 8 hours of daily execution, high flakiness, blocked releases. ; After: TMS platform and quality cockpit: Parallel Playwright suite in a few minutes, deterministic waitForNoLoadersAndNoBlur synchronization. ; Measured gain: 0% flakiness, runs 30 times faster\nValue area: Bug detection and ROI ; Before: an isolated Playwright monolith: Functional bugs found late in staging or by users in production; low test ROI. ; After: TMS platform and quality cockpit: Dozens of critical defects caught early, right in the Merge Requests (sign-ups, KYC, tax, withdrawals). ; Measured gain: Blocking bugs stopped before production\nValue area: DORA and delivery steering ; Before: an isolated Playwright monolith: Overall CI build statistics with no business correlation or incident tracking. ; After: TMS platform and quality cockpit: A complete DORA cockpit (MTTR cut from 59 to 9.5 days, Escape Rate down from 69% to 8%, Jira Epic coverage). ; Measured gain: Data-driven governance for management"
+  },
+  {
+    "id": "article-cockpit-qualite-e2e-plateforme-tms-12",
+    "lang": "en",
+    "url": "/en/blog/cockpit-qualite-e2e-plateforme-tms",
+    "title": "Building a TMS platform and an E2E quality cockpit — Takeaways",
+    "text": "Takeaways\n\nThis project shows a deep shift in software quality engineering. A Lead SDET's role is no longer limited to automating scenarios at the end of the chain: it is about designing resilient, collaborative engineering ecosystems.\n\n- Bringing Tech and Product together. By making the Gherkin files the single source of truth, the specification becomes the test and the test becomes the living documentation.\n- Securing technology transitions. Polymorphic locators and chained A/B baselines let the development team migrate its front end to Vue 3 and Tailwind 4 with peace of mind, with no regression in production.\n- Providing enterprise-level visibility. By connecting Playwright, GitLab CI, Jira and SonarQube in one central cockpit, every role (developer, QA Lead, PO, Engineering Manager) always has the right indicators to decide and ship with confidence."
+  }
+]
