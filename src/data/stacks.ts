@@ -623,7 +623,7 @@ export const stacks = [
     },
     experiences: [
       {
-        label: { fr: "Équier'Mômes & Beehive", en: "Équier'Mômes & Beehive" },
+        label: { fr: "Équier'Mômes", en: "Équier'Mômes" },
         metric: {
           fr: 'Design épuré, mode sombre et composants UI accessibles',
           en: 'Clean design, dark mode and accessible UI components',

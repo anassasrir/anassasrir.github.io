@@ -333,7 +333,7 @@
     "lang": "fr",
     "url": "/catch-my-stack",
     "title": "Tailwind CSS",
-    "text": "Tailwind CSS (STYLING & DESIGN) : Design System. Design system utility-first, animations et interfaces responsives.\nUtilisations :\n- Équier'Mômes & Beehive : Design épuré, mode sombre et composants UI accessibles"
+    "text": "Tailwind CSS (STYLING & DESIGN) : Design System. Design system utility-first, animations et interfaces responsives.\nUtilisations :\n- Équier'Mômes : Design épuré, mode sombre et composants UI accessibles"
   },
   {
     "id": "stack-vitest",
@@ -767,7 +767,7 @@
     "lang": "en",
     "url": "/en/catch-my-stack",
     "title": "Tailwind CSS",
-    "text": "Tailwind CSS (STYLING & DESIGN): Design System. Utility-first design system, animations and responsive interfaces.\nUses:\n- Équier'Mômes & Beehive: Clean design, dark mode and accessible UI components"
+    "text": "Tailwind CSS (STYLING & DESIGN): Design System. Utility-first design system, animations and responsive interfaces.\nUses:\n- Équier'Mômes: Clean design, dark mode and accessible UI components"
   },
   {
     "id": "stack-vitest",
