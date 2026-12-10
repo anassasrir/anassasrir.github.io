@@ -10,5 +10,7 @@ allowBuilds:
   lefthook: true
 overrides:
   'ws@8.21.0': '^8.23.0'
+  'css-what@7.0.0': '^8.1.0'
 minimumReleaseAgeExclude:
   - 'ws@8.23.0'
+  - 'css-what@8.1.0'
