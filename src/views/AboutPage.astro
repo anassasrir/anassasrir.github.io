@@ -794,4 +794,11 @@ const year = (job: Experience) => job.start.slice(0, 4);
     border-color: rgb(94 106 210 / 40%);
     background: rgb(94 106 210 / 10%);
   }
+
+  /* The year and stepper buttons drop the default outline: the keyboard focus gets its own */
+  .timeline-year-chip:focus-visible,
+  .stepper-node:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
 </style>
