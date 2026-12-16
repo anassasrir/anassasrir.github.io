@@ -10,6 +10,7 @@ export interface Experience {
   /** Last month, YYYY-MM; none for the current job */
   end?: string;
   role: Localized;
+  /** A picture of src/assets/logos (resized by the build), or an SVG served from public/ */
   logo: string;
   /** Achievements; **bold** and `code` are rendered as such */
   bullets: Localized<readonly string[]>;
@@ -35,7 +36,7 @@ export const experiences = [
       fr: 'Head of QA / Lead SDET Architect (Rattaché CTO — 4 Squads)',
       en: 'Head of QA / Lead SDET Architect (Reporting to the CTO — 4 Squads)',
     },
-    logo: '/icons/anatec.jpg',
+    logo: 'logos/anatec.jpg',
     bullets: {
       fr: [
         "**Stratégie QA pour 4 squads**, rattaché au CTO : processus, standards d'automatisation et Shift-Left.",
@@ -147,7 +148,7 @@ export const experiences = [
       fr: 'Quality Assurance Manager / SDET Architect (Rattaché CTO)',
       en: 'Quality Assurance Manager / SDET Architect (Reporting to the CTO)',
     },
-    logo: '/icons/kodehyve.png',
+    logo: 'logos/kodehyve.png',
     bullets: {
       fr: [
         "**Processus qualité Shift-Left**, rattaché au CTO : standards d'automatisation pour toute la plateforme.",
@@ -233,7 +234,7 @@ export const experiences = [
       fr: 'Quality Assurance Lead (CI/CD Industrialization)',
       en: 'Quality Assurance Lead (CI/CD Industrialization)',
     },
-    logo: '/icons/raja.png',
+    logo: 'logos/raja.png',
     bullets: {
       fr: [
         "**Parcours d'achat et tunnels de paiement couverts** : référent automatisation d'un e-commerce à haute disponibilité.",
@@ -306,7 +307,7 @@ export const experiences = [
       fr: 'Quality Assurance Engineer (Strategy & Frameworks)',
       en: 'Quality Assurance Engineer (Strategy & Frameworks)',
     },
-    logo: '/icons/enablon.png',
+    logo: 'logos/enablon.png',
     bullets: {
       fr: [
         '**Stratégie QA commune à plusieurs squads**, outils harmonisés : Selenium C#, Ranorex, Appium.',
