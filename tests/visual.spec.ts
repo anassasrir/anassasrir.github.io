@@ -10,6 +10,10 @@ for (const { name, path } of PAGES) {
   test(`${name} matches the baseline`, async ({ page }) => {
     // Footer year and "years of experience" are computed from today's date
     await page.clock.setFixedTime(new Date('2026-12-01T10:00:00'));
+    // The demos of the article stay on their poster instead of playing while on screen
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => Promise.resolve();
+    });
     await page.goto(path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
 

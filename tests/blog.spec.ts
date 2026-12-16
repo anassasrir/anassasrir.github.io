@@ -84,7 +84,7 @@ test.describe('blog article', () => {
     }
   });
 
-  test('every demo shows its poster and only loads its video when played', async ({
+  test('every demo shows its poster and loads nothing before it is on screen', async ({
     page,
     request,
   }) => {
@@ -105,6 +105,24 @@ test.describe('blog article', () => {
           .length,
     );
     expect(loaded).toBe(0);
+  });
+
+  test('a demo plays while it is on screen and pauses when it leaves', async ({ page }) => {
+    const video = page.locator('.demo video').first();
+    const paused = () => video.evaluate((element: HTMLVideoElement) => element.paused);
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(paused).toBe(false);
+    await page.locator('footer.page-footer').scrollIntoViewIfNeeded();
+    await expect.poll(paused).toBe(true);
+  });
+
+  test('demos never start on their own when less motion is asked', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    const video = page.locator('.demo video').first();
+    await video.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    expect(await video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
   });
 
   test('tools are shown with their official logos', async ({ page }) => {
