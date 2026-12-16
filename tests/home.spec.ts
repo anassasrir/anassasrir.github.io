@@ -53,7 +53,8 @@ test('the CV menu opens on click and closes with Escape or a click outside', asy
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 
   await button.click({ position: { x: 20, y: 15 } });
-  await page.locator('h1').click();
+  // Below the button, never under the open menu whatever the fonts
+  await page.locator('footer').click();
   await expect(menu).not.toHaveClass(/is-open/);
 });
 
