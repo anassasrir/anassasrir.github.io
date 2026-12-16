@@ -10,7 +10,7 @@ Personal portfolio of Anass Asrir: Senior SDET / QA Architect. Live at https://a
 - Shared styles in [src/styles/site/](src/styles/site/) (tokens, base, dialogs) and typed scripts in [src/scripts/site/](src/scripts/site/) (search palette, contact form, QR window, toast), plus the scoped styles and scripts of each page and component
 - Contact form via [Web3Forms](https://web3forms.com)
 - Tests: Playwright (smoke, redirects, visual regression); quality: Prettier, ESLint, Stylelint, lefthook
-- Deployed to GitHub Pages by [.github/workflows/deploy.yml](.github/workflows/deploy.yml) on push to `main`: only the built `dist/` is published
+- Deployed to GitHub Pages by [.github/workflows/deploy.yml](.github/workflows/deploy.yml) once the CI of `main` is green, with the official Pages actions: only the built `dist/` is published
 
 ## Getting started
 
