@@ -93,6 +93,6 @@ test.describe('search shortcut', () => {
     });
     await page.goto('/about');
     await expect(page.locator('#openCmdBtn kbd')).toHaveText('⌘K');
-    await expect(page.locator('#openCmdBtn')).toHaveAttribute('aria-label', 'Recherche (⌘K)');
+    await expect(page.locator('#openCmdBtn')).toHaveAccessibleName('Recherche ⌘K');
   });
 });
