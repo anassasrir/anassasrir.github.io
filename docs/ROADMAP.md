@@ -4,13 +4,13 @@
 >
 > Étude complète et justification des choix : [ETUDE-SITE.md](ETUDE-SITE.md)
 
-**Dernière mise à jour :** 2026-12-16 : quality gates et Phase 6 mergés (PR #59 à #70), SakOS et l'atlas ajoutés aux projets. Restent dans les issues : #36 (repli MP4), #71 (performance mobile à 90), #40 et #41 (chat), #27 et #28 (contenu, à trancher par Anass).
+**Dernière mise à jour :** 2026-12-16 : quality gates et Phase 6 mergés (PR #59 à #74), SakOS et l'atlas ajoutés aux projets, performance mobile à 90 partout. Restent dans les issues : #40 et #41 (chat), #27 (contexte des métriques, à trancher par Anass), #28 (logo WeSave).
 
 ---
 
 ## ▶ Prochaine étape
 
-**Projet en pause.** Tout ce qui reste est dans les [issues GitHub](https://github.com/anassasrir/anassasrir.github.io/issues). Pour reprendre : lot 7e, l'éval du chat (#41), qui mesurera l'amélioration du choix des extraits (#40) ; ou #71, la performance mobile à 90 sur toutes les pages, puis le budget de `lighthouserc.json` remonté à 0.9.
+**Projet en pause.** Tout ce qui reste est dans les [issues GitHub](https://github.com/anassasrir/anassasrir.github.io/issues). Pour reprendre : lot 7e, l'éval du chat (#41), qui mesurera l'amélioration du choix des extraits (#40).
 
 ---
 
@@ -293,17 +293,17 @@ Principe : les données portent leurs textes en `fr` et `en` à côté des champ
 - [x] axe-core sur chaque page et chaque fenêtre ouverte (échec sur serious/critical) (#64)
 - [x] Régression visuelle contre les baselines (références Linux générées dans le conteneur Playwright), vérificateur de liens (#62, #63) ; job `e2e` requis pour merger
 - [x] Transformer les scripts utiles de `scratch/` en specs (#29)
-- [x] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI sur 7 pages, mobile (#70) : budgets ≥ 90 sauf la performance, à 85 pour l'instant → #71
+- [x] `ci.yml` : install → lint → check → build → Playwright → Lighthouse CI sur 7 pages, mobile (#70) : budgets ≥ 90 dans chaque catégorie (#74)
 - [x] Déploiement par les actions officielles `actions/upload-pages-artifact` + `actions/deploy-pages`, après la CI verte de `main` (#61)
 - [x] Dependabot (#34)
 
 ## Phase 6 : performance, SEO, accessibilité
 
 - [x] `<Picture>` Astro pour le portrait (AVIF/WebP) et logos des entreprises redimensionnés (#65)
-- [ ] Vidéos : ~~`poster`, `preload="none"`~~ (#17), ~~lecture à l'entrée dans le viewport~~ (#66), repli MP4 → #36
+- [x] Vidéos : `poster`, `preload="none"` (#17), lecture à l'entrée dans le viewport (#66) ; repli MP4 abandonné (#36 fermée)
 - [x] ~~OG/Twitter, canonical~~ (#17), image OG par page, sitemap, `robots.txt`, 404 FR/EN, JSON-LD `Person` (#67)
 - [x] `prefers-reduced-motion`, focus trap des modales, `aria-modal`, fenêtres fermées inertes, focus visible, contraste de `--text-muted` (#64)
-- [ ] Performance mobile ≥ 90 sur toutes les pages (projets, Catch My Stack et l'article entre 85 et 89) → #71
+- [x] Performance mobile ≥ 90 sur toutes les pages (#74) : animations d'entrée sans fondu depuis l'invisible, plus de script bloquant au milieu de la page
 
 ## Phase 7 : chat sur le contenu du site
 
@@ -353,7 +353,7 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 - [x] Accueil simplifié : 1 CTA principal (contact), 1 secondaire (CV), sections en liens discrets (#19)
 - [x] Visuels sur les cartes projets : captures et logos des outils (#19)
 - [x] Tags de stack sous chaque poste de la timeline (#68)
-- [x] Bandeau d'activité GitLab sur la carte Anatec (#69)
+- [x] Activité GitLab de la carte Anatec en calendrier de contributions, comme sur GitLab et GitHub (#69, #73)
 - [ ] Une ligne de contexte sous chaque métrique → #27
 
 ---
@@ -397,3 +397,5 @@ Architecture : panneau de chat sur toutes les pages (FR et EN) → Cloudflare Wo
 | 2026-12-16 | Phase 6 : SEO                             | #67      | Sitemap, `robots.txt`, 404 FR/EN, JSON-LD `Person`, image d'aperçu par page                                                                                                                                                                                                                                                                             |
 | 2026-12-16 | 7 bis : outils et activité                | #68, #69 | Outils de chaque poste sous la timeline, activité GitLab mensuelle sur la carte Anatec                                                                                                                                                                                                                                                                  |
 | 2026-12-16 | Phase 5 : Lighthouse CI                   | #70      | Lighthouse sur 7 pages, mobile ; police du texte préchargée ; performance à 90 suivie dans #71                                                                                                                                                                                                                                                          |
+| 2026-12-16 | 7 bis : calendrier d'activité             | #73      | Activité GitLab en calendrier de contributions (une case par jour, 4 niveaux), défilant sur mobile                                                                                                                                                                                                                                                      |
+| 2026-12-16 | Phase 6 : performance mobile à 90         | #74      | Fondus d'entrée retirés et détection du clavier Apple dans le head : le texte principal est peint dès la première image ; budget Lighthouse à 90 partout                                                                                                                                                                                                |
