@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import { certifications, keyFigures, skillFamilies } from '../data/about';
 import { experiences, monthYear, type Experience } from '../data/experiences';
 import { richParts } from '../data/rich-text';
+import { tools } from '../data/tools';
 import { asLocale, localizePath } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -32,6 +33,7 @@ const fr = {
   jobLabel: (year: string, company: string) => `Poste ${year} : ${company}`,
   currentLabel: (year: string, company: string) => `Poste actuel : ${year} (${company})`,
   current: 'En poste · Depuis',
+  stack: 'Technologies du poste',
   skills: 'Panorama des Compétences & Outils',
 };
 const en: typeof fr = {
@@ -49,6 +51,7 @@ const en: typeof fr = {
   jobLabel: (year, company) => `Role ${year}: ${company}`,
   currentLabel: (year, company) => `Current role: ${year} (${company})`,
   current: 'Current role · Since',
+  stack: 'Technologies of the job',
   skills: 'Skills & Tools Overview',
 };
 const text = { fr, en }[lang];
@@ -188,6 +191,14 @@ const year = (job: Experience) => job.start.slice(0, 4);
                           text
                         ),
                       )}
+                    </li>
+                  ))}
+                </ul>
+                <ul class="timeline-stack" aria-label={text.stack}>
+                  {job.stack.map((id) => (
+                    <li>
+                      <img src={tools[id].logo} alt="" width="14" height="14" loading="lazy" />
+                      {tools[id].name}
                     </li>
                   ))}
                 </ul>
@@ -601,6 +612,34 @@ const year = (job: Experience) => job.start.slice(0, 4);
     flex-direction: column;
     gap: 0.45rem;
     padding-left: 0.2rem;
+  }
+
+  .timeline-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline-stack li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 4%);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+
+  .timeline-stack img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
   }
 
   .timeline-bullets li {
