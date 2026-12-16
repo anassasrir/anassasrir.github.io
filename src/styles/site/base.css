@@ -20,6 +20,27 @@ html {
   scroll-margin-top: 3.5rem;
 }
 
+/* The keyboard focus is always visible; components may draw their own */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Visitors who ask for less motion get none: no animation, transition or smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 :target {
   animation: target-highlight 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
