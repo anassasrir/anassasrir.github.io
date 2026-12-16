@@ -308,6 +308,54 @@ export const projects = [
     },
   },
   {
+    id: 'sakos',
+    kind: 'dev',
+    url: 'https://sakos-inky.vercel.app',
+    linkLabel: { fr: 'Voir le site', en: 'Visit the site' },
+    title: {
+      fr: 'SakOS : couteau suisse numérique',
+      en: 'SakOS: a digital Swiss Army knife',
+    },
+    status: { label: { fr: 'En ligne', en: 'Live' }, tone: 'live' },
+    problem: {
+      fr: 'Éditer un PDF ou formater du JSON sans confier ses fichiers à un site tiers.',
+      en: 'Edit a PDF or format JSON without handing your files to a third-party site.',
+    },
+    solution: {
+      fr: '17 outils Next.js (PDF, images, texte, dev) qui tournent dans le navigateur.',
+      en: '17 Next.js tools (PDF, images, text, dev) that run in the browser.',
+    },
+    result: {
+      fr: 'En ligne, gratuit et sans compte : aucun fichier ne quitte la machine.',
+      en: 'Live, free and without an account: no file leaves the computer.',
+    },
+    stack: ['nextjs', 'typescript', 'tailwindcss', 'vitest', 'vercel'],
+    cover: {
+      kind: 'image',
+      src: '/projects/sakos.webp',
+      alt: {
+        fr: "Accueil de SakOS : le menu des outils par catégorie et les cartes de l'éditeur, de la division et de la fusion de PDF.",
+        en: 'SakOS home page: the tools menu by category and the cards of the PDF editor, split and merge tools.',
+      },
+    },
+    search: {
+      icon: '🧰',
+      keywords: [
+        'sakos',
+        'outils',
+        'tools',
+        'pdf',
+        'json',
+        'images',
+        'local',
+        'navigateur',
+        'nextjs',
+        'react',
+        'vercel',
+      ],
+    },
+  },
+  {
     id: 'formation-sdet',
     kind: 'video',
     url: '/formations',
