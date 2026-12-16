@@ -78,8 +78,9 @@ const isIn = (href: string) => section === href || section.startsWith(`${href}/`
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <span class="site-action-label">{text.search}</span>
-        <kbd class="site-kbd" data-shortcut>
-          Ctrl K
+        <kbd class="site-kbd">
+          <span class="site-kbd-other">Ctrl K</span>
+          <span class="site-kbd-apple">⌘K</span>
         </kbd>
       </button>
       <button
@@ -151,19 +152,6 @@ const isIn = (href: string) => section === href || section.startsWith(`${href}/`
     </div>
   </div>
 </header>
-
-<script is:inline>
-  // The shortcut is ⌘K on Apple keyboards, Ctrl K elsewhere (Windows, Linux).
-  // Inline and right after the bar, so the right label is there before the first paint.
-  (function () {
-    const platform =
-      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-    if (!/mac|iphone|ipad|ipod/i.test(platform)) return;
-    document.querySelectorAll('[data-shortcut]').forEach(function (kbd) {
-      kbd.textContent = '⌘K';
-    });
-  })();
-</script>
 
 <script>
   // On narrow screens the links scroll sideways: bring the current page into view.
@@ -391,6 +379,16 @@ const isIn = (href: string) => section === href || section.startsWith(`${href}/`
   .site-action-ask {
     justify-content: center;
     min-width: 6.5rem;
+  }
+
+  /* ⌘K on Apple keyboards (class set in the head of the layout), Ctrl K elsewhere */
+  .site-kbd-apple,
+  :global(.is-apple) .site-kbd-other {
+    display: none;
+  }
+
+  :global(.is-apple) .site-kbd-apple {
+    display: inline;
   }
 
   /* Text font: the ⌘ sign is missing from the mono font and looked stretched on Windows */
