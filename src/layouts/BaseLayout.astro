@@ -27,14 +27,14 @@ interface Props {
   title: string;
   description: string;
   bodyClass?: string;
-  /** Preview image of shared links, from the site root */
+  /** Preview image of shared links, from the site root; by default the card of the page */
   image?: string;
   imageAlt?: string;
   /** Open Graph type: an article adds its own article:* tags through the "head" slot */
   type?: 'website' | 'article';
 }
 
-const { title, description, bodyClass, image, imageAlt, type = 'website' } = Astro.props;
+const { title, description, bodyClass, type = 'website' } = Astro.props;
 const lang = asLocale(Astro.currentLocale);
 // Until the whole site is translated, the English pages stay out of search engines
 const hidden = lang === 'en' && !englishPublished;
@@ -50,7 +50,13 @@ const alternates = englishPublished
     })
   : [];
 const defaultAlternate = alternates.find(({ code }) => code === 'fr');
-const imageUrl = image && new URL(image, Astro.site).href;
+// Link preview: the one given (an article cover), or the card of the page (tools/og/generate.mjs)
+const ogPages = ['about', 'projects', 'formations', 'blog', 'catch-my-stack'];
+const section = path.replace(/^\/en(?=\/|$)/, '').split('/')[1] ?? '';
+const pageCard = `/og/${lang === 'en' ? 'en-' : ''}${ogPages.includes(section) ? section : 'home'}.jpg`;
+const image = Astro.props.image ?? pageCard;
+const imageAlt = Astro.props.imageAlt ?? title;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -72,9 +78,9 @@ const imageUrl = image && new URL(image, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    {imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="alternate"
       type="application/rss+xml"
