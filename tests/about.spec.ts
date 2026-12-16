@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { certifications, keyFigures, skillFamilies } from '../src/data/about';
+import { jobActivity, monthlyActivity } from '../src/data/activity';
 import { experiences, monthYear } from '../src/data/experiences';
 import { tools } from '../src/data/tools';
 
@@ -64,4 +65,30 @@ test('each job lists its main tools with their official logos', async ({ page })
         .toBeGreaterThan(0);
     }
   }
+});
+
+test('the Anatec card shows its GitLab activity per month, the other jobs none', async ({
+  page,
+}) => {
+  const months = jobActivity.anatec;
+  const total = months.reduce((sum, { count }) => sum + count, 0);
+  const activity = page.locator('#anatec .timeline-activity');
+  await expect(activity.locator('.timeline-activity-bar')).toHaveCount(months.length);
+  await expect(activity.locator('figcaption')).toHaveText(
+    `Activité GitLab : ${new Intl.NumberFormat('fr').format(total)} contributions de janvier 2026 à novembre 2026`,
+  );
+  await expect(activity.locator('[role="img"]')).toHaveAttribute(
+    'aria-label',
+    /^Activité GitLab : /,
+  );
+  await expect(page.locator('.timeline-activity')).toHaveCount(1);
+});
+
+test('the activity keeps whole months only: a partial last month is left out', () => {
+  expect(monthlyActivity({ '2026-01-31': 2, '2026-02-03': 5, '2026-02-10': 1 })).toEqual([
+    { month: '2026-01', count: 2 },
+  ]);
+  expect(monthlyActivity({ '2026-01-02': 2, '2026-01-31': 3 })).toEqual([
+    { month: '2026-01', count: 5 },
+  ]);
 });
