@@ -243,5 +243,28 @@ const versions = [...cvVersions].sort((a, b) => Number(b.lang === lang) - Number
     .cv-btn-label-mobile {
       display: inline;
     }
+
+    /*
+     * Centred under the button, the menu is wider than the button and passes the right edge
+     * of a phone screen, even closed: it opens from the right edge of the button instead
+     */
+    .cv-menu-popover {
+      right: 0;
+      left: auto;
+      transform: translateY(6px);
+    }
+
+    .cv-dropdown-wrapper:hover .cv-menu-popover,
+    .cv-dropdown-wrapper:focus-within .cv-menu-popover,
+    .cv-menu-popover.is-open {
+      transform: translateY(0);
+    }
+
+    /* The arrow still points at the middle of the button */
+    .cv-menu-popover::after {
+      right: 5.5rem;
+      left: auto;
+      transform: translateX(50%);
+    }
   }
 </style>
