@@ -63,9 +63,7 @@ const isIn = (href: string) => section === href || section.startsWith(`${href}/`
         type="button"
         class="site-action site-action-search"
         id="openCmdBtn"
-        aria-label={text.searchShortcut}
         aria-keyshortcuts="Control+K Meta+K"
-        data-mac-label={text.searchShortcutMac}
       >
         <svg
           viewBox="0 0 24 24"
@@ -164,8 +162,6 @@ const isIn = (href: string) => section === href || section.startsWith(`${href}/`
     document.querySelectorAll('[data-shortcut]').forEach(function (kbd) {
       kbd.textContent = '⌘K';
     });
-    const button = document.getElementById('openCmdBtn');
-    if (button) button.setAttribute('aria-label', button.dataset.macLabel);
   })();
 </script>
 
@@ -420,9 +416,18 @@ const isIn = (href: string) => section === href || section.startsWith(`${href}/`
 
   @media (width <= 860px) {
     /* Touch screens have no keyboard: the ask and search buttons become round icons like the QR one */
-    .site-action-label,
     .site-kbd {
       display: none;
+    }
+
+    /* Hidden from sight only: the label still names the button for screen readers */
+    .site-action-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .site-action-ask,
