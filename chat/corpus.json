@@ -112,6 +112,20 @@
     "text": "Les Équier'Mômes : site d'une association de parents d'élèves (Applications web, statut : En ligne).\nProblème : Une association doit réunir ses actions et ses bénévoles en un seul lieu.\nSolution : Next.js et PostgreSQL : agenda, créneaux de bénévoles, espace des élus.\nRésultat : En ligne pour l'école Equiernolles de Bétheny.\nStack : Next.js, TypeScript, PostgreSQL, Resend, Vercel.\nLien : https://equier-momes.fr"
   },
   {
+    "id": "project-sakos",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "SakOS : couteau suisse numérique",
+    "text": "SakOS : couteau suisse numérique (Applications web, statut : En ligne).\nProblème : Éditer un PDF ou formater du JSON sans confier ses fichiers à un site tiers.\nSolution : 17 outils Next.js (PDF, images, texte, dev) qui tournent dans le navigateur.\nRésultat : En ligne, gratuit et sans compte : aucun fichier ne quitte la machine.\nStack : Next.js, TypeScript, Tailwind CSS, Vitest, Vercel.\nLien : https://sakos-inky.vercel.app"
+  },
+  {
+    "id": "project-atlas-historique",
+    "lang": "fr",
+    "url": "/projects",
+    "title": "Atlas historique : les civilisations sur une carte",
+    "text": "Atlas historique : les civilisations sur une carte (Applications web, statut : En ligne).\nProblème : Suivre l'évolution des civilisations dans le temps et l'espace, sur une seule carte.\nSolution : Six atlas (musulman, africain, européen…) : carte, frise et fiches en FR, EN et AR.\nRésultat : Atlas du monde musulman en ligne (250 dynasties, 900 personnages) ; cinq à venir.\nStack : Next.js, TypeScript, PostgreSQL, Tailwind CSS, Vercel.\nLien : https://atlas-historique.vercel.app"
+  },
+  {
     "id": "project-formation-sdet",
     "lang": "fr",
     "url": "/projects",
@@ -544,6 +558,20 @@
     "url": "/en/projects",
     "title": "Les Équier'Mômes: a parents' association website",
     "text": "Les Équier'Mômes: a parents' association website (Web applications, status: Live).\nProblem: An association needs its events and volunteers in one place.\nSolution: Next.js and PostgreSQL: calendar, volunteer slots, board members area.\nResult: Live for the Equiernolles school in Bétheny.\nStack: Next.js, TypeScript, PostgreSQL, Resend, Vercel.\nLink: https://equier-momes.fr"
+  },
+  {
+    "id": "project-sakos",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "SakOS: a digital Swiss Army knife",
+    "text": "SakOS: a digital Swiss Army knife (Web applications, status: Live).\nProblem: Edit a PDF or format JSON without handing your files to a third-party site.\nSolution: 17 Next.js tools (PDF, images, text, dev) that run in the browser.\nResult: Live, free and without an account: no file leaves the computer.\nStack: Next.js, TypeScript, Tailwind CSS, Vitest, Vercel.\nLink: https://sakos-inky.vercel.app"
+  },
+  {
+    "id": "project-atlas-historique",
+    "lang": "en",
+    "url": "/en/projects",
+    "title": "Historical atlas: civilizations on a map",
+    "text": "Historical atlas: civilizations on a map (Web applications, status: Live).\nProblem: Follow how civilizations evolved through time and space, on a single map.\nSolution: Six atlases (Muslim, African, European…): map, timeline and entries in FR, EN and AR.\nResult: The Muslim World atlas is live (250 dynasties, 900 figures); five more to come.\nStack: Next.js, TypeScript, PostgreSQL, Tailwind CSS, Vercel.\nLink: https://atlas-historique.vercel.app"
   },
   {
     "id": "project-formation-sdet",
