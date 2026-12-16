@@ -1,6 +1,7 @@
 /** Official logos of the tools named on the site (public/icons) */
 export const tools = {
   appium: { name: 'Appium', logo: '/icons/appium.svg' },
+  azuredevops: { name: 'Azure DevOps', logo: '/icons/azure-devops.svg' },
   cloudflare: { name: 'Cloudflare', logo: '/icons/cloudflare.svg' },
   csharp: { name: 'C#', logo: '/icons/csharp.svg' },
   cucumber: { name: 'Cucumber', logo: '/icons/cucumber.svg' },
@@ -14,7 +15,9 @@ export const tools = {
   jira: { name: 'Jira', logo: '/icons/jira.svg' },
   nextjs: { name: 'Next.js', logo: '/icons/nextjs.svg' },
   playwright: { name: 'Playwright', logo: '/icons/playwright.svg' },
+  percy: { name: 'Percy', logo: '/icons/percy.svg' },
   postgresql: { name: 'PostgreSQL', logo: '/icons/postgresql.svg' },
+  powerbi: { name: 'Power BI', logo: '/icons/powerbi.svg' },
   pwa: { name: 'PWA', logo: '/icons/pwa.svg' },
   resend: { name: 'Resend', logo: '/icons/resend.svg' },
   selenium: { name: 'Selenium', logo: '/icons/selenium.svg' },
