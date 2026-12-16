@@ -1,7 +1,9 @@
 ---
 // Blog article (/blog/<slug> and /en/blog/<slug>), long-form layout
 import '../styles/article.css';
+import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
+import portrait from '../assets/portrait.png';
 import Footer from '../components/Footer.astro';
 import ShareLinks from '../components/blog/ShareLinks.astro';
 import { pitch } from '../data/home';
@@ -110,7 +112,14 @@ const jsonLd = {
 
         <div class="article-byline">
           <a href={aboutPath} class="article-avatar" tabindex="-1" aria-hidden="true">
-            <img src="/anass-bw-transparent.png" alt="" width="44" height="44" />
+            <Picture
+              src={portrait}
+              formats={['avif', 'webp']}
+              pictureAttributes={{ style: 'display: contents' }}
+              alt=""
+              width={44}
+              densities={[1, 2]}
+            />
           </a>
           <div class="article-byline-text">
             <a href={aboutPath} rel="author" class="article-author">
@@ -185,7 +194,14 @@ const jsonLd = {
         </div>
 
         <section class="article-author-card" aria-labelledby="authorCardName">
-          <img src="/anass-bw-transparent.png" alt="" width="64" height="64" />
+          <Picture
+            src={portrait}
+            formats={['avif', 'webp']}
+            pictureAttributes={{ style: 'display: contents' }}
+            alt=""
+            width={64}
+            densities={[1, 2]}
+          />
           <div class="article-author-card-text">
             <p class="article-author-card-kicker">{text.writtenBy}</p>
             <h2 id="authorCardName">{profile.name}</h2>
