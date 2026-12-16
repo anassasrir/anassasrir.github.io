@@ -47,7 +47,7 @@ pnpm test:update   # regenerate the visual baselines (only after an intended des
 pnpm test:report   # open the last HTML report
 ```
 
-Baselines live in `tests/visual.spec.ts-snapshots/` and are OS-specific (`-win32` today).
+Baselines live in `tests/*-snapshots/` and are OS-specific: `-win32` for local runs, `-linux` for CI. The `e2e` job of CI runs the whole suite in the official Playwright container of the version in the lockfile. After an intended design change, update the Windows baselines with `pnpm test:update`, push, then take the new Linux screenshots from the `linux-screenshots` artifact of the failed `e2e` job (`gh run download <run-id> -n linux-screenshots`), check them and commit them.
 
 ## Writing a blog article
 
