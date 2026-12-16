@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import { certifications, keyFigures, skillFamilies } from '../data/about';
+import { jobActivity } from '../data/activity';
 import { experiences, monthYear, type Experience } from '../data/experiences';
 import { richParts } from '../data/rich-text';
 import { tools } from '../data/tools';
@@ -34,6 +35,8 @@ const fr = {
   currentLabel: (year: string, company: string) => `Poste actuel : ${year} (${company})`,
   current: 'En poste · Depuis',
   stack: 'Technologies du poste',
+  activity: (total: string, from: string, to: string) =>
+    `Activité GitLab : ${total} contributions de ${from} à ${to}`,
   skills: 'Panorama des Compétences & Outils',
 };
 const en: typeof fr = {
@@ -52,9 +55,39 @@ const en: typeof fr = {
   currentLabel: (year, company) => `Current role: ${year} (${company})`,
   current: 'Current role · Since',
   stack: 'Technologies of the job',
+  activity: (total: string, from: string, to: string) =>
+    `GitLab activity: ${total} contributions from ${from} to ${to}`,
   skills: 'Skills & Tools Overview',
 };
 const text = { fr, en }[lang];
+
+/** GitLab activity of a job: one bar per month, and its summary */
+const monthOf = (month: string, style: 'long' | 'narrow') =>
+  new Intl.DateTimeFormat(lang, {
+    month: style,
+    year: style === 'long' ? 'numeric' : undefined,
+    timeZone: 'UTC',
+  }).format(new Date(`${month}-01T00:00:00Z`));
+const activityOf = (id: string) => {
+  const months = jobActivity[id];
+  if (!months?.length) return undefined;
+  const max = Math.max(...months.map(({ count }) => count));
+  const total = new Intl.NumberFormat(lang).format(
+    months.reduce((sum, { count }) => sum + count, 0),
+  );
+  return {
+    summary: text.activity(
+      total,
+      monthOf(months[0].month, 'long'),
+      monthOf(months.at(-1)!.month, 'long'),
+    ),
+    bars: months.map(({ month, count }) => ({
+      letter: monthOf(month, 'narrow'),
+      title: `${monthOf(month, 'long')} : ${count}`,
+      height: Math.max(count / max, 0.04),
+    })),
+  };
+};
 
 const jobs: readonly Experience[] = experiences;
 
@@ -179,6 +212,25 @@ const year = (job: Experience) => job.start.slice(0, 4);
                     )}
                   </div>
                 </div>
+                {activityOf(job.id) && (
+                  <figure class="timeline-activity">
+                    <div
+                      class="timeline-activity-bars"
+                      role="img"
+                      aria-label={activityOf(job.id)!.summary}
+                    >
+                      {activityOf(job.id)!.bars.map(({ letter, title, height }) => (
+                        <span class="timeline-activity-month" title={title}>
+                          <span class="timeline-activity-bar" style={`--height: ${height}`} />
+                          <span class="timeline-activity-letter" aria-hidden="true">
+                            {letter}
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                    <figcaption>{activityOf(job.id)!.summary}</figcaption>
+                  </figure>
+                )}
                 <ul class="timeline-bullets">
                   {job.bullets[lang].map((bullet) => (
                     <li>
@@ -604,6 +656,48 @@ const year = (job: Experience) => job.start.slice(0, 4);
     object-fit: contain;
     border-radius: 9px;
     display: block;
+  }
+
+  .timeline-activity {
+    margin: 0.9rem 0 1rem;
+  }
+
+  .timeline-activity-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.35rem;
+    max-width: 24rem;
+    height: 64px;
+  }
+
+  .timeline-activity-month {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    height: 100%;
+  }
+
+  .timeline-activity-bar {
+    width: 100%;
+    max-width: 22px;
+    height: calc(var(--height) * 44px);
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(180deg, #818cf8 0%, rgb(94 106 210 / 45%) 100%);
+  }
+
+  .timeline-activity-letter {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .timeline-activity figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
   }
 
   .timeline-bullets {
