@@ -65,6 +65,16 @@ const imageUrl = new URL(image, Astro.site).href;
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <!-- Apple keyboards get ⌘K as the search shortcut, the others Ctrl K. Set before the
+    first paint, and here rather than in the page, so it never holds the page back. -->
+    <script is:inline>
+      {
+        const platform =
+          (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+        if (/mac|iphone|ipad|ipod/i.test(platform))
+          document.documentElement.classList.add('is-apple');
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />

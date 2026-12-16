@@ -82,7 +82,7 @@ test.describe('search shortcut', () => {
       Object.defineProperty(navigator, 'userAgentData', { get: () => ({ platform: 'Windows' }) });
     });
     await page.goto('/about');
-    await expect(page.locator('#openCmdBtn kbd')).toHaveText('Ctrl K');
+    await expect(page.locator('#openCmdBtn kbd')).toHaveText('Ctrl K', { useInnerText: true });
     await page.keyboard.press('Control+K');
     await expect(page.locator('#cmdPalette')).toHaveClass(/active/);
   });
@@ -92,7 +92,7 @@ test.describe('search shortcut', () => {
       Object.defineProperty(navigator, 'userAgentData', { get: () => ({ platform: 'macOS' }) });
     });
     await page.goto('/about');
-    await expect(page.locator('#openCmdBtn kbd')).toHaveText('⌘K');
+    await expect(page.locator('#openCmdBtn kbd')).toHaveText('⌘K', { useInnerText: true });
     await expect(page.locator('#openCmdBtn')).toHaveAccessibleName('Recherche ⌘K');
   });
 });
