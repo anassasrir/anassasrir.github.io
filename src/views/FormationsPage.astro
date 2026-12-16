@@ -689,14 +689,15 @@ const codeParts = (text: string) =>
   }
 
   .formation-card-action.primary {
-    background: #ef4444;
+    /* White text at 4.8:1 (WCAG AA) */
+    background: #dc2626;
     color: #fff;
-    border: 1px solid #dc2626;
+    border: 1px solid #b91c1c;
     box-shadow: 0 4px 14px rgb(239 68 68 / 30%);
   }
 
   .formation-card-action.primary:hover {
-    background: #dc2626;
+    background: #b91c1c;
     box-shadow: 0 6px 20px rgb(239 68 68 / 50%);
     transform: translateY(-1px);
   }

@@ -10,7 +10,7 @@
   --border-hover: rgb(255 255 255 / 22%);
   --text-primary: #f7f8f8;
   --text-secondary: #8a8f98;
-  --text-muted: #5e6470;
+  --text-muted: #7d838e; /* 4.5:1 at least on the page and on the lightest cards (WCAG AA) */
   --accent-purple: #5e6ad2;
   --accent-purple-glow: rgb(94 106 210 / 25%);
   --accent-blue: #4ea8de;
