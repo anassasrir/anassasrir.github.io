@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { certifications, keyFigures, skillFamilies } from '../src/data/about';
-import { jobActivity, monthlyActivity } from '../src/data/activity';
+import { activityCalendar, jobActivity } from '../src/data/activity';
 import { experiences, monthYear } from '../src/data/experiences';
 import { tools } from '../src/data/tools';
 
@@ -67,28 +67,50 @@ test('each job lists its main tools with their official logos', async ({ page })
   }
 });
 
-test('the Anatec card shows its GitLab activity per month, the other jobs none', async ({
+test('the Anatec card shows its GitLab activity as a contribution calendar, the other jobs none', async ({
   page,
 }) => {
-  const months = jobActivity.anatec;
-  const total = months.reduce((sum, { count }) => sum + count, 0);
+  const { weeks, total } = jobActivity.anatec;
+  const days = weeks.flat().filter((day) => day !== null);
   const activity = page.locator('#anatec .timeline-activity');
-  await expect(activity.locator('.timeline-activity-bar')).toHaveCount(months.length);
-  await expect(activity.locator('figcaption')).toHaveText(
-    `Activité GitLab : ${new Intl.NumberFormat('fr').format(total)} contributions de janvier 2026 à novembre 2026`,
-  );
-  await expect(activity.locator('[role="img"]')).toHaveAttribute(
-    'aria-label',
-    /^Activité GitLab : /,
-  );
+  const cells = activity.locator('.activity-calendar .activity-day');
+  await expect(cells).toHaveCount(days.length);
+  // One column per week, Monday on the first row
+  await expect(cells.first()).toHaveAttribute('title', /le 1er janvier 2026$/);
+  await expect(activity.locator('[title="16 contributions le 30 janvier 2026"]')).toHaveCount(1);
+  await expect(activity.locator('.activity-month')).toHaveText([
+    'janv.',
+    'févr.',
+    'mars',
+    'avr.',
+    'mai',
+    'juin',
+    'juil.',
+    'août',
+    'sept.',
+    'oct.',
+    'nov.',
+    'déc.',
+  ]);
+  await expect(activity.locator('.activity-legend')).toHaveText('MoinsPlus');
+  // Up to the last exported day
+  const summary = `Activité GitLab : ${new Intl.NumberFormat('fr').format(total)} contributions de janvier 2026 au 3 décembre 2026`;
+  await expect(activity.locator('figcaption')).toHaveText(summary);
+  await expect(activity.locator('[role="img"]')).toHaveAttribute('aria-label', summary);
   await expect(page.locator('.timeline-activity')).toHaveCount(1);
 });
 
-test('the activity keeps whole months only: a partial last month is left out', () => {
-  expect(monthlyActivity({ '2026-01-31': 2, '2026-02-03': 5, '2026-02-10': 1 })).toEqual([
-    { month: '2026-01', count: 2 },
-  ]);
-  expect(monthlyActivity({ '2026-01-02': 2, '2026-01-31': 3 })).toEqual([
-    { month: '2026-01', count: 5 },
-  ]);
+test('the calendar starts on the Monday before the first month and levels days by quartile', () => {
+  const { weeks, total, first, last } = activityCalendar({
+    '2026-01-02': 1,
+    '2026-01-05': 2,
+    '2026-01-06': 3,
+    '2026-01-07': 10,
+  });
+  expect([first, last, total]).toEqual(['2026-01-01', '2026-01-07', 16]);
+  // 1 January 2026 is a Thursday: Monday to Wednesday are outside the period
+  expect(weeks[0].slice(0, 3)).toEqual([null, null, null]);
+  expect(weeks[0][3]).toEqual({ date: '2026-01-01', count: 0, level: 0 });
+  expect(weeks[1].map((day) => day?.level ?? null)).toEqual([2, 3, 4, null, null, null, null]);
+  expect(weeks[0][4]?.level).toBe(1);
 });

@@ -36,7 +36,13 @@ const fr = {
   current: 'En poste · Depuis',
   stack: 'Technologies du poste',
   activity: (total: string, from: string, to: string) =>
-    `Activité GitLab : ${total} contributions de ${from} à ${to}`,
+    `Activité GitLab : ${total} contributions de ${from} au ${to}`,
+  activityDay: (count: number, date: string) =>
+    count === 0
+      ? `Aucune contribution le ${date}`
+      : `${count} contribution${count > 1 ? 's' : ''} le ${date}`,
+  less: 'Moins',
+  more: 'Plus',
   skills: 'Panorama des Compétences & Outils',
 };
 const en: typeof fr = {
@@ -55,37 +61,56 @@ const en: typeof fr = {
   currentLabel: (year, company) => `Current role: ${year} (${company})`,
   current: 'Current role · Since',
   stack: 'Technologies of the job',
-  activity: (total: string, from: string, to: string) =>
-    `GitLab activity: ${total} contributions from ${from} to ${to}`,
+  activity: (total, from, to) => `GitLab activity: ${total} contributions from ${from} to ${to}`,
+  activityDay: (count, date) =>
+    count === 0
+      ? `No contributions on ${date}`
+      : `${count} contribution${count > 1 ? 's' : ''} on ${date}`,
+  less: 'Less',
+  more: 'More',
   skills: 'Skills & Tools Overview',
 };
 const text = { fr, en }[lang];
 
-/** GitLab activity of a job: one bar per month, and its summary */
-const monthOf = (month: string, style: 'long' | 'narrow') =>
-  new Intl.DateTimeFormat(lang, {
-    month: style,
-    year: style === 'long' ? 'numeric' : undefined,
-    timeZone: 'UTC',
-  }).format(new Date(`${month}-01T00:00:00Z`));
-const activityOf = (id: string) => {
-  const months = jobActivity[id];
-  if (!months?.length) return undefined;
-  const max = Math.max(...months.map(({ count }) => count));
-  const total = new Intl.NumberFormat(lang).format(
-    months.reduce((sum, { count }) => sum + count, 0),
+/** GitLab activity of a job: a contribution calendar as on GitLab and GitHub, and its summary */
+const dateOf = (date: string, options: Intl.DateTimeFormatOptions) => {
+  const formatted = new Intl.DateTimeFormat(lang, { ...options, timeZone: 'UTC' }).format(
+    new Date(`${date}T00:00:00Z`),
   );
+  // French writes the first day of a month "1er"
+  return lang === 'fr' ? formatted.replace(/^1 /, '1er ') : formatted;
+};
+const activityOf = (id: string) => {
+  const calendar = jobActivity[id];
+  if (!calendar) return undefined;
+  const { weeks, total, first, last } = calendar;
+  // A month is named above the week of its first day
+  const months = weeks.flatMap((week, column) => {
+    const firstDay = week.find((day) => day?.date.endsWith('-01'));
+    return firstDay ? [{ column, name: dateOf(firstDay.date, { month: 'short' }) }] : [];
+  });
+  // Monday, Wednesday and Friday are named, as on GitLab and GitHub
+  const weekdays = [0, 2, 4].map((row) => ({
+    row,
+    name: dateOf(`2026-01-${String(5 + row).padStart(2, '0')}`, { weekday: 'short' }),
+  }));
   return {
     summary: text.activity(
-      total,
-      monthOf(months[0].month, 'long'),
-      monthOf(months.at(-1)!.month, 'long'),
+      new Intl.NumberFormat(lang).format(total),
+      dateOf(first, { month: 'long', year: 'numeric' }),
+      dateOf(last, { dateStyle: 'long' }),
     ),
-    bars: months.map(({ month, count }) => ({
-      letter: monthOf(month, 'narrow'),
-      title: `${monthOf(month, 'long')} : ${count}`,
-      height: Math.max(count / max, 0.04),
-    })),
+    weeks: weeks.map((week) =>
+      week.map(
+        (day) =>
+          day && {
+            level: day.level,
+            title: text.activityDay(day.count, dateOf(day.date, { dateStyle: 'long' })),
+          },
+      ),
+    ),
+    months,
+    weekdays,
   };
 };
 
@@ -214,19 +239,48 @@ const year = (job: Experience) => job.start.slice(0, 4);
                 </div>
                 {activityOf(job.id) && (
                   <figure class="timeline-activity">
+                    {/* Focusable: on a phone the calendar scrolls, with the arrow keys too */}
                     <div
-                      class="timeline-activity-bars"
+                      class="activity-scroll"
+                      tabindex="0"
                       role="img"
                       aria-label={activityOf(job.id)!.summary}
                     >
-                      {activityOf(job.id)!.bars.map(({ letter, title, height }) => (
-                        <span class="timeline-activity-month" title={title}>
-                          <span class="timeline-activity-bar" style={`--height: ${height}`} />
-                          <span class="timeline-activity-letter" aria-hidden="true">
-                            {letter}
+                      <div
+                        class="activity-calendar"
+                        style={`--weeks: ${activityOf(job.id)!.weeks.length}`}
+                      >
+                        {activityOf(job.id)!.months.map(({ column, name }) => (
+                          <span class="activity-month" style={`grid-column: ${column + 2}`}>
+                            {name}
                           </span>
-                        </span>
+                        ))}
+                        {activityOf(job.id)!.weekdays.map(({ row, name }) => (
+                          <span class="activity-weekday" style={`grid-row: ${row + 2}`}>
+                            {name}
+                          </span>
+                        ))}
+                        {activityOf(job.id)!.weeks.map((week, column) =>
+                          week.map(
+                            (day, row) =>
+                              day && (
+                                <span
+                                  class="activity-day"
+                                  data-level={day.level}
+                                  title={day.title}
+                                  style={`grid-area: ${row + 2} / ${column + 2}`}
+                                />
+                              ),
+                          ),
+                        )}
+                      </div>
+                    </div>
+                    <div class="activity-legend" aria-hidden="true">
+                      {text.less}
+                      {[0, 1, 2, 3, 4].map((level) => (
+                        <span class="activity-day" data-level={level} />
                       ))}
+                      {text.more}
                     </div>
                     <figcaption>{activityOf(job.id)!.summary}</figcaption>
                   </figure>
@@ -662,36 +716,91 @@ const year = (job: Experience) => job.start.slice(0, 4);
     margin: 0.9rem 0 1rem;
   }
 
-  .timeline-activity-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.35rem;
-    max-width: 24rem;
-    height: 64px;
+  /* Wider than a phone: scrolled from the right, so the latest weeks show first */
+  .activity-scroll {
+    overflow-x: auto;
+    direction: rtl;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-subtle) transparent;
   }
 
-  .timeline-activity-month {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.3rem;
-    height: 100%;
-  }
+  .activity-calendar {
+    --cell: 10px;
 
-  .timeline-activity-bar {
-    width: 100%;
-    max-width: 22px;
-    height: calc(var(--height) * 44px);
-    border-radius: 4px 4px 2px 2px;
-    background: linear-gradient(180deg, #818cf8 0%, rgb(94 106 210 / 45%) 100%);
-  }
-
-  .timeline-activity-letter {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: auto repeat(var(--weeks), var(--cell));
+    grid-template-rows: auto repeat(7, var(--cell));
+    gap: 3px;
+    width: max-content;
+    margin-right: auto;
+    padding: 0 1.75rem 0.25rem 0; /* right: room for the name of the last month */
     font-family: var(--font-mono);
     font-size: 0.65rem;
     color: var(--text-muted);
+  }
+
+  .activity-month {
+    grid-row: 1;
+    white-space: nowrap;
+    width: 0;
+  }
+
+  .activity-weekday {
+    grid-column: 1;
+    padding-right: 0.35rem;
+    line-height: var(--cell);
+  }
+
+  .activity-day {
+    width: var(--cell, 10px);
+    height: var(--cell, 10px);
+    border-radius: 2px;
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .activity-day[data-level='1'] {
+    background: rgb(48 209 88 / 30%);
+  }
+
+  .activity-day[data-level='2'] {
+    background: rgb(48 209 88 / 50%);
+  }
+
+  .activity-day[data-level='3'] {
+    background: rgb(48 209 88 / 75%);
+  }
+
+  .activity-day[data-level='4'] {
+    background: var(--accent-green);
+  }
+
+  @media (width >= 900px) {
+    .activity-calendar {
+      --cell: 12px;
+    }
+  }
+
+  .activity-calendar .activity-day:hover {
+    outline: 1px solid var(--text-secondary);
+  }
+
+  .activity-legend {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .activity-legend .activity-day:first-child {
+    margin-left: 0.3rem;
+  }
+
+  .activity-legend .activity-day:last-child {
+    margin-right: 0.3rem;
   }
 
   .timeline-activity figcaption {
