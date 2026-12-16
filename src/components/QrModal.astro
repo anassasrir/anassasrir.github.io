@@ -1,5 +1,7 @@
 ---
 // Window with the QR code of the site, opened by any [data-open-qr] element or the search palette
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.png';
 import { profile } from '../data/profile';
 import { asLocale } from '../i18n';
 import { ui } from '../i18n/ui';
@@ -32,7 +34,15 @@ const text = ui[asLocale(Astro.currentLocale)].qr;
     <div class="qr-modal-body">
       <div class="qr-modal-profile">
         <div class="qr-modal-avatar-frame">
-          <img src="/anass-bw-transparent.png" alt={profile.name} class="qr-modal-avatar" />
+          <Picture
+            src={portrait}
+            formats={['avif', 'webp']}
+            pictureAttributes={{ style: 'display: contents' }}
+            alt={profile.name}
+            class="qr-modal-avatar"
+            width={44}
+            densities={[1, 2]}
+          />
         </div>
         <div class="qr-modal-profile-text">
           <h3 class="qr-modal-name">{profile.name}</h3>

@@ -1,5 +1,7 @@
 ---
 // Home page (/ and /en): a hub on a single screen, with the contact and the CV first
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.png';
 import CvMenu from '../components/CvMenu.astro';
 import Footer from '../components/Footer.astro';
 import { pitch, sectionLinks, socialLinks } from '../data/home';
@@ -37,12 +39,15 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <main class="layout-wrapper hub">
     <header class="hub-card">
-      <img
+      <Picture
+        src={portrait}
+        formats={['avif', 'webp']}
+        pictureAttributes={{ style: 'display: contents' }}
         class="hub-portrait"
-        src="/anass-bw-transparent.png"
         alt={`${text.portrait} ${profile.name}`}
-        width="1024"
-        height="1024"
+        width={200}
+        densities={[1, 2]}
+        loading="eager"
         fetchpriority="high"
       />
       <h1 class="hub-name">{profile.name}</h1>
