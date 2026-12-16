@@ -32,7 +32,7 @@ pnpm format         # format with Prettier
 pnpm format:check   # check formatting without writing
 ```
 
-A lefthook pre-commit hook (installed by `pnpm install`) formats staged files and lints them. CI (`.github/workflows/ci.yml`) runs lint, format check, type-check, the chat corpus check and build on every pull request.
+A lefthook pre-commit hook (installed by `pnpm install`) formats staged files and lints them. CI (`.github/workflows/ci.yml`) runs lint, format check, type-check, the chat corpus check and build on every pull request, then the Playwright suite (`e2e`) and Lighthouse on seven pages, mobile (`lighthouse`, budgets in `lighthouserc.json`: 90 for accessibility, best practices and SEO, 85 for performance; reports in the `lighthouse-reports` artifact). Run it locally after `pnpm build` with `pnpm dlx @lhci/cli@0.17.0 autorun`.
 
 The legacy files in `public/` and `tools/` are excluded from formatting and linting until they are rewritten in Phase 3.
 
