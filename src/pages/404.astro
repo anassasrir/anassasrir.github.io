@@ -1,0 +1,84 @@
+---
+// Page not found. GitHub Pages serves this single 404.html for every missing address,
+// so it speaks French and switches to English for an address under /en.
+import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page introuvable — Anass Asrir"
+  description="Cette page n'existe pas ou a changé d'adresse."
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <main class="layout-wrapper not-found">
+    <header class="page-title-section">
+      <div class="page-badge">● 404</div>
+      <h1 class="page-main-title" data-fr="Page introuvable" data-en="Page not found">
+        Page introuvable
+      </h1>
+      <p
+        class="page-subtitle"
+        data-fr="Cette page n'existe pas ou a changé d'adresse. Le reste du site est à un clic."
+        data-en="This page does not exist or has moved. The rest of the site is one click away."
+      >
+        Cette page n'existe pas ou a changé d'adresse. Le reste du site est à un clic.
+      </p>
+    </header>
+
+    <nav class="not-found-links" aria-label="Pages">
+      <a href="/" data-en-href="/en" data-fr="Accueil" data-en="Home">
+        Accueil
+      </a>
+      <a href="/about" data-en-href="/en/about" data-fr="Parcours" data-en="Career">
+        Parcours
+      </a>
+      <a href="/projects" data-en-href="/en/projects" data-fr="Projets" data-en="Projects">
+        Projets
+      </a>
+      <a href="/formations" data-en-href="/en/formations" data-fr="Formations" data-en="Courses">
+        Formations
+      </a>
+      <a href="/blog" data-en-href="/en/blog" data-fr="Blog" data-en="Blog">
+        Blog
+      </a>
+    </nav>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // An address under /en gets the English page
+  if (/^\/en(\/|$)/.test(window.location.pathname)) {
+    document.documentElement.lang = 'en';
+    document.title = 'Page not found — Anass Asrir';
+    document.querySelectorAll<HTMLElement>('[data-en]').forEach((element) => {
+      element.textContent = element.dataset.en ?? '';
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-en-href]').forEach((link) => {
+      link.href = link.dataset.enHref ?? link.href;
+    });
+  }
+</script>
+
+<style>
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .not-found-links a {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .not-found-links a:hover {
+    border-color: var(--border-hover);
+  }
+</style>
