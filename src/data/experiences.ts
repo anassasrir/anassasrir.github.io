@@ -1,4 +1,5 @@
 import type { Localized } from '../i18n';
+import type { ToolId } from './tools';
 import type { SearchText } from './types';
 
 export interface Experience {
@@ -12,6 +13,8 @@ export interface Experience {
   role: Localized;
   /** A picture of src/assets/logos (resized by the build), or an SVG served from public/ */
   logo: string;
+  /** Main tools of the job, shown under it with their logos */
+  stack: readonly ToolId[];
   /** Achievements; **bold** and `code` are rendered as such */
   bullets: Localized<readonly string[]>;
   /** Link to the case study of this job (French address, localized when rendered) */
@@ -37,6 +40,7 @@ export const experiences = [
       en: 'Head of QA / Lead SDET Architect (Reporting to the CTO — 4 Squads)',
     },
     logo: 'logos/anatec.jpg',
+    stack: ['playwright', 'cucumber', 'gitlab', 'jira', 'sonarqube', 'infisical', 'cloudflare'],
     bullets: {
       fr: [
         "**Stratégie QA pour 4 squads**, rattaché au CTO : processus, standards d'automatisation et Shift-Left.",
@@ -149,6 +153,7 @@ export const experiences = [
       en: 'Quality Assurance Manager / SDET Architect (Reporting to the CTO)',
     },
     logo: 'logos/kodehyve.png',
+    stack: ['cypress', 'typescript', 'githubactions', 'postgresql'],
     bullets: {
       fr: [
         "**Processus qualité Shift-Left**, rattaché au CTO : standards d'automatisation pour toute la plateforme.",
@@ -235,6 +240,7 @@ export const experiences = [
       en: 'Quality Assurance Lead (CI/CD Industrialization)',
     },
     logo: 'logos/raja.png',
+    stack: ['cypress', 'azuredevops', 'percy'],
     bullets: {
       fr: [
         "**Parcours d'achat et tunnels de paiement couverts** : référent automatisation d'un e-commerce à haute disponibilité.",
@@ -308,6 +314,7 @@ export const experiences = [
       en: 'Quality Assurance Engineer (Strategy & Frameworks)',
     },
     logo: 'logos/enablon.png',
+    stack: ['selenium', 'csharp', 'dotnet', 'appium', 'powerbi'],
     bullets: {
       fr: [
         '**Stratégie QA commune à plusieurs squads**, outils harmonisés : Selenium C#, Ranorex, Appium.',
@@ -378,6 +385,7 @@ export const experiences = [
     end: '2018-03',
     role: { fr: 'Test Analyst', en: 'Test Analyst' },
     logo: '/icons/capgemini.svg',
+    stack: ['selenium', 'java', 'cucumber'],
     bullets: {
       fr: [
         '**Migration de HP UFT vers Selenium WebDriver**, une suite open source sans licence.',
