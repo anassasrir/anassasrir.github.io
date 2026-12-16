@@ -1,5 +1,6 @@
 // @ts-check
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
@@ -22,7 +23,17 @@ export default defineConfig({
     // The TMS case study became the first blog article
     '/tms-case-study': '/blog/cockpit-qualite-e2e-plateforme-tms',
   },
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    // Every page with its other language (hreflang), but not the redirects nor the 404 page
+    sitemap({
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } },
+      filter: (page) =>
+        !/\/(parcours|projets|tms|case-study|tms-case-study|404)(\.html)?$/.test(
+          new URL(page).pathname,
+        ),
+    }),
+  ],
   markdown: {
     shikiConfig: { theme: 'github-dark-default' },
   },
