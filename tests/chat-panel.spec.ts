@@ -228,7 +228,7 @@ test('the palette, the home link and #chat open the panel', async ({ page }) => 
 });
 
 test('the closed panel never widens the page', async ({ page }) => {
-  for (const path of ['/about', '/en/blog']) {
+  for (const path of ['/', '/en', '/about', '/en/blog']) {
     await page.goto(path);
     const { scroll, client } = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
