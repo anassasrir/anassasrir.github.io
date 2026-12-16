@@ -4,10 +4,9 @@
  * the first time it opens, so pages where nobody asks anything load nothing more.
  */
 import type { Conversation } from './chat-panel';
-import { closeOnOutsideOrEscape, setDialogOpen, trapFocus } from './dialog';
+import { closeOnOutsideOrEscape, setDialogOpen } from './dialog';
 
 let panel: HTMLElement | null = null;
-let opener: HTMLElement | null = null;
 let conversation: Promise<Conversation | undefined> | undefined;
 
 const isOpen = () => !!panel?.classList.contains('show');
@@ -19,13 +18,11 @@ function closeChat() {
   if (window.location.hash === '#chat') {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
-  opener?.focus();
 }
 
 /** Opens the panel; the first time, loads the conversation */
 export function openChat() {
   if (!panel || isOpen()) return;
-  opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   setDialogOpen(panel, 'show', true);
   loadConversation();
   setTimeout(focusInput, 150);
@@ -43,8 +40,7 @@ function loadConversation() {
 
 export function initChatOpener() {
   panel = document.getElementById('chatPanel');
-  const card = panel?.querySelector<HTMLElement>('.chat-panel-card');
-  if (!panel || !card) return;
+  if (!panel) return;
 
   document.querySelectorAll('[data-open-chat]').forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
@@ -54,7 +50,6 @@ export function initChatOpener() {
   });
   document.getElementById('closeChatPanel')?.addEventListener('click', closeChat);
   closeOnOutsideOrEscape(panel, isOpen, closeChat);
-  card.addEventListener('keydown', (event) => trapFocus(card, event));
   // A question sent while the conversation is still loading waits for it
   document.getElementById('chatForm')?.addEventListener('submit', (event) => {
     event.preventDefault();
