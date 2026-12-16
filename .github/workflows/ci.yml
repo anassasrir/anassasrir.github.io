@@ -43,3 +43,67 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  # The container of the Playwright version in the lockfile, so the Linux baselines stay stable
+  playwright-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.lockfile.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Read the Playwright version of the lockfile
+        id: lockfile
+        run: |
+          version=$(grep -m1 -oE "^  '@playwright/test@[0-9.]+'" pnpm-lock.yaml | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    needs: playwright-version
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The container runs as root on a workspace it does not own: git (and lefthook) refuse it otherwise
+      - name: Trust the workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Playwright tests (smoke, journeys, links, visual)
+        run: pnpm test
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+      # A missing or changed Linux baseline: the new screenshots, to review and commit
+      - name: Upload the new Linux screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-screenshots
+          path: |
+            tests/**/*-linux.png
+            test-results/**/*-actual.png
+          retention-days: 7
