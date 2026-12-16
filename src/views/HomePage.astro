@@ -11,10 +11,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const lang = asLocale(Astro.currentLocale);
 const text = ui[lang].home;
 
+// Structured data read by search engines (schema.org Person): who the site is about
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  description: pitch[lang],
+  url: new URL(localizePath('/', lang), Astro.site).href,
+  image: new URL('/anass-bw-transparent.png', Astro.site).href,
+  sameAs: Object.values(profile.socials),
+  knowsAbout: [
+    'Test automation',
+    'Quality engineering',
+    'Shift-Left testing',
+    'CI/CD',
+    'Playwright',
+  ],
+};
+
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <BaseLayout title={text.title} description={text.description} bodyClass="home-page">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <main class="layout-wrapper hub">
     <header class="hub-card">
       <img
