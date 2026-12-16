@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { certifications, keyFigures, skillFamilies } from '../src/data/about';
 import { experiences, monthYear } from '../src/data/experiences';
+import { tools } from '../src/data/tools';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/about');
@@ -50,4 +51,17 @@ test('the job being read is highlighted while scrolling', async ({ page }) => {
     window.scrollBy({ top: top - window.innerHeight * 0.3, behavior: 'instant' });
   }, last);
   await expect(page.locator('.timeline-item.is-active')).toHaveAttribute('data-id', last);
+});
+
+test('each job lists its main tools with their official logos', async ({ page }) => {
+  for (const job of experiences) {
+    const tags = page.locator(`#${job.id} .timeline-stack li`);
+    await expect(tags).toHaveText(job.stack.map((id) => tools[id].name));
+    for (const image of await tags.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  }
 });
