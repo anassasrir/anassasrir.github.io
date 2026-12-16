@@ -120,4 +120,5 @@ The tests (`tests/chat-panel.spec.ts`) simulate the Worker and Turnstile.
 | `data/activity/`       | GitLab contribution calendars per employer (`/users/<username>/calendar.json` export), not yet displayed                                         |
 | `tools/qr/`            | QR code / digital card / wallet pass generators (not deployed): `node tools/qr/generate_qrcodes.cjs`                                             |
 | `tools/video-posters/` | Poster frames of the demo videos and their 1200×630 link previews: `node tools/video-posters/generate.mjs`                                       |
+| `tools/og/`            | Link preview (1200×630) of each page and language, in `public/og/`: `node tools/og/generate.mjs`                                                 |
 | `docs/`                | Roadmap and site study                                                                                                                           |
