@@ -2,6 +2,7 @@ import type { SearchEntry } from '../../data/types';
 import { pageMessages } from '../../i18n/messages';
 import { openChat } from './chat-opener';
 import { openContactForm } from './contact-form';
+import { setDialogOpen } from './dialog';
 import { openQrModal } from './qr-modal';
 import { searchEntries, type SearchResult } from './search';
 
@@ -51,9 +52,9 @@ export function initCommandPalette(index: readonly SearchEntry[]) {
   let selected = 0;
 
   const isOpen = () => palette.classList.contains('active');
-  const close = () => palette.classList.remove('active');
+  const close = () => setDialogOpen(palette, 'active', false);
   const open = () => {
-    palette.classList.add('active');
+    setDialogOpen(palette, 'active', true);
     input.value = '';
     render('');
     setTimeout(() => input.focus(), 50);
