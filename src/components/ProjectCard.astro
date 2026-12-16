@@ -303,6 +303,45 @@ const story = [
     transform: translateX(3px);
   }
 
+  /*
+   * Cards side by side share their rows (cover, title, problem, solution, result, foot),
+   * so each part starts at the same height across the row
+   */
+  .project-card:not(.is-wide) {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .project-card:not(.is-wide) .project-body {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .project-card:not(.is-wide) .project-story {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  /* The status stays at the top when the title is shorter than its neighbours */
+  .project-card:not(.is-wide) .project-head {
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-card:not(.is-wide) .project-story-row:not(:last-child) {
+    margin-bottom: 0.45rem;
+  }
+
+  .project-card:not(.is-wide) .project-foot {
+    margin-top: 0.75rem;
+  }
+
   @media (width <= 640px) {
     .project-body {
       padding: 0.9rem 0.95rem 0.95rem;
