@@ -17,8 +17,8 @@ importers:
         specifier: ^8.2.1
         version: 8.2.1(@astrojs/markdown-satteri@0.5.1)(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
       '@fontsource/inter':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
@@ -747,8 +747,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource/inter@5.3.2':
-    resolution: {integrity: sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==}
+  '@fontsource/inter@6.0.1':
+    resolution: {integrity: sha512-OEfXjNhEHDwkhyLHPWjk3ru0vV65JPP8eL5ga9n28bENQk7YPkkSOzcHwOkuFECruvrKhT1j0a7ezGOVhdIGwg==}
 
   '@fontsource/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
@@ -3592,7 +3592,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource/inter@5.3.2': {}
+  '@fontsource/inter@6.0.1': {}
 
   '@fontsource/jetbrains-mono@5.3.1': {}
 
